@@ -256,7 +256,7 @@ public class MainActivity extends AppCompatActivity {
 
                 if(!firstTimeRender){
                     onClear();
-                    addObject(Uri.parse("testAsli.sfb"));
+                    addObject(Uri.parse("SpriteBottle.obj.sfb"));
                     firstTimeRender=true;
                 }
 
