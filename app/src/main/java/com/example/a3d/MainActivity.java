@@ -61,6 +61,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
+
 public class MainActivity extends AppCompatActivity {
 
     private ArFragment fragment;
