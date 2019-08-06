@@ -116,6 +116,7 @@ public class MainActivity extends AppCompatActivity {
             setContentView(R.layout.activity_main);
 
 
+
             fragment = (ArFragment)
                     getSupportFragmentManager().findFragmentById(R.id.sceneform_fragment);
             fragment.getArSceneView().getScene().addOnUpdateListener(frameTime -> {
