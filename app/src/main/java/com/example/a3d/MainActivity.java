@@ -68,7 +68,7 @@ public class MainActivity extends AppCompatActivity {
     private ArFragment fragment;
     private boolean isTracking;
     private boolean isHitting;
-    FloatingActionButton floatingActionButton;
+
     Boolean show_3d = false;
     Boolean find_once = false;
     LinearLayout gl_linearLayout = null;
@@ -131,14 +131,14 @@ public class MainActivity extends AppCompatActivity {
                 fragment.getArSceneView().getPlaneRenderer().setEnabled(false);
             }
 
-            floatingActionButton = findViewById(R.id.floatingActionButton);
-            floatingActionButton.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
-                    onClear();
-                    addObject(Uri.parse("sample.obj"));
-                }
-            });
+//            floatingActionButton = findViewById(R.id.floatingActionButton);
+//            floatingActionButton.setOnClickListener(new View.OnClickListener() {
+//                @Override
+//                public void onClick(View view) {
+//                    onClear();
+//                    addObject(Uri.parse("sample.obj"));
+//                }
+//            });
 
 
         } else {
@@ -237,11 +237,11 @@ public class MainActivity extends AppCompatActivity {
     @SuppressLint("RestrictedApi")
     private void showFab(Boolean enabled) {
         if (enabled) {
-            floatingActionButton.setVisibility(View.VISIBLE);
-            floatingActionButton.setEnabled(true);
+//            floatingActionButton.setVisibility(View.VISIBLE);
+//            floatingActionButton.setEnabled(true);
         } else {
-            floatingActionButton.setEnabled(false);
-            floatingActionButton.setVisibility(View.GONE);
+//            floatingActionButton.setEnabled(false);
+//            floatingActionButton.setVisibility(View.GONE);
         }
     }
 
@@ -395,36 +395,45 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void start_camera() {
-        try {
-            camera = android.hardware.Camera.open();
-        } catch (RuntimeException e) {
-            Log.e(tag, "init_camera: " + e);
-            return;
-        }
-        android.hardware.Camera.Parameters param;
-        param = camera.getParameters();
-        //modify parameter
-        param.setPreviewFrameRate(60);
-        camera.setParameters(param);
-        camera.setDisplayOrientation(90);
-        try {
-            camera.setPreviewDisplay(surfaceHolder);
-            camera.startPreview();
-            //camera.takePicture(shutter, raw, jpeg)
-        } catch (Exception e) {
-            Log.e(tag, "init_camera: " + e);
-            return;
+        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.N) {
+            try {
+                camera = android.hardware.Camera.open();
+            } catch (RuntimeException e) {
+                Log.e(tag, "init_camera: " + e);
+                return;
+            }
+            android.hardware.Camera.Parameters param;
+            param = camera.getParameters();
+            //modify parameter
+            param.setPreviewFrameRate(60);
+            camera.setParameters(param);
+            camera.setDisplayOrientation(90);
+            try {
+                camera.setPreviewDisplay(surfaceHolder);
+                camera.startPreview();
+                //camera.takePicture(shutter, raw, jpeg)
+            } catch (Exception e) {
+                Log.e(tag, "init_camera: " + e);
+                return;
+            }
         }
     }
 
     private void stop_camera() {
-        camera.stopPreview();
-        camera.release();
+        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.N) {
+            camera.stopPreview();
+            camera.release();
+        }
     }
 
     @Override
     protected void onStop() {
-        stop_camera();
+        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.N) {
+            stop_camera();
+
+        }
+
+        handlers.removeCallbacksAndMessages(null);
         super.onStop();
     }
 
