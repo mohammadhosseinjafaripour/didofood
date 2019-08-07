@@ -245,6 +245,7 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+
     // Updates the tracking state
     @RequiresApi(api = Build.VERSION_CODES.N)
     private void onUpdate() {
