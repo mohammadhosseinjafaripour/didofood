@@ -1,29 +1,26 @@
+
+
 package com.example.a3d.utils;
+
+/**
+ * Created by Lincoln on 18/03/16.
+ */
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 
 import com.example.a3d.App;
 
-import static com.example.a3d.App.context;
-
-/**
- * Created by android_sp on 5/10/2018.
- */
-
-public class ConnectivityReceiver extends BroadcastReceiver {
+public class ConnectivityReceiver
+        extends BroadcastReceiver {
 
     public static ConnectivityReceiverListener connectivityReceiverListener;
 
     public ConnectivityReceiver() {
         super();
-        final IntentFilter intentFilter = new IntentFilter();
-        intentFilter.addAction(ConnectivityManager.CONNECTIVITY_ACTION);
-        context.registerReceiver(this, intentFilter);
     }
 
     @Override
@@ -52,4 +49,5 @@ public class ConnectivityReceiver extends BroadcastReceiver {
     public interface ConnectivityReceiverListener {
         void onNetworkConnectionChanged(boolean isConnected);
     }
+
 }

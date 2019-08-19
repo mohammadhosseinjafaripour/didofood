@@ -309,13 +309,21 @@
                     android:textAppearance="@style/TextAppearance.Bold"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_alignParentLeft="true"
-                    android:layout_alignParentEnd="true"
                     android:layout_marginRight="45dp"
                     android:text="ادامه"
                     android:textColor="#ffffff"
+                    android:layout_centerVertical="true"
                     android:textSize="20dp"
                     android:layout_alignParentRight="true" />
+
+
+                <ImageView
+                    android:src="@drawable/ic_arrow_e"
+                    android:layout_marginLeft="50dp"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentLeft="true"
+                    android:layout_width="40dp"
+                    android:layout_height="20dp" />
 
 
             </RelativeLayout>

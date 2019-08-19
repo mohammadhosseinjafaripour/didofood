@@ -39,7 +39,12 @@ public class profile extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_profile);
+
+        if(true){
+            setContentView(R.layout.activity_profile);
+        }else {
+            setContentView(R.layout.en_activity_profile);
+        }
 
         best_resturan_recy = findViewById(R.id.best_resturan_recy);
         best_resturan_recy.setLayoutManager(new LinearLayoutManager(profile.this, LinearLayoutManager.HORIZONTAL, false));

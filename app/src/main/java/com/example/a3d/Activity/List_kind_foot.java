@@ -33,7 +33,12 @@ public class List_kind_foot extends Activity{
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.kind_of_food);
+        if(true){
+            setContentView(R.layout.en_kind_of_food);
+        }else {
+
+            setContentView(R.layout.kind_of_food);
+        }
 
         prepareList();
 

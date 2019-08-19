@@ -92,6 +92,7 @@
             >
 
             <ImageView
+                android:src="@drawable/ic_360"
                 android:layout_gravity="center"
                 android:layout_width="27dp"
                 android:layout_height="27dp" />
@@ -115,9 +116,10 @@
             >
 
             <ImageView
+                android:src="@drawable/ic_cube"
                 android:layout_gravity="center"
-                android:layout_width="27dp"
-                android:layout_height="27dp" />
+                android:layout_width="21dp"
+                android:layout_height="21dp" />
 
 
         </RelativeLayout>

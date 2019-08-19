@@ -1,26 +1,60 @@
 package com.example.a3d.Activity;
 
+import android.Manifest;
+import android.app.Activity;
+import android.app.Dialog;
+import android.content.ClipData;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.database.Cursor;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 
+import com.example.a3d.utils.FileUtils;
+import com.example.a3d.utils.SpFileUtils;
 import com.example.a3d.utils.SpImagePiker;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
 import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper;
 
+import android.os.Environment;
+import android.os.ParcelFileDescriptor;
+import android.provider.MediaStore;
 import android.util.Log;
+import android.view.KeyEvent;
 import android.view.View;
+import android.view.Window;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
+import android.widget.TextView;
 
 import com.example.a3d.R;
+import com.theartofdev.edmodo.cropper.CropImage;
+import com.theartofdev.edmodo.cropper.CropImageView;
+
+import java.io.File;
+import java.io.FileDescriptor;
+import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 public class profilePage extends AppCompatActivity implements View.OnClickListener {
-
+    static final int REQUEST_TAKE_PHOTO = 5;
     SpImagePiker ImagePiker;
+    Uri imageUri;
+    String FileData;
+    File mPhotoFile;
 
     @Override
     protected void attachBaseContext(Context newBase) {
@@ -34,49 +68,281 @@ public class profilePage extends AppCompatActivity implements View.OnClickListen
         ImagePiker.setOnPermissionResult(requestCode, permissions, grantResults);
     }
 
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        ImagePiker.setOnActivityResult(requestCode, resultCode, data);
-    }
 
     RelativeLayout selectPic;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_profile_page);
+
+        if(true){
+            setContentView(R.layout.activity_profile_page);
+        }else {
+
+        }
         selectPic = findViewById(R.id.selectPic);
 
         selectPic.setOnClickListener(this);
 
 
-
     }
 
-    @Override
-    public void onClick(View view) {
-        switch (view.getId()) {
-            case R.id.selectPic:
+    protected void showSelectKind(){
 
-//
-                //انتخاب عکس از گالری و ارسال به سرور
-                 ImagePiker = new SpImagePiker(this, profilePage.this, new SpImagePiker.IOnImageSelected() {
+        Dialog dialog_CheckMedal = new Dialog(this, R.style.dialogFadeStyle);
+        dialog_CheckMedal.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog_CheckMedal.setContentView(R.layout.dialog_select_picture);
+        dialog_CheckMedal.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
+        dialog_CheckMedal.setCanceledOnTouchOutside(false);
+        dialog_CheckMedal.setCancelable(false);
+
+        LinearLayout selectCamera=dialog_CheckMedal.findViewById(R.id.selectCamera);
+        LinearLayout slectGallery=dialog_CheckMedal.findViewById(R.id.slectGallery);
+        LinearLayout selectFile=dialog_CheckMedal.findViewById(R.id.slectGallery);
+
+
+        selectCamera.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialog_CheckMedal.dismiss();
+                checkPermissionCamera();
+            }
+        });
+
+        slectGallery.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+
+                ImagePiker = new SpImagePiker(getApplication(), profilePage.this, new SpImagePiker.IOnImageSelected() {
                     @Override
                     public void onLoadImage(Uri imageUri, Bitmap imageBitmap, String imageString, String imageStringCompressed, String imageName, String imageExt) {
 
 
                         //کاربر تصویری انتخاب کرده یا خیر
                         if (imageExt != null && !imageExt.isEmpty()) {
-                            Log.i("yyyy","sssss");
+                            Log.i("yyyy", "sssss");
 
                         }
 
 
                     }
                 });
-//
+
+                dialog_CheckMedal.dismiss();
+            }
+        });
+
+        dialog_CheckMedal.show();
+
+        dialog_CheckMedal.setOnKeyListener(new Dialog.OnKeyListener() {
+
+            @Override
+            public boolean onKey(DialogInterface arg0, int keyCode,
+                                 KeyEvent event) {
+                if (keyCode == KeyEvent.KEYCODE_BACK) {
+                    dialog_CheckMedal.dismiss();
+                }
+                return true;
+            }
+        });
+    }
+
+
+
+    @Override
+    public void onClick(View view) {
+        switch (view.getId()) {
+            case R.id.selectPic:
+
+                showSelectKind();
+
+//                //انتخاب عکس از گالری و ارسال به سرور
+
+
+
+//                checkPermissionCamera();
+
 
                 break;
         }
+
+
     }
+
+
+    public void checkPermissionCamera() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+            runTimePerssionCamera();
+            return;
+        }
+
+        //getImageFromTakepic();
+        dispatchTakePictureIntent();
+    }
+
+    //متدی جهت گرفتن مجوز دسترسی به گالری
+    private void runTimePerssionCamera() {
+        ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.CAMERA}, 100);
+    }
+
+
+    //این متد از fragment ارسال سند صدا زده میشود و برای این است
+    //که فایل را به صورت استاندارد ساخته و نام گذاری کند
+    //متدgetExternalFilesDir در fragmnet صدا زده نمیشد بنابراین با این روش
+    //از اینجا صدا زدیم
+    public File createImageFile() throws IOException {
+        // Create an image file name
+        String timeStamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+        String imageFileName = "JPEG_" + timeStamp + "_";
+        File storageDir = getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+        File image = File.createTempFile(
+                imageFileName,  /* prefix */
+                ".jpg",         /* suffix */
+                storageDir      /* directory */
+        );
+
+
+        return image;
+    }
+
+    //برای /رفتن عکس
+    private void dispatchTakePictureIntent() {
+
+        Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        if (takePictureIntent.resolveActivity(getPackageManager()) != null) {
+            // Create the File where the photo should go
+            File photoFile = null;
+            try {
+                photoFile = createImageFile();
+            } catch (IOException ex) {
+                ex.printStackTrace();
+                // Error occurred while creating the File
+            }
+            if (photoFile != null) {
+                Uri photoURI = FileProvider.getUriForFile(this,
+                        "com.example.a3d" + ".provider",
+                        photoFile);
+                imageUri =photoURI;
+               mPhotoFile = photoFile;
+                takePictureIntent.putExtra(MediaStore.EXTRA_OUTPUT, photoURI);
+                startActivityForResult(takePictureIntent, REQUEST_TAKE_PHOTO);
+
+            }
+        }
+    }
+
+
+    //نتیجه گرفتن عکس را برمی گرداند
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+
+        //vaghty az doorbin bar migade
+        if( (requestCode == 5)&&resultCode==-1) {
+
+                Uri selectedImage = imageUri;
+
+            CropImage.activity(selectedImage)
+                    .start(this);
+
+           ///vaghty az crop barmigarde
+        }else if( (requestCode == 203)&&resultCode==-1){
+
+
+
+            CropImage.ActivityResult result = CropImage.getActivityResult(data);
+
+            Uri resultUri = result.getUri();
+            String imagePath = FileUtils.getPath(this,resultUri);
+            BitmapFactory.Options options = new BitmapFactory.Options();
+            options.inPreferredConfig = Bitmap.Config.ARGB_8888;
+            Bitmap bitmap = BitmapFactory.decodeFile(imagePath, options);
+
+
+            ////////////
+            final Dialog dialog = new Dialog(this);
+            dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            dialog.setContentView(R.layout.dialog_confirm_image_selected);
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            dialog.getWindow().getDecorView().setBackgroundResource(android.R.color.transparent);
+            dialog.setCanceledOnTouchOutside(true);
+
+            //ست کردن ویوهای مورد نظر در دیالوگ
+            RelativeLayout btnAccept, btnReject;
+            ImageView imageView;
+            imageView = dialog.findViewById(R.id.imageView);
+            btnAccept = dialog.findViewById(R.id.btnAccept);
+            btnReject = dialog.findViewById(R.id.btnReject);
+
+
+            //ست کردن عکس انتخابی از گالری
+            if (bitmap!=null ){
+                imageView.setImageBitmap(bitmap);
+//                    imageView.setImageURI(Crop.getOutput(data));
+            }
+
+//
+//                //ارسال عکس به سرور توسط سرویس
+//                btnAccept.setOnClickListener(new View.OnClickListener() {
+//                    @Override
+//                    public void onClick(View view) {
+//                        dialog.dismiss();
+//                        if (iOnImageSelected!=null){
+//                            try {
+//                                if(bitmap==null){
+//                                    return;
+//                                }
+////                                if (imageUri==null){
+////                                    return;
+////                                }
+//                                iOnImageSelected.onLoadImage(null, bitmap
+//                                        ,SpFileUtils.imageToString(activity,null,bitmap)
+//                                        ,SpFileUtils.imageToStringWithCompressed(activity,null,bitmap)
+//                                        ,SpFileUtils.getFileName(SpFileUtils.getRealPathFromURI(activity,imageUri))
+//                                        ,SpFileUtils.getMimeType(activity,imageUri));
+//
+//                            }catch (Exception e){}
+//                        }
+//
+//                    }
+//                });
+//
+//
+//                //بستن دیالوگ و انصراف از ارسال عکس
+//                btnReject.setOnClickListener(new View.OnClickListener() {
+//                    @Override
+//                    public void onClick(View view) {
+//                        dialog.dismiss();
+//                    }
+//                });
+//
+//
+            dialog.show();
+//                dialog.setOnKeyListener(new Dialog.OnKeyListener() {
+//                    @Override
+//                    public boolean onKey(DialogInterface arg0, int keyCode,
+//                                         KeyEvent event) {
+//                        if (keyCode == KeyEvent.KEYCODE_BACK) {
+//
+//                            dialog.dismiss();
+//                        }
+//                        return true;
+//                    }
+//                });
+
+            //vaghty mikhad vared result galery beshe
+        }else if( (requestCode == 1)&&resultCode==-1) {
+            ImagePiker.setOnActivityResult(requestCode, resultCode, data);
+
+        }
+
+
+
+
+
+}
+
+
 }

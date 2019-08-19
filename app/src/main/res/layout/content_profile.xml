@@ -39,12 +39,12 @@
 
 
                 <RelativeLayout
-                    android:background="#ffff"
+                    android:background="@drawable/ic_bell"
                     android:layout_marginLeft="19dp"
                     android:layout_alignParentStart="true"
                     android:layout_centerVertical="true"
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"></RelativeLayout>
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"></RelativeLayout>
 
             </RelativeLayout>
 
@@ -66,12 +66,12 @@
                     android:layout_height="45dp" />
 
                 <ImageView
+                    android:src="@drawable/ic_plus_gold"
                     android:layout_centerVertical="true"
                     android:layout_marginLeft="20dp"
-                    android:background="#fff"
                     android:layout_alignParentStart="true"
-                    android:layout_width="45dp"
-                    android:layout_height="45dp" />
+                    android:layout_width="22dp"
+                    android:layout_height="22dp" />
 
 
                 <RelativeLayout
@@ -263,6 +263,8 @@
                 android:text="باشگاه مشتریان"
                 android:textColor="#ffc75f"
                 android:textSize="19dp" />
+
+
 
 
         </RelativeLayout>
