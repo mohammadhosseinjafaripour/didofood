@@ -4,12 +4,26 @@ android {
     compileSdkVersion 28
     defaultConfig {
         applicationId "com.example.a3d"
-        minSdkVersion 15
+        minSdkVersion 21
         targetSdkVersion 28
         versionCode 1
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lintOptions {
+        checkReleaseBuilds false
+        // Or, if you prefer, you can continue to check for errors in release builds,
+        // but continue the build even when errors are found:
+        abortOnError false
+    }
+
+
     buildTypes {
         release {
             minifyEnabled false
@@ -23,18 +37,18 @@ android {
 }
 
 dependencies {
-//    implementation fileTree(dir: 'libs', include: ['*.jar'])
-//    implementation 'androidx.appcompat:appcompat:1.0.2'
-//    implementation 'androidx.constraintlayout:constraintlayout:1.1.3'
-//    testImplementation 'junit:junit:4.12'
 
 
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     implementation 'com.android.support:appcompat-v7:28.0.0'
     implementation 'com.android.support.constraint:constraint-layout:1.1.3'
+    implementation 'androidx.appcompat:appcompat:1.0.2'
+    implementation 'androidx.constraintlayout:constraintlayout:1.1.3'
     testImplementation 'junit:junit:4.12'
+    implementation 'com.android.support:recyclerview-v7:28.0.0'
     androidTestImplementation 'com.android.support.test:runner:1.0.2'
     androidTestImplementation 'com.android.support.test.espresso:espresso-core:3.0.2'
+
     // Provides ARCore Session and related resources.
     implementation 'com.google.ar:core:1.9.0'
     // Provides ArFragment, and other UX resources.
@@ -43,35 +57,57 @@ dependencies {
     implementation 'com.google.ar.sceneform:core:1.10.0'
     implementation 'com.google.android.material:material:1.0.0-rc01'
 
+
+    implementation 'com.squareup.retrofit2:retrofit:2.2.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.2.0'
+    implementation 'com.github.nirhart:parallaxscroll:1.0'
     implementation project(path: ':engine')
 
+    implementation 'com.balysv:material-ripple:1.0.2'
+    implementation 'com.squareup.picasso:picasso:2.3.2'
+    implementation 'com.daimajia.slider:library:1.1.5@aar'
+    implementation 'com.github.bumptech.glide:glide:4.3.1'
+    implementation 'com.nineoldandroids:library:2.4.0'
+    implementation 'com.joooonho:selectableroundedimageview:1.0.1'
+    implementation 'com.android.support:cardview-v7:27.0.2'
+    implementation 'com.justkiddingbaby:vercodeedittext:1.1.0'
+    implementation 'io.github.inflationx:calligraphy3:3.1.1'
+    implementation 'io.github.inflationx:viewpump:2.0.3'
+    implementation 'com.github.stfalcon:smsverifycatcher:0.3.2'
+    implementation 'com.soundcloud.android:android-crop:1.0.0@aar'
+    implementation 'com.github.pwittchen:infinitescroll:0.0.2'
+    implementation 'uk.co.chrisjenx:calligraphy:2.3.0'
 
-//    implementation 'com.android.support:design:28.0.0'
-//    implementation project(path: ':engine-release')
-//    implementation project(path: ':engine')
+
+    implementation 'com.android.support.constraint:constraint-layout:1.1.3'
+    testImplementation 'junit:junit:4.12'
+    implementation 'com.android.support:cardview-v7:28.0.0'
+    implementation 'pl.rjuszczyk:panorama-view:0.0.7'
+    implementation 'com.github.bumptech.glide:glide:4.9.0'
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.9.0'
+    implementation 'tv.danmaku.ijk.media:ijkplayer-java:0.8.8'
+    implementation 'tv.danmaku.ijk.media:ijkplayer-armv7a:0.8.8'
+
+    //we should remove this library at the end of project it's only for emulator
+    implementation 'tv.danmaku.ijk.media:ijkplayer-arm64:0.8.8'
+    implementation 'tv.danmaku.ijk.media:ijkplayer-x86:0.8.8'
+    implementation 'tv.danmaku.ijk.media:ijkplayer-x86_64:0.8.8'
+    //until here :D
+//    implementation project(path: ':persiancalendar')
+//    implementation project(path: ':PersianCalendar')
+    implementation 'biz.borealis.numberpicker:NumberPicker:1.0.1'
+    implementation 'com.android.support:recyclerview-v7:28.0.0'
+    implementation 'com.google.android.gms:play-services:9.8.0'
+
+
+    implementation 'com.github.GrenderG:Toasty:1.4.2'
+    implementation 'com.github.ashqal:MD360Player4Android:2.5.0'
+    implementation project(path: ':persiancalendar')
+    implementation 'com.psoffritti.slidingpanel:core:1.0.0'
+
+    implementation 'com.squareup.picasso:picasso:2.71828'
+
+
+
+
 }
-
-//sceneform.asset('sampledata/models/andy.obj',
-//        'default',
-//        'sampledata/models/andy.sfa',
-//        'src/main/assets/andy')
-//
-//sceneform.asset('sampledata/models/Cabin.obj',
-//        'default',
-//        'sampledata/models/Cabin.sfa',
-//        'src/main/assets/Cabin')
-//
-//sceneform.asset('sampledata/models/House.obj',
-//        'default',
-//        'sampledata/models/House.sfa',
-//        'src/main/assets/House')
-//
-//sceneform.asset('sampledata/models/igloo.obj',
-//        'default',
-//        'sampledata/models/igloo.sfa',
-//        'src/main/assets/igloo')
-
-//sceneform.asset('../../13560_Pot_of_Shrimp_Gumbo_v1_L3.obj',
-//        'default',
-//        '../../13560_Pot_of_Shrimp_Gumbo_v1_L3.sfa',
-//        '../../13560_Pot_of_Shrimp_Gumbo_v1_L3')

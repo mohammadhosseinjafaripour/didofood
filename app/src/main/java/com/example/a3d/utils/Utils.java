@@ -1,4 +1,4 @@
-package com.example.a3d;
+package com.example.a3d.utils;
 
 import android.app.Activity;
 import android.app.ProgressDialog;

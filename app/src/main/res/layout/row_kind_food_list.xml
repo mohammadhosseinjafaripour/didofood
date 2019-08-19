@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+                xmlns:app="http://schemas.android.com/apk/res-auto"
+                android:orientation="vertical"
+                android:layout_width="120dp"
+                android:layout_height="180dp">
+
+
+
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:layout_gravity="bottom"
+        android:layout_width="150dp"
+        android:layout_height="match_parent">
+
+
+
+        <androidx.cardview.widget.CardView xmlns:card_view="http://schemas.android.com/apk/res-auto"
+            android:layout_width="115dp"
+            android:layout_height="115dp"
+            card_view:cardBackgroundColor="#292f54"
+            card_view:cardCornerRadius="55dp"
+            card_view:cardPreventCornerOverlap="false">
+
+
+            <ImageView
+                android:id="@+id/imageview_kind_food"
+                android:layout_gravity="center"
+
+                android:layout_width="45dp"
+                android:layout_height="45dp" />
+
+        </androidx.cardview.widget.CardView>
+
+
+        <TextView
+            android:textAppearance="@style/TextAppearance.Bold"
+            android:layout_marginBottom="12dp"
+            android:id="@+id/kind_foot_name"
+            android:layout_marginTop="9dp"
+            android:textColor="#000000"
+            android:textSize="17dp"
+            android:text="کافه و نوشیدنی"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+    </LinearLayout>
+
+
+
+
+
+</RelativeLayout>

@@ -6,7 +6,7 @@ import android.os.SystemClock;
 import android.util.Log;
 import android.widget.Toast;
 
-import com.example.a3d.MainActivity;
+import com.example.a3d.Activity.MainActivity;
 import com.jfp.engine.android_3d_model_engine.animation.Animator;
 import com.jfp.engine.android_3d_model_engine.collision.CollisionDetection;
 import com.jfp.engine.android_3d_model_engine.model.Camera;

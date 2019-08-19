@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:fillViewport="true"
+    android:layout_height="match_parent">
+
+    <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#FFFFFF"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        tools:context=".Activity.additionCredit"
+        tools:showIn="@layout/activity_addition_credit">
+
+        <RelativeLayout
+            android:id="@+id/itemTopRelativeLayout"
+            android:background="#292f54"
+            android:layout_width="match_parent"
+            android:layout_height="270dp">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="80dp">
+
+                <TextView
+                    android:textAppearance="@style/TextAppearance.Bold"
+                    android:layout_centerInParent="true"
+                    android:textSize="20dp"
+                    android:textColor="#ffffff"
+                    android:text="پروفایل"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+
+                <RelativeLayout
+                    android:background="#ffff"
+                    android:layout_marginLeft="19dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"></RelativeLayout>
+
+            </RelativeLayout>
+
+
+
+
+            <RelativeLayout
+                android:layout_centerInParent="true"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:layout_centerVertical="true"
+                    android:id="@+id/pictureOfProfile"
+                    android:layout_marginRight="20dp"
+                    android:background="#fff"
+                  android:layout_alignParentRight="true"
+                    android:layout_width="45dp"
+                    android:layout_height="45dp" />
+
+                <ImageView
+                    android:layout_centerVertical="true"
+                    android:layout_marginLeft="20dp"
+                    android:background="#fff"
+                    android:layout_alignParentStart="true"
+                    android:layout_width="45dp"
+                    android:layout_height="45dp" />
+
+
+                <RelativeLayout
+                    android:layout_marginRight="65dp"
+                    android:layout_alignRight="@+id/pictureOfProfile"
+                    android:layout_centerHorizontal="true"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:textAppearance="@style/TextAppearance.Heavy"
+                        android:layout_alignParentRight="true"
+                        android:id="@+id/creditNow"
+                        android:textSize="22dp"
+                        android:textColor="#FFFFFF"
+                        android:text="محمد رضا علی دوست"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                     />
+
+                    <TextView
+                        android:textAppearance="@style/TextAppearance.Bold"
+                        android:layout_marginTop="6dp"
+                        android:layout_alignParentRight="true"
+                        android:layout_below="@+id/creditNow"
+                        android:textSize="16dp"
+                        android:textColor="#ffbc41"
+                        android:text=" 15,000  تومان"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                </RelativeLayout>
+
+
+            </RelativeLayout>
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/editUserAcount"
+            android:layout_marginTop="-27dp"
+            android:layout_below="@+id/itemTopRelativeLayout"
+
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginLeft="20dp"
+            android:layout_marginRight="20dp"
+            android:layout_marginBottom="22dp"
+            android:background="@drawable/btn_with_corner_blue_light"
+            android:gravity="center">
+
+
+            <TextView
+                android:textAppearance="@style/TextAppearance.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentRight="true"
+                android:gravity="center"
+                android:text="ویرایش حساب کاربری"
+                android:textColor="#ffffff"
+                android:textSize="20dp" />
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_below="@+id/editUserAcount"
+            android:id="@+id/relativeLayoutBest"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:id="@+id/linearLayout2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:layout_marginRight="20dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:textAppearance="@style/TextAppearance.Bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="رستوران های منتخب"
+                    android:textColor="#40494f"
+                    android:textSize="18dp" />
+
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/linearLayout22"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_alignParentLeft="true"
+                android:layout_marginLeft="20dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:textAppearance="@style/TextAppearance.Bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="نمایش همه"
+                    android:textColor="#ffc75f"
+                    android:textSize="18dp" />
+
+
+            </LinearLayout>
+
+
+            <RelativeLayout
+                android:layout_marginTop="20dp"
+                android:layout_width="match_parent"
+                android:layout_height="190dp"
+                android:layout_below="@+id/linearLayout2"
+                android:background="#ffffff">
+
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/best_resturan_recy"
+                    android:layout_width="match_parent"
+                    android:layout_height="190dp"
+                    android:layout_alignParentRight="true"
+                   >
+
+
+                </androidx.recyclerview.widget.RecyclerView>
+
+
+                <LinearLayout
+                    android:id="@+id/layout_empty_best"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentTop="true"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="20dp"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:layout_width="45dp"
+                        android:layout_height="45dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginTop="10dp"
+                        android:maxLines="1"
+                        android:text="اطلاعات یافت نشد!"
+                        android:textColor="#ffffff"
+                        android:textSize="17dp" />
+
+                </LinearLayout>
+
+            </RelativeLayout>
+
+
+        </RelativeLayout>
+        <RelativeLayout
+            android:layout_below="@+id/relativeLayoutBest"
+
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:layout_marginLeft="20dp"
+            android:layout_marginRight="20dp"
+            android:layout_marginBottom="22dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/btn_with_corner_blue_light"
+            android:gravity="right">
+
+
+            <TextView
+                android:textAppearance="@style/TextAppearance.Bold"
+                android:layout_marginRight="26dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentRight="true"
+                android:gravity="center"
+                android:text="باشگاه مشتریان"
+                android:textColor="#ffc75f"
+                android:textSize="19dp" />
+
+
+        </RelativeLayout>
+
+    </RelativeLayout>
+
+</ScrollView>

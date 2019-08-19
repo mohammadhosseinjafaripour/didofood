@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@+id/toolbar_container"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.cardview.widget.CardView
+        android:layout_marginBottom="6dp"
+        android:layout_height="65dp"
+        app:cardElevation="1dp"
+        app:cardCornerRadius="1dp"
+        app:cardPreventCornerOverlap="false"
+        android:layout_width="match_parent">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:background="#ffffff"
+            >
+
+            <ImageView
+                android:src="@drawable/ic_bell"
+                android:layout_marginRight="21dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:layout_alignParentRight="true" />
+
+            <ImageView
+                android:src="@drawable/ic_bell"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_marginLeft="21dp"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:layout_alignParentLeft="true" />
+
+            <TextView
+                android:textAppearance="@style/TextAppearance.Bold"
+                android:layout_centerInParent="true"
+                android:textSize="20dp"
+                android:text="دسته بندی ها"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+        </RelativeLayout>
+
+    </androidx.cardview.widget.CardView>
+
+
+
+</FrameLayout>

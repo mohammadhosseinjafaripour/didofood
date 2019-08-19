@@ -4,7 +4,7 @@ import android.graphics.PixelFormat;
 import android.opengl.GLSurfaceView;
 import android.view.MotionEvent;
 
-import com.example.a3d.MainActivity;
+import com.example.a3d.Activity.MainActivity;
 
 
 /**

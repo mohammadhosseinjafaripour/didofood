@@ -1,569 +1,161 @@
 package com.example.a3d;
-/*
-Copyright 2018 Google LLC
 
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    https://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
-*/
-
-import android.Manifest;
-import android.annotation.SuppressLint;
-import android.annotation.TargetApi;
-import android.content.pm.PackageManager;
-import android.graphics.PixelFormat;
-import android.graphics.Point;
+import android.content.res.Configuration;
 import android.net.Uri;
-import android.os.Build;
+import android.opengl.GLSurfaceView;
 import android.os.Bundle;
-
 import android.os.Environment;
 import android.os.Handler;
-import android.util.Log;
-import android.view.SurfaceHolder;
-import android.view.SurfaceView;
-import android.view.View;
+import android.view.Surface;
+import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
-import androidx.annotation.RequiresApi;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
+import androidx.viewpager.widget.ViewPager;
 
-import com.example.a3d.Controller.ModelSurfaceView;
-import com.example.a3d.Controller.SceneLoader;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
-import com.google.ar.core.Anchor;
-import com.google.ar.core.Frame;
-import com.google.ar.core.HitResult;
-import com.google.ar.core.Plane;
-import com.google.ar.core.Trackable;
-import com.google.ar.core.TrackingState;
-import com.google.ar.sceneform.AnchorNode;
-import com.google.ar.sceneform.Camera;
-import com.google.ar.sceneform.Node;
-import com.google.ar.sceneform.Sun;
-import com.google.ar.sceneform.rendering.ModelRenderable;
-import com.google.ar.sceneform.rendering.Renderable;
-import com.google.ar.sceneform.ux.ArFragment;
-import com.google.ar.sceneform.ux.TransformableNode;
+import com.asha.vrlib.MDVRLibrary;
+import com.example.a3d.utils.ShakeListener;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
-
-
 
 public class MainActivity extends AppCompatActivity {
 
-    private ArFragment fragment;
-    private boolean isTracking;
-    private boolean isHitting;
-
-    Boolean show_3d = false;
-    Boolean find_once = false;
-    LinearLayout gl_linearLayout = null;
-
-
-    /*3D Model*/
-    private int paramType;
-    private Uri paramUri;
-    private boolean immersiveMode = false;
-    private float[] backgroundColor = new float[]{0.0f, 0.0f, 0.0f, 0.1f};
-    private ModelSurfaceView gLView;
-    private SceneLoader scene;
-    private Handler handler;
-    /*File name*/
-    String file_path;
-    Utils utils = new Utils();
-    Boolean is_loaded = false;
-    LinearLayout linearLayout = null;
-
-
-    /*cam*/
-
-    android.hardware.Camera camera;
-    SurfaceView surfaceView;
-    SurfaceHolder surfaceHolder;
-    android.hardware.Camera.PictureCallback rawCallback;
-    android.hardware.Camera.ShutterCallback shutterCallback;
-    android.hardware.Camera.PictureCallback jpegCallback;
-    private final String tag = "VideoServer";
-
-    LinearLayout view3d;
-
-
-    private Handler handlers = new Handler();
-
-    Boolean firstTimeRender=false;
-
+    LinearLayout shaking;
+    private MDVRLibrary mVRLibrary;
+    MediaPlayerWrapper mMediaPlayerWrapper = new MediaPlayerWrapper();
+    LinearLayout gl;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main2);
+        find();
+        viewPagerSetup();
+        shakeEvent();
+        hideView();
 
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            setContentView(R.layout.activity_main);
+        //Uri uri = Uri.fromFile(new File(Environment.getExternalStorageDirectory().getPath() + "/test/" + /*getFile_path()*/"demo_video.mp4"));
+        //initVRLibrary(uri);
+        //mMediaPlayerWrapper.init();
 
 
+    }
 
-            fragment = (ArFragment)
-                    getSupportFragmentManager().findFragmentById(R.id.sceneform_fragment);
-            fragment.getArSceneView().getScene().addOnUpdateListener(frameTime -> {
-                fragment.onUpdate(frameTime);
-                onUpdate();
-            });
+    public void viewPagerSetup() {
+        ViewPager vpPager = findViewById(R.id.viewpager_main);
+        List<PagerModel> pagerModels = new ArrayList<>();
+        pagerModels.add(new PagerModel("https://i.ibb.co/TT8ThbJ/burger.png", "فست فود دلیشتز 1", "فست فود", "4.5", "4.5"));
+        pagerModels.add(new PagerModel("https://i.ibb.co/TT8ThbJ/burger.png", "فست فود دلیشتز 1", "فست فود", "4.5", "4.5"));
+        pagerModels.add(new PagerModel("https://i.ibb.co/TT8ThbJ/burger.png", "فست فود دلیشتز 1", "فست فود", "4.5", "4.5"));
+        MyPagerAdapter adapterViewPager = new MyPagerAdapter(getSupportFragmentManager());
 
-            if (fragment != null) {
-                // hiding the plane discovery
-                fragment.getPlaneDiscoveryController().hide();
-                fragment.getPlaneDiscoveryController().setInstructionView(null);
-                fragment.getArSceneView().getPlaneRenderer().setEnabled(false);
-            }
-
-//            floatingActionButton = findViewById(R.id.floatingActionButton);
-//            floatingActionButton.setOnClickListener(new View.OnClickListener() {
-//                @Override
-//                public void onClick(View view) {
-//                    onClear();
-//                    addObject(Uri.parse("sample.obj"));
-//                }
-//            });
+        List<Fragment> fragments = new ArrayList<>();
+        for (int i = 0; i < pagerModels.size(); i++) {
+            Bundle args = new Bundle();
+            args.putString("img_url", pagerModels.get(i).img_url);
+            args.putString("title", pagerModels.get(i).title);
+            args.putString("sub_title", pagerModels.get(i).sub_title);
+            args.putString("rate", pagerModels.get(i).rate);
+            args.putString("star", pagerModels.get(i).star);
+            fragments.add(0, FoodFragment.newInstance(pagerModels.get(i)));
 
 
-        } else {
-            setContentView(R.layout.activity_sinlgle_3dmodel);
-
-
-            getWindow().setFormat(PixelFormat.UNKNOWN);
-            surfaceView = findViewById(R.id.surfaceview);
-            view3d = findViewById(R.id.view3d);
-            surfaceHolder = surfaceView.getHolder();
-            surfaceHolder.addCallback(new SurfaceHolder.Callback() {
-                @Override
-                public void surfaceCreated(SurfaceHolder surfaceHolder) {
-
-                }
-
-                @Override
-                public void surfaceChanged(SurfaceHolder surfaceHolder, int i, int i1, int i2) {
-
-                }
-
-                @Override
-                public void surfaceDestroyed(SurfaceHolder surfaceHolder) {
-
-                }
-            });
-            surfaceHolder.setType(SurfaceHolder.SURFACE_TYPE_PUSH_BUFFERS);
-
-            start_camera();
-
-
-            if (utils.checkBuildVersionPermission()) {
-                if (!utils.checkIfAlreadyhavePermission(MainActivity.this, Manifest.permission.WRITE_EXTERNAL_STORAGE) || !utils.checkIfAlreadyhavePermission(MainActivity.this, Manifest.permission.CAMERA)) {
-                    utils.requestForSpecificPermission(MainActivity.this, new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.CAMERA});
-                } else {
-                    Load3DModel(view3d);
-                }
-            } else {
-                Load3DModel(view3d);
-            }
-
-
-            Handler handler = new Handler();
-            handler.postDelayed(() -> start_camera(), 8000);
-
-
+            adapterViewPager.pushData(fragments);
+            adapterViewPager.notifyDataSetChanged();
         }
 
+        int pagerPadding = 80;
+        vpPager.setClipToPadding(false);
+        vpPager.setPadding(pagerPadding, 0, pagerPadding, 0);
+        vpPager.setPageMargin(30);
+        vpPager.setAdapter(adapterViewPager);
+        vpPager.setCurrentItem(adapterViewPager.getCount());
 
-        handlers.post(runnable);
-
-
-    }
-
-    private Runnable runnable = new Runnable() {
-        @Override
-        public void run() {
-            checkObj();
-            handlers.postDelayed(runnable, 2000);
-        }
-    };
-
-
-    private void onClear() {
-        List<Node> children = new ArrayList<>(fragment.getArSceneView().getScene().getChildren());
-        for (Node node : children) {
-            if (node instanceof AnchorNode) {
-                if (((AnchorNode) node).getAnchor() != null) {
-                    ((AnchorNode) node).getAnchor().detach();
-                }
-            }
-            if (!(node instanceof Camera) && !(node instanceof Sun)) {
-                node.setParent(null);
-            }
-        }
-    }
-
-    public void checkObj() {
-        List<Node> children = new ArrayList<>(fragment.getArSceneView().getScene().getChildren());
-        if (children.size() == 2) {
-            Toast.makeText(this, "no node" + children.size(), Toast.LENGTH_SHORT).show();
-            if (gl_linearLayout != null) {
-                gl_linearLayout.setVisibility(View.VISIBLE);
-                gLView.setVisibility(View.VISIBLE);
-            }
-        } else {
-            Toast.makeText(this, "have nod" + children.size(), Toast.LENGTH_SHORT).show();
-            if (gl_linearLayout != null) {
-                gl_linearLayout.setVisibility(View.GONE);
-                gLView.setVisibility(View.GONE);
-            }
-        }
-    }
-
-    //     Simple function to show/hide our FAB
-    @SuppressLint("RestrictedApi")
-    private void showFab(Boolean enabled) {
-        if (enabled) {
-//            floatingActionButton.setVisibility(View.VISIBLE);
-//            floatingActionButton.setEnabled(true);
-        } else {
-//            floatingActionButton.setEnabled(false);
-//            floatingActionButton.setVisibility(View.GONE);
-        }
-    }
-
-
-    // Updates the tracking state
-    @RequiresApi(api = Build.VERSION_CODES.N)
-    private void onUpdate() {
-        updateTracking();
-        // Check if the devices gaze is hitting a plane detected by ARCore
-        if (isTracking) {
-            boolean hitTestChanged = updateHitTest();
-            if (hitTestChanged) {
-
-                if(!firstTimeRender){
-                    onClear();
-                    addObject(Uri.parse("SpriteBottle.obj.sfb"));
-                    firstTimeRender=true;
-                }
-
-
-                showFab(isHitting);
-                if (gl_linearLayout != null) {
-                    gl_linearLayout.setVisibility(View.GONE);
-                    gLView.setVisibility(View.GONE);
-                    /*Handler handler = new Handler();
-                    handler.postDelayed(new Runnable() {
-                        @Override
-                        public void run() {
-                            show_3d = false;
-
-                        }
-                    }, 2000);*/
-                }
-            } else {
-                if (!show_3d) {
-
-                    if (!find_once) {
-                        linearLayout = findViewById(R.id.view3d);
-                        find_once = true;
-                    }
-                    linearLayout.setVisibility(View.VISIBLE);
-                    if (!is_loaded) {
-                        Load3DModel(linearLayout);
-                        is_loaded = true;
-                    } else {
-                        gLView.setVisibility(View.VISIBLE);
-                    }
-                    gl_linearLayout = linearLayout;
-                    show_3d = true;
-                }
-            }
-        }
-
-    }
-
-
-    private boolean updateTracking() {
-        Frame frame = fragment.getArSceneView().getArFrame();
-        boolean wasTracking = isTracking;
-        isTracking = frame.getCamera().getTrackingState() == TrackingState.TRACKING;
-        return isTracking != wasTracking;
-    }
-
-    private boolean updateHitTest() {
-        Frame frame = fragment.getArSceneView().getArFrame();
-        android.graphics.Point pt = getScreenCenter();
-        List<HitResult> hits;
-        boolean wasHitting = isHitting;
-        isHitting = false;
-        if (frame != null) {
-            hits = frame.hitTest(pt.x, pt.y);
-            for (HitResult hit : hits) {
-                Trackable trackable = hit.getTrackable();
-                if ((trackable instanceof Plane &&
-                        ((Plane) trackable).isPoseInPolygon(hit.getHitPose()))) {
-                    isHitting = true;
-                    break;
-                }
-            }
-        }
-        return wasHitting != isHitting;
-    }
-
-    private android.graphics.Point getScreenCenter() {
-        View vw = findViewById(android.R.id.content);
-        return new android.graphics.Point(vw.getWidth() / 2, vw.getHeight() / 2);
-    }
-
-
-    @RequiresApi(api = Build.VERSION_CODES.N)
-    private void addObject(Uri model) {
-        Frame frame = fragment.getArSceneView().getArFrame();
-        Point pt = getScreenCenter();
-        List<HitResult> hits;
-        if (frame != null) {
-            hits = frame.hitTest(pt.x, pt.y);
-            for (HitResult hit : hits) {
-                Trackable trackable = hit.getTrackable();
-                if ((trackable instanceof Plane &&
-                        ((Plane) trackable).isPoseInPolygon(hit.getHitPose()))) {
-                    placeObject(fragment, hit.createAnchor(), model);
-                    break;
-
-                }
-            }
-        }
-    }
-
-
-    @RequiresApi(api = Build.VERSION_CODES.N)
-    private void placeObject(ArFragment fragment, Anchor anchor, Uri model) {
-        CompletableFuture<Void> renderableFuture =
-                ModelRenderable.builder()
-                        .setSource(fragment.getContext(), model)
-                        .build()
-                        .thenAccept(renderable -> addNodeToScene(fragment, anchor, renderable))
-                        .exceptionally((throwable -> {
-                            AlertDialog.Builder builder = new AlertDialog.Builder(this);
-                            builder.setMessage(throwable.getMessage())
-                                    .setTitle("Codelab error!");
-                            AlertDialog dialog = builder.create();
-                            dialog.show();
-                            return null;
-                        }));
-    }
-
-    private void addNodeToScene(ArFragment fragment, Anchor anchor, Renderable renderable) {
-        AnchorNode anchorNode = new AnchorNode(anchor);
-        TransformableNode node = new TransformableNode(fragment.getTransformationSystem());
-        node.setRenderable(renderable);
-        node.setParent(anchorNode);
-        fragment.getArSceneView().getScene().addChild(anchorNode);
-        node.select();
-    }
-
-
-    @Override
-    protected void onResume() {
-        Handler handler = new Handler();
-        handler.postDelayed(new Runnable() {
+        vpPager.setOnPageChangeListener(new ViewPager.OnPageChangeListener() {
             @Override
-            public void run() {
-//                start_camera();
+            public void onPageScrolled(int i, float v, int i1) {
+                GLSurfaceView glSurfaceView = new GLSurfaceView(MainActivity.this);
+                glSurfaceView.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                gl.removeAllViews();
+                gl.addView(glSurfaceView);
+                mMediaPlayerWrapper = null;
+                mVRLibrary = null;
+                mMediaPlayerWrapper = new MediaPlayerWrapper();
+                Uri uri = Uri.fromFile(new File(Environment.getExternalStorageDirectory().getPath() + "/test/" + /*getFile_path()*/"demo_video" + i + ".mp4"));
+                initVRLibrary(uri, glSurfaceView);
+                mMediaPlayerWrapper.init();
+
+
             }
-        }, 2000);
-        super.onResume();
-    }
 
-    private void captureImage() {
-        // TODO Auto-generated method stub
-        camera.takePicture(shutterCallback, rawCallback, jpegCallback);
-    }
+            @Override
+            public void onPageSelected(int i) {
 
-    private void start_camera() {
-        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.N) {
-            try {
-                camera = android.hardware.Camera.open();
-            } catch (RuntimeException e) {
-                Log.e(tag, "init_camera: " + e);
-                return;
             }
-            android.hardware.Camera.Parameters param;
-            param = camera.getParameters();
-            //modify parameter
-            param.setPreviewFrameRate(60);
-            camera.setParameters(param);
-            camera.setDisplayOrientation(90);
-            try {
-                camera.setPreviewDisplay(surfaceHolder);
-                camera.startPreview();
-                //camera.takePicture(shutter, raw, jpeg)
-            } catch (Exception e) {
-                Log.e(tag, "init_camera: " + e);
-                return;
-            }
-        }
-    }
 
-    private void stop_camera() {
-        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.N) {
-            camera.stopPreview();
-            camera.release();
-        }
-    }
+            @Override
+            public void onPageScrollStateChanged(int i) {
 
-    @Override
-    protected void onStop() {
-        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.N) {
-            stop_camera();
-
-        }
-
-        handlers.removeCallbacksAndMessages(null);
-        super.onStop();
-    }
-
-    @TargetApi(Build.VERSION_CODES.JELLY_BEAN)
-    private void setupOnSystemVisibilityChangeListener() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.JELLY_BEAN) {
-            return;
-        }
-        getWindow().getDecorView().setOnSystemUiVisibilityChangeListener(visibility -> {
-            // Note that system bars will only be "visible" if none of the
-            // LOW_PROFILE, HIDE_NAVIGATION, or FULLSCREEN flags are set.
-            if ((visibility & View.SYSTEM_UI_FLAG_FULLSCREEN) == 0) {
-                // The system bars are visible. Make any desired
-                if (immersiveMode) hideSystemUIDelayed(5000);
             }
         });
     }
 
-    @Override
-    public void onWindowFocusChanged(boolean hasFocus) {
-        super.onWindowFocusChanged(hasFocus);
-        if (hasFocus) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
-                if (immersiveMode) hideSystemUIDelayed(5000);
+
+    public void find() {
+        shaking = findViewById(R.id.shaking);
+        gl = findViewById(R.id.gl);
+    }
+
+    public void shakeEvent() {
+        ShakeListener shakeListener = new ShakeListener(MainActivity.this);
+        shakeListener.setOnShakeListener(new ShakeListener.OnShakeListener() {
+            @Override
+            public void onShake() {
+                Toast.makeText(MainActivity.this, "wow your phone is shaking :D", Toast.LENGTH_SHORT).show();
             }
-        }
+        });
     }
 
-    private void hideSystemUIDelayed(long millis) {
-        handler.postDelayed(this::hideSystemUI, millis);
+    public void hideView() {
+        Handler handler = new Handler();
+        handler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                shaking.animate().alpha(0.0f).setDuration(500);
+            }
+        }, 8000);
+
+
     }
 
-    private void hideSystemUI() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
-            hideSystemUIKitKat();
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
-            hideSystemUIJellyBean();
-        }
+    private void initVRLibrary(final Uri uri, GLSurfaceView glSurfaceView) {
+        // new instance
+        mVRLibrary = MDVRLibrary.with(MainActivity.this)
+                .displayMode(MDVRLibrary.DISPLAY_MODE_NORMAL)
+                .interactiveMode(MDVRLibrary.INTERACTIVE_MODE_MOTION_WITH_TOUCH)
+                .asVideo(new MDVRLibrary.IOnSurfaceReadyCallback() {
+                    @Override
+                    public void onSurfaceReady(Surface surface) {
+                        Uri path = uri;
+                        mMediaPlayerWrapper.openRemoteFile(path.toString());
+                        mMediaPlayerWrapper.prepare();
+                        mMediaPlayerWrapper.setSurface(surface);
+                    }
+                })
+                .build(glSurfaceView);
     }
 
-    @TargetApi(Build.VERSION_CODES.KITKAT)
-    private void hideSystemUIKitKat() {
-        final View decorView = getWindow().getDecorView();
-        decorView.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION // hide nav bar
-                | View.SYSTEM_UI_FLAG_FULLSCREEN // hide status bar
-                | View.SYSTEM_UI_FLAG_IMMERSIVE);
-    }
-
-    @TargetApi(Build.VERSION_CODES.JELLY_BEAN)
-    private void hideSystemUIJellyBean() {
-        final View decorView = getWindow().getDecorView();
-        decorView.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_LOW_PROFILE);
-    }
-
-    public void Load3DModel(LinearLayout view) {
-        //Bundle bundle = getIntent().getExtras();
-        //file_path = bundle.getString("file_name");
-        Uri uri = Uri.fromFile(new File(Environment.getExternalStorageDirectory().getPath() + "/test/" + /*getFile_path()*/"BMW X5 4.obj"));
-
-        this.paramUri = uri;
-        this.paramType = 0;
-        this.immersiveMode = true;
-
-        try {
-            String[] backgroundColors = "(255 255 255 0.8".split(" ");
-            backgroundColor[0] = Float.parseFloat(backgroundColors[0]);
-            backgroundColor[1] = Float.parseFloat(backgroundColors[1]);
-            backgroundColor[2] = Float.parseFloat(backgroundColors[2]);
-            backgroundColor[3] = Float.parseFloat(backgroundColors[3]);
-        } catch (Exception ex) {
-            // Assuming default background color
-        }
-
-        handler = new Handler(getMainLooper());
-        scene = new SceneLoader(this);
-        scene.init();
-        gLView = new ModelSurfaceView(this);
-        view.addView(gLView);
-
-        setupOnSystemVisibilityChangeListener();
-    }
-
-
-    public int getParamType() {
-        return paramType;
-    }
-
-    public float[] getBackgroundColor() {
-        return backgroundColor;
-    }
-
-    public SceneLoader getScene() {
-        return scene;
-    }
-
-    public ModelSurfaceView getGLView() {
-        return gLView;
-    }
-
-    public Uri getParamUri() {
-        return paramUri;
-    }
-
-    public String getFile_path() {
-        return file_path;
-    }
-
-    public void showPermissionError() {
-        Toast.makeText(this, "permission error", Toast.LENGTH_SHORT).show();
-        this.finish();
-    }
 
     @Override
-    public void onRequestPermissionsResult(int requestCode, String permissions[],
-                                           int[] grantResults) {
-        switch (requestCode) {
-            case 110: {
-                if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                    Load3DModel(view3d);
-                } else {
-                    showPermissionError();
-                }
-                return;
-            }
-        }
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        mVRLibrary.onOrientationChanged(MainActivity.this);
     }
+
 
 }
-
