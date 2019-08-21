@@ -2,7 +2,6 @@ package com.example.a3d;
 
 import android.content.Intent;
 import android.content.res.Configuration;
-import android.graphics.Matrix;
 import android.net.Uri;
 import android.opengl.GLSurfaceView;
 import android.os.Bundle;
@@ -14,28 +13,22 @@ import android.view.Surface;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.Animation;
-import android.view.animation.AnimationSet;
 import android.view.animation.AnimationUtils;
-import android.view.animation.DecelerateInterpolator;
 import android.view.animation.RotateAnimation;
-import android.view.animation.TranslateAnimation;
 import android.widget.ExpandableListView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 import androidx.core.content.ContextCompat;
-import androidx.core.view.GestureDetectorCompat;
 import androidx.fragment.app.Fragment;
 import androidx.viewpager.widget.ViewPager;
 
 import com.asha.vrlib.MDVRLibrary;
-import com.example.a3d.Activity.MainPage;
 import com.example.a3d.Activity.profile;
 import com.example.a3d.utils.OnSwipeTouchListener;
 import com.example.a3d.utils.ShakeListener;
@@ -59,7 +52,7 @@ public class MainActivity extends AppCompatActivity {
 
     int once = 0;
 
-    CardView shopcart;
+    CardView shop_cart;
 
 
     /*menu*/
@@ -207,6 +200,16 @@ public class MainActivity extends AppCompatActivity {
 
         menu_icon = findViewById(R.id.menu_icon);
 
+        shop_cart = findViewById(R.id.shop_cart);
+
+
+        shop_cart.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, ShopCartActivity.class);
+            startActivity(intent);
+        });
+
+
+
         /*end menu*/
 
     }
@@ -324,6 +327,7 @@ public class MainActivity extends AppCompatActivity {
         hideView();
         loadMenu();
 
+
     }
 
     public void second() {
@@ -402,12 +406,9 @@ public class MainActivity extends AppCompatActivity {
         lister();
 
 
-        shopcart.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(MainActivity.this, profile.class);
-
-            }
+        shop_cart.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, ShopCartActivity.class);
+            startActivity(intent);
         });
 
     }
@@ -466,7 +467,16 @@ public class MainActivity extends AppCompatActivity {
         linear_category = findViewById(R.id.linear_category);
         linear_home = findViewById(R.id.linear_home);
         linear_360 = findViewById(R.id.linear_360);
-        shopcart = findViewById(R.id.img);
+        shop_cart = findViewById(R.id.shop_cart);
+
+
+        LinearLayout profile = findViewById(R.id.profile);
+        profile.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, profile.class);
+            startActivity(intent);
+        });
+
+
 
     }
 

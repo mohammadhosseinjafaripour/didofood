@@ -38,7 +38,7 @@ public class ReserveSingleActivity extends AppCompatActivity {
     Button information, tables, comments;
     Boolean flag_info = false, flag_tables = true, flag_comments = false;
     int animation_time = 200;
-    LinearLayout tables_linear, information_linear;
+    LinearLayout tables_linear, information_linear, opinion_linear;
     ImageView prev, next, decrease, increase;
     TextView dayofyear, reservation_count;
     PersianCalendarView persian_calendar;
@@ -57,7 +57,14 @@ public class ReserveSingleActivity extends AppCompatActivity {
         prepareNumeric();
         clickListener();
         prepareCalendar();
+        prepareOpinionRecyclerView();
+        timeDeIncrease();
 
+
+    }
+
+
+    public void timeDeIncrease() {
         decrease.setOnClickListener(v -> {
             v.startAnimation(anim);
             if (selected_user.equals("1")) {
@@ -73,8 +80,6 @@ public class ReserveSingleActivity extends AppCompatActivity {
             selected_user = String.valueOf(Integer.parseInt(selected_user) + 1);
             reservation_count.setText(selected_user + " نفر ");
         });
-
-
     }
 
     public void prepareCalendar() {
@@ -113,33 +118,28 @@ public class ReserveSingleActivity extends AppCompatActivity {
     }
 
     public void clickListener() {
-        information.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                informationAnimation(v);
-                if (flag_info) {
-                    // TODO: 14/08/2019 add comment layout here too
-                    information_linear.setVisibility(View.VISIBLE);
-                    tables_linear.setVisibility(View.GONE);
-                }
+        information.setOnClickListener(v -> {
+            informationAnimation(v);
+            if (flag_info) {
+                information_linear.setVisibility(View.VISIBLE);
+                tables_linear.setVisibility(View.GONE);
+                opinion_linear.setVisibility(View.GONE);
+            }
 
+        });
+        tables.setOnClickListener(v -> {
+            tablesAnimation(v);
+            if (flag_tables) {
+                tables_linear.setVisibility(View.VISIBLE);
+                information_linear.setVisibility(View.GONE);
             }
         });
-        tables.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                tablesAnimation(v);
-                if (flag_tables) {
-                    // TODO: 14/08/2019 add comment layout here too
-                    tables_linear.setVisibility(View.VISIBLE);
-                    information_linear.setVisibility(View.GONE);
-                }
-            }
-        });
-        comments.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                commentsAnimation(v);
+        comments.setOnClickListener(v -> {
+            commentsAnimation(v);
+            if (flag_comments) {
+                information_linear.setVisibility(View.GONE);
+                tables_linear.setVisibility(View.GONE);
+                opinion_linear.setVisibility(View.VISIBLE);
             }
         });
     }
@@ -300,12 +300,12 @@ public class ReserveSingleActivity extends AppCompatActivity {
 
 
     public void prepareOpinionRecyclerView() {
-        RecyclerView recyclerView = findViewById(R.id.month_recycler);
+        RecyclerView recyclerView = findViewById(R.id.opinion_RecyclerView);
         List<OpinionModel> opinionModels = new ArrayList<>();
         /*temp data*/
-        opinionModels.add(new OpinionModel("مسعود","3.5","15 دقیقه پیش","سفارش شما در حال پیگیری است به مامور ارسال بزودی ارسال میشود."));
-        opinionModels.add(new OpinionModel("مسعود","3.5","15 دقیقه پیش","سفارش شما در حال پیگیری است به مامور ارسال بزودی ارسال میشود."));
-        opinionModels.add(new OpinionModel("مسعود","3.5","15 دقیقه پیش","سفارش شما در حال پیگیری است به مامور ارسال بزودی ارسال میشود."));
+        opinionModels.add(new OpinionModel("مسعود", "3.5", "15 دقیقه پیش", "سفارش شما در حال پیگیری است به مامور ارسال بزودی ارسال میشود."));
+        opinionModels.add(new OpinionModel("مسعود", "3.5", "15 دقیقه پیش", "سفارش شما در حال پیگیری است به مامور ارسال بزودی ارسال میشود."));
+        opinionModels.add(new OpinionModel("مسعود", "3.5", "15 دقیقه پیش", "سفارش شما در حال پیگیری است به مامور ارسال بزودی ارسال میشود."));
 
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         OpinionRecyclerViewAdapter adapter = new OpinionRecyclerViewAdapter(this, opinionModels);
@@ -353,6 +353,7 @@ public class ReserveSingleActivity extends AppCompatActivity {
 
         information_linear = findViewById(R.id.information_linear);
         tables_linear = findViewById(R.id.tables_linear);
+        opinion_linear = findViewById(R.id.opinion_linear);
 
         next = findViewById(R.id.next);
         prev = findViewById(R.id.prev);

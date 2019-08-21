@@ -1,5 +1,6 @@
 package com.example.a3d;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import android.view.LayoutInflater;
@@ -63,6 +64,14 @@ public class FoodFragment extends Fragment {
         sub_title_tv.setText(pagerModel.sub_title);
         rating.setRating(Float.parseFloat(pagerModel.star));
         rating_num.setText(pagerModel.rate);
+
+        view.findViewById(R.id.reserve_btn).setOnClickListener(v -> {
+            // TODO: 21/08/2019 sampel intent
+            Intent intent = new Intent(getContext(), ReserveSingleActivity.class);
+            startActivity(intent);
+        });
+
+
         return view;
     }
 
