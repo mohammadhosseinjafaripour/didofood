@@ -139,6 +139,7 @@ public class profile extends AppCompatActivity  implements View.OnClickListener{
 
 
 
+
             case R.id.creaditPage:
 
                 Intent intentCreaditPage = new Intent(profile.this, additionCredit.class);
