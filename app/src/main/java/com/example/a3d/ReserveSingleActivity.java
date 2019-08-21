@@ -298,6 +298,26 @@ public class ReserveSingleActivity extends AppCompatActivity {
         recyclerView.setAdapter(adapter);
     }
 
+
+    public void prepareOpinionRecyclerView() {
+        RecyclerView recyclerView = findViewById(R.id.month_recycler);
+        List<OpinionModel> opinionModels = new ArrayList<>();
+        /*temp data*/
+        opinionModels.add(new OpinionModel("مسعود","3.5","15 دقیقه پیش","سفارش شما در حال پیگیری است به مامور ارسال بزودی ارسال میشود."));
+        opinionModels.add(new OpinionModel("مسعود","3.5","15 دقیقه پیش","سفارش شما در حال پیگیری است به مامور ارسال بزودی ارسال میشود."));
+        opinionModels.add(new OpinionModel("مسعود","3.5","15 دقیقه پیش","سفارش شما در حال پیگیری است به مامور ارسال بزودی ارسال میشود."));
+
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        OpinionRecyclerViewAdapter adapter = new OpinionRecyclerViewAdapter(this, opinionModels);
+        adapter.setClickListener(new OpinionRecyclerViewAdapter.ItemClickListener() {
+            @Override
+            public void onItemClick(View view, int position) {
+
+            }
+        });
+        recyclerView.setAdapter(adapter);
+    }
+
     public static void setNumberPickerTextColor(NumberPicker numberPicker, int color) {
 
         try {
