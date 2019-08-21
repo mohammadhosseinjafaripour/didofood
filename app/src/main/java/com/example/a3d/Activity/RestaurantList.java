@@ -2,10 +2,13 @@
 package com.example.a3d.Activity;
 
 import android.content.Context;
+import android.content.Intent;
+import android.graphics.Color;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -22,7 +25,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 
-public class RestaurantList extends AppCompatActivity {
+public class RestaurantList extends AppCompatActivity implements View.OnClickListener{
   private static final int MAX_ITEMS_PER_REQUEST = 20;
   private static final int NUMBER_OF_ITEMS = 100;
   private static final int SIMULATED_LOADING_TIME_IN_MS = 1500;
@@ -35,6 +38,7 @@ public class RestaurantList extends AppCompatActivity {
   private List<String> items;
   private int page;
 
+  ImageView backButten,searchButten;
   @Override
   protected void attachBaseContext(Context newBase) {
     super.attachBaseContext(ViewPumpContextWrapper.wrap(newBase));
@@ -63,6 +67,11 @@ public class RestaurantList extends AppCompatActivity {
 
     recyclerView = (RecyclerView) findViewById(R.id.recycler_view);
     progressBar = (ProgressBar) findViewById(R.id.progress_bar);
+    backButten = findViewById(R.id.backButten);
+    searchButten =  findViewById(R.id.searchButten);
+
+    backButten.setOnClickListener(this);
+    searchButten.setOnClickListener(this);
   }
 
   private void initRecyclerView() {
@@ -122,5 +131,19 @@ public class RestaurantList extends AppCompatActivity {
         progressBar.setVisibility(View.GONE);
       }
     }.execute();
+  }
+
+  @Override
+  public void onClick(View view) {
+    switch (view.getId()) {
+      case R.id.backButten:
+        finish();
+        break;
+      case R.id.searchButten:
+        Intent intentIdbuttenGetRezerve = new Intent(RestaurantList.this, RestaurantListSearch.class);
+        startActivity(intentIdbuttenGetRezerve);
+        break;
+
+    }
   }
 }

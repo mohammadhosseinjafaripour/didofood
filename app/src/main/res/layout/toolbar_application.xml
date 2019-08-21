@@ -20,7 +20,7 @@
             >
 
             <ImageView
-                android:src="@drawable/ic_bell"
+                android:src="@drawable/ic_arrow_left"
                 android:layout_marginRight="21dp"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"

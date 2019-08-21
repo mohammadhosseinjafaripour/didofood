@@ -179,9 +179,9 @@ public class loginPage extends Activity implements View.OnClickListener {
 
 
     private void setSpinner() {
-        foodCategoryModelList.add(new FoodCategoryModel(R.drawable.ic_bell, "سسس"));
-        foodCategoryModelList.add(new FoodCategoryModel(R.drawable.ic_bell, "سسس"));
-        foodCategoryModelList.add(new FoodCategoryModel(R.drawable.ic_bell, "سسس"));
+        foodCategoryModelList.add(new FoodCategoryModel(R.drawable.ir, ""));
+        foodCategoryModelList.add(new FoodCategoryModel(R.drawable.is, ""));
+
 
         spinner.setAdapter(spinnerAdapter);
 

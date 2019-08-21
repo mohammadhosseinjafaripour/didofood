@@ -1,6 +1,8 @@
 package com.example.a3d.Activity;
 
 import android.content.Context;
+import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 
 import com.example.a3d.amir.adapter.Best_pelatos_in_main_Adapter;
@@ -18,17 +20,18 @@ import androidx.recyclerview.widget.RecyclerView;
 import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper;
 
 import android.view.View;
+import android.widget.RelativeLayout;
 
 import com.example.a3d.R;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class profile extends AppCompatActivity {
+public class profile extends AppCompatActivity  implements View.OnClickListener{
     List<Providers> BestProviders = new ArrayList<>();
     RecyclerView best_resturan_recy;
     Best_pelatos_in_main_Adapter best_pelatos_in_main_adapter;
-
+    RelativeLayout editUserAcount,idbuttenGetRezerve,reletiveTheAddress,bookmarkResturan,settingButten;
 
     @Override
     protected void attachBaseContext(Context newBase) {
@@ -50,8 +53,23 @@ public class profile extends AppCompatActivity {
         best_resturan_recy.setLayoutManager(new LinearLayoutManager(profile.this, LinearLayoutManager.HORIZONTAL, false));
         best_resturan_recy.addOnItemTouchListener(new SpOnItemTouchListener());
 
+        init();
         GetBestProviders();
     }
+
+    public void init(){
+        editUserAcount = findViewById(R.id.editUserAcount);
+        idbuttenGetRezerve = findViewById(R.id.idbuttenGetRezerve);
+        reletiveTheAddress = findViewById(R.id.reletiveTheAddress);
+        bookmarkResturan = findViewById(R.id.bookmarkResturan);
+        settingButten = findViewById(R.id.settingButten);
+
+        editUserAcount.setOnClickListener(this);
+        idbuttenGetRezerve.setOnClickListener(this);
+        reletiveTheAddress.setOnClickListener(this);
+        bookmarkResturan.setOnClickListener(this);
+        settingButten.setOnClickListener(this);
+           }
 
 
     //متدی جهت گرفتن لیست تمامی پلاتو های منتخب
@@ -110,4 +128,37 @@ public class profile extends AppCompatActivity {
 
     }
 
+
+    @Override
+    public void onClick(View view) {
+        switch (view.getId()) {
+            case R.id.editUserAcount:
+
+                Intent intent = new Intent(profile.this, editProfile.class);
+                startActivity(intent);
+                break;
+
+            case R.id.idbuttenGetRezerve:
+
+                Intent intentIdbuttenGetRezerve = new Intent(profile.this, RestaurantList.class);
+                startActivity(intentIdbuttenGetRezerve);
+                break;
+
+            case R.id.reletiveTheAddress:
+
+                break;
+
+            case R.id.bookmarkResturan:
+
+                Intent intenTbookmarkResturan = new Intent(profile.this, RestaurantListMontakhab.class);
+                startActivity(intenTbookmarkResturan);
+                break;
+
+            case R.id.settingButten:
+
+                Intent intentSettingButten = new Intent(profile.this, settingPage.class);
+                startActivity(intentSettingButten);
+                break;
+        }
+    }
 }

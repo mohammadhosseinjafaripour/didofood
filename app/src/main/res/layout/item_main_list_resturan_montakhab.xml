@@ -36,17 +36,27 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-        <LinearLayout
-            android:layout_marginTop="21dp"
+        <RelativeLayout
+            android:layout_marginTop="17dp"
           android:layout_alignParentTop="true"
-            android:gravity="right|center_vertical"
+            android:gravity="center_vertical"
             android:orientation="horizontal"
             android:layout_width="match_parent"
             android:layout_height="62dp">
 
+          <ImageView
+              android:layout_marginTop="8dp"
+              android:layout_marginLeft="20dp"
+              android:layout_alignParentLeft="true"
+              android:src="@drawable/ic_favorite"
+              android:layout_gravity="left"
+              android:layout_width="27dp"
+              android:layout_height="27dp" />
+
 
           <LinearLayout
-              android:layout_marginRight="9dp"
+              android:layout_toLeftOf="@+id/pictureofItem"
+              android:layout_marginRight="10dp"
               android:layout_gravity="center_vertical"
               android:orientation="vertical"
               android:layout_width="wrap_content"
@@ -83,7 +93,8 @@
                 android:layout_height="wrap_content"/>
           </LinearLayout>
           <androidx.cardview.widget.CardView
-
+              android:id="@+id/pictureofItem"
+              android:layout_marginTop="11dp"
               app:cardElevation="4dp"
               app:cardCornerRadius="8dp"
               app:cardPreventCornerOverlap="false"
@@ -106,7 +117,7 @@
 
 
 
-        </LinearLayout>
+        </RelativeLayout>
 
           <RelativeLayout
               android:layout_alignParentBottom="true"
@@ -163,6 +174,7 @@
                   >
 
                 <ImageView
+                    android:elevation="10dp"
                     android:src="@drawable/ic_360"
                     android:layout_gravity="center"
 

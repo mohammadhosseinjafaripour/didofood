@@ -28,6 +28,18 @@
                 android:layout_width="match_parent"
                 android:layout_height="80dp">
 
+                <RelativeLayout
+                    android:id="@+id/settingButten"
+                    android:layout_marginRight="20dp"
+                    android:background="@drawable/ic_bell"
+                    android:layout_marginLeft="19dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"></RelativeLayout>
+
+
+
                 <TextView
                     android:textAppearance="@style/TextAppearance.Bold"
                     android:layout_centerInParent="true"
@@ -43,8 +55,8 @@
                     android:layout_marginLeft="19dp"
                     android:layout_alignParentStart="true"
                     android:layout_centerVertical="true"
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"></RelativeLayout>
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"></RelativeLayout>
 
             </RelativeLayout>
 
@@ -75,6 +87,7 @@
 
 
                 <RelativeLayout
+                    android:id="@+id/relativeAdd"
                     android:layout_marginRight="65dp"
                     android:layout_alignRight="@+id/pictureOfProfile"
                     android:layout_centerHorizontal="true"
@@ -146,49 +159,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <LinearLayout
-                android:id="@+id/linearLayout2"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentRight="true"
-                android:layout_marginRight="20dp"
-                android:gravity="center"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:textAppearance="@style/TextAppearance.Bold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="رستوران های منتخب"
-                    android:textColor="#40494f"
-                    android:textSize="18dp" />
-
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/linearLayout22"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:layout_alignParentLeft="true"
-                android:layout_marginLeft="20dp"
-                android:gravity="center"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:textAppearance="@style/TextAppearance.Bold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="نمایش همه"
-                    android:textColor="#ffc75f"
-                    android:textSize="18dp" />
-
-
-            </LinearLayout>
 
 
             <RelativeLayout
+                android:visibility="gone"
                 android:layout_marginTop="20dp"
                 android:layout_width="match_parent"
                 android:layout_height="190dp"
@@ -240,12 +214,12 @@
         </RelativeLayout>
         <RelativeLayout
             android:layout_below="@+id/relativeLayoutBest"
-
+            android:id="@+id/idbuttenGetRezerve"
             android:layout_width="match_parent"
             android:layout_height="58dp"
             android:layout_marginLeft="20dp"
             android:layout_marginRight="20dp"
-            android:layout_marginBottom="22dp"
+            android:layout_marginBottom="17dp"
             android:layout_marginTop="10dp"
             android:background="@drawable/btn_with_corner_blue_light"
             android:gravity="right">
@@ -260,9 +234,95 @@
                 android:layout_alignParentEnd="true"
                 android:layout_alignParentRight="true"
                 android:gravity="center"
-                android:text="باشگاه مشتریان"
-                android:textColor="#ffc75f"
+                android:text="فهرست رزور ها و سفارش ها"
+                android:textColor="#FFFFFF"
                 android:textSize="19dp" />
+
+
+            <ImageView
+                android:layout_marginLeft="25dp"
+                android:layout_centerVertical="true"
+                android:src="@drawable/ic_arrow_e"
+                android:layout_width="30dp"
+                android:layout_height="20dp" />
+
+
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_below="@+id/idbuttenGetRezerve"
+            android:id="@+id/reletiveTheAddress"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:layout_marginLeft="20dp"
+            android:layout_marginRight="20dp"
+            android:layout_marginBottom="17dp"
+            android:background="@drawable/btn_with_corner_blue_light"
+            android:gravity="right">
+
+
+            <TextView
+                android:textAppearance="@style/TextAppearance.Bold"
+                android:layout_marginRight="26dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentRight="true"
+                android:gravity="center"
+                android:text="آدرس ها"
+                android:textColor="#FFFFFF"
+                android:textSize="19dp" />
+
+
+            <ImageView
+                android:layout_marginLeft="25dp"
+                android:layout_centerVertical="true"
+                android:src="@drawable/ic_arrow_e"
+                android:layout_width="30dp"
+                android:layout_height="20dp" />
+
+
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/bookmarkResturan"
+            android:layout_below="@+id/reletiveTheAddress"
+
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:layout_marginLeft="20dp"
+            android:layout_marginRight="20dp"
+            android:layout_marginBottom="22dp"
+
+            android:background="@drawable/btn_with_corner_blue_light"
+            android:gravity="right">
+
+
+            <TextView
+                android:textAppearance="@style/TextAppearance.Bold"
+                android:layout_marginRight="26dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentRight="true"
+                android:gravity="center"
+                android:text="رستوران های منتخب"
+                android:textColor="#FFFFFF"
+                android:textSize="19dp" />
+
+
+            <ImageView
+                android:layout_marginLeft="25dp"
+                android:layout_centerVertical="true"
+                android:src="@drawable/ic_arrow_e"
+                android:layout_width="30dp"
+                android:layout_height="20dp" />
 
 
 
