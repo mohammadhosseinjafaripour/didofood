@@ -20,6 +20,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper;
 
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.RelativeLayout;
 
 import com.example.a3d.R;
@@ -32,7 +33,7 @@ public class profile extends AppCompatActivity  implements View.OnClickListener{
     RecyclerView best_resturan_recy;
     Best_pelatos_in_main_Adapter best_pelatos_in_main_adapter;
     RelativeLayout editUserAcount,idbuttenGetRezerve,reletiveTheAddress,bookmarkResturan,settingButten;
-
+    ImageView creaditPage;
     @Override
     protected void attachBaseContext(Context newBase) {
         super.attachBaseContext(CalligraphyContextWrapper.wrap(newBase));
@@ -63,12 +64,14 @@ public class profile extends AppCompatActivity  implements View.OnClickListener{
         reletiveTheAddress = findViewById(R.id.reletiveTheAddress);
         bookmarkResturan = findViewById(R.id.bookmarkResturan);
         settingButten = findViewById(R.id.settingButten);
+        creaditPage = findViewById(R.id.creaditPage);
 
         editUserAcount.setOnClickListener(this);
         idbuttenGetRezerve.setOnClickListener(this);
         reletiveTheAddress.setOnClickListener(this);
         bookmarkResturan.setOnClickListener(this);
         settingButten.setOnClickListener(this);
+        creaditPage.setOnClickListener(this);
            }
 
 
@@ -132,6 +135,15 @@ public class profile extends AppCompatActivity  implements View.OnClickListener{
     @Override
     public void onClick(View view) {
         switch (view.getId()) {
+
+
+
+            case R.id.creaditPage:
+
+                Intent intentCreaditPage = new Intent(profile.this, additionCredit.class);
+                startActivity(intentCreaditPage);
+                break;
+
             case R.id.editUserAcount:
 
                 Intent intent = new Intent(profile.this, editProfile.class);

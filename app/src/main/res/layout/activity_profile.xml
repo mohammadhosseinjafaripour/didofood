@@ -78,6 +78,7 @@
                     android:layout_height="45dp" />
 
                 <ImageView
+                    android:id="@+id/creaditPage"
                     android:src="@drawable/ic_group_7"
                     android:layout_centerVertical="true"
                     android:layout_marginLeft="20dp"

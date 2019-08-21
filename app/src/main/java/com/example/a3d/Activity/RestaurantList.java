@@ -10,9 +10,12 @@ import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
+import android.widget.TextView;
+
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import io.github.inflationx.viewpump.ViewPumpContextWrapper;
@@ -39,6 +42,10 @@ public class RestaurantList extends AppCompatActivity implements View.OnClickLis
   private int page;
 
   ImageView backButten,searchButten;
+
+  CardView reserverCardView,orderButtenCardView;
+
+  TextView textButtenRezerve,textButtenOrder;
   @Override
   protected void attachBaseContext(Context newBase) {
     super.attachBaseContext(ViewPumpContextWrapper.wrap(newBase));
@@ -69,9 +76,16 @@ public class RestaurantList extends AppCompatActivity implements View.OnClickLis
     progressBar = (ProgressBar) findViewById(R.id.progress_bar);
     backButten = findViewById(R.id.backButten);
     searchButten =  findViewById(R.id.searchButten);
+    reserverCardView =  findViewById(R.id.reserverCardView);
+    orderButtenCardView =  findViewById(R.id.orderButtenCardView);
+    textButtenRezerve =  findViewById(R.id.textButtenRezerve);
+    textButtenOrder =  findViewById(R.id.textButtenOrder);
 
     backButten.setOnClickListener(this);
     searchButten.setOnClickListener(this);
+    reserverCardView.setOnClickListener(this);
+    orderButtenCardView.setOnClickListener(this);
+
   }
 
   private void initRecyclerView() {
@@ -136,12 +150,30 @@ public class RestaurantList extends AppCompatActivity implements View.OnClickLis
   @Override
   public void onClick(View view) {
     switch (view.getId()) {
+
       case R.id.backButten:
         finish();
         break;
+
       case R.id.searchButten:
         Intent intentIdbuttenGetRezerve = new Intent(RestaurantList.this, RestaurantListSearch.class);
         startActivity(intentIdbuttenGetRezerve);
+        break;
+
+      case R.id.reserverCardView:
+        reserverCardView.setCardBackgroundColor((Color.parseColor("#424c72")));
+        orderButtenCardView.setCardBackgroundColor((Color.parseColor("#ffffff")));
+        textButtenRezerve.setTextColor((Color.parseColor("#ffffff")));
+        textButtenOrder.setTextColor((Color.parseColor("#80444343")));
+
+        break;
+
+      case R.id.orderButtenCardView:
+        reserverCardView.setCardBackgroundColor((Color.parseColor("#ffffff")));
+        orderButtenCardView.setCardBackgroundColor((Color.parseColor("#424c72")));
+
+        textButtenRezerve.setTextColor((Color.parseColor("#80444343")));
+        textButtenOrder.setTextColor((Color.parseColor("#ffffff")));
         break;
 
     }
