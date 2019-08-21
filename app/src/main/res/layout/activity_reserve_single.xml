@@ -161,7 +161,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:visibility="gone">
+            android:visibility="visible">
             <!--calendar section-->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
@@ -579,7 +579,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:orientation="vertical"
-            android:visibility="visible">
+            android:visibility="gone">
 
 
             <androidx.cardview.widget.CardView
@@ -629,7 +629,6 @@
                             android:progressBackgroundTint="#33000000"
                             android:progressTint="#ffbc40"
                             android:rating="4"
-                            android:rotationY="180"
                             android:scaleX=".6"
                             android:scaleY=".6"
                             android:stepSize="0.5"
@@ -664,6 +663,7 @@
 
 
             <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/opinion_RecyclerView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"></androidx.recyclerview.widget.RecyclerView>
 

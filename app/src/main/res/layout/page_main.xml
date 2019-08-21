@@ -1,764 +1,772 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/drawerlayout"
+    android:id="@+id/linear"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:clipChildren="false"
-    android:clipToPadding="false">
+    android:layout_height="match_parent">
 
 
-    <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:custom="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
-        android:id="@+id/layout_main"
+    <ScrollView
+        android:id="@+id/scrollable"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#ffffff"
-        tools:context="ir.silverpath.pelart_client.activity.activitys.MainActivity">
+
+        android:fillViewport="true">
 
 
-        <RelativeLayout
+        <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+            xmlns:app="http://schemas.android.com/apk/res-auto"
+            xmlns:custom="http://schemas.android.com/apk/res-auto"
+            xmlns:tools="http://schemas.android.com/tools"
+            android:id="@+id/layout_main"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_below="@+id/relativeLayout4"
-            android:layout_marginTop="-5dp">
+            android:background="#ffffff"
+            tools:context="ir.silverpath.pelart_client.activity.activitys.MainActivity">
 
 
             <RelativeLayout
-                android:id="@+id/paralax"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:clipChildren="false"
-                android:clipToPadding="false"
-                android:scrollbars="none">
+                android:layout_below="@+id/relativeLayout4"
+                android:layout_marginTop="-5dp">
 
-                <LinearLayout
+
+                <RelativeLayout
+                    android:id="@+id/paralax"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                    android:layout_height="match_parent"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:scrollbars="none">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="200dp"
-                        android:layout_marginTop="27dp"
+                        android:layout_height="wrap_content"
                         android:orientation="vertical">
 
-                        <RelativeLayout
-
+                        <LinearLayout
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent">
+                            android:layout_height="200dp"
+                            android:layout_marginTop="27dp"
+                            android:orientation="vertical">
 
-                            <LinearLayout
+                            <RelativeLayout
 
                                 android:layout_width="match_parent"
-                                android:layout_height="220dp"
-                                android:orientation="horizontal">
+                                android:layout_height="match_parent">
 
+                                <LinearLayout
 
-                                <com.daimajia.slider.library.SliderLayout
-                                    android:id="@+id/slider"
                                     android:layout_width="match_parent"
-                                    android:layout_height="190dp"
-                                    android:layout_marginLeft="20dp"
-                                    android:layout_marginRight="20dp"
-                                    custom:auto_cycle="true"
-                                    custom:indicator_visibility="visible"
-                                    custom:pager_animation="Accordion"
-                                    custom:pager_animation_span="1100" />
+                                    android:layout_height="220dp"
+                                    android:orientation="horizontal">
+
+
+                                    <com.daimajia.slider.library.SliderLayout
+                                        android:id="@+id/slider"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="190dp"
+                                        android:layout_marginLeft="20dp"
+                                        android:layout_marginRight="20dp"
+                                        custom:auto_cycle="true"
+                                        custom:indicator_visibility="visible"
+                                        custom:pager_animation="Accordion"
+                                        custom:pager_animation_span="1100" />
+
+                                </LinearLayout>
+
+
+                            </RelativeLayout>
+                        </LinearLayout>
+
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="160dp"
+
+                            android:layout_marginLeft="19dp"
+                            android:layout_marginTop="13dp"
+                            android:layout_marginRight="19dp">
+
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="bottom"
+                                android:layout_weight="1"
+                                android:gravity="center_horizontal"
+                                android:orientation="vertical">
+
+
+                                <androidx.cardview.widget.CardView xmlns:card_view="http://schemas.android.com/apk/res-auto"
+                                    android:layout_width="113dp"
+                                    android:layout_height="113dp"
+                                    android:clipChildren="false"
+                                    android:clipToPadding="false"
+                                    android:divider="@android:color/transparent"
+                                    android:dividerHeight="0.0px"
+                                    android:elevation="8dp"
+                                    card_view:cardBackgroundColor="#ffffff"
+                                    card_view:cardCornerRadius="48dp"
+                                    card_view:cardElevation="2dp"
+                                    card_view:cardPreventCornerOverlap="false">
+
+
+                                    <ImageView
+                                        android:layout_width="45dp"
+                                        android:layout_height="45dp"
+                                        android:layout_gravity="center"
+                                        android:src="@drawable/ic_coffee" />
+
+                                </androidx.cardview.widget.CardView>
+
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:text="کافه و نوشیدنی"
+                                    android:textAppearance="@style/TextAppearance.Bold"
+                                    android:textColor="#000000"
+                                    android:textSize="17dp" />
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="bottom"
+                                android:layout_weight="1"
+                                android:gravity="center_horizontal"
+                                android:orientation="vertical">
+
+
+                                <androidx.cardview.widget.CardView xmlns:card_view="http://schemas.android.com/apk/res-auto"
+                                    android:layout_width="113dp"
+                                    android:layout_height="113dp"
+                                    android:clipChildren="false"
+                                    android:clipToPadding="false"
+                                    android:divider="@android:color/transparent"
+                                    android:dividerHeight="0.0px"
+                                    android:elevation="8dp"
+                                    android:textColor="#000000"
+                                    card_view:cardCornerRadius="48dp"
+                                    card_view:cardElevation="2dp"
+                                    card_view:cardPreventCornerOverlap="false">
+
+                                    <ImageView
+                                        android:layout_width="45dp"
+                                        android:layout_height="45dp"
+                                        android:layout_gravity="center"
+                                        android:src="@drawable/ic_cutlery" />
+
+                                </androidx.cardview.widget.CardView>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:text="رستوران"
+                                    android:textAppearance="@style/TextAppearance.Bold"
+                                    android:textColor="#000000"
+                                    android:textSize="17dp" />
+
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="bottom"
+                                android:layout_weight="1"
+                                android:gravity="center_horizontal"
+                                android:orientation="vertical">
+
+
+                                <androidx.cardview.widget.CardView xmlns:card_view="http://schemas.android.com/apk/res-auto"
+                                    android:layout_width="113dp"
+                                    android:layout_height="113dp"
+                                    android:clipChildren="false"
+                                    android:clipToPadding="false"
+                                    android:divider="@android:color/transparent"
+                                    android:dividerHeight="0.0px"
+                                    android:elevation="8dp"
+                                    android:textColor="#000000"
+                                    card_view:cardCornerRadius="48dp"
+                                    card_view:cardElevation="2dp"
+                                    card_view:cardPreventCornerOverlap="false">
+
+
+                                    <ImageView
+                                        android:layout_width="45dp"
+                                        android:layout_height="45dp"
+                                        android:layout_gravity="center"
+                                        android:src="@drawable/ic_donut" />
+
+
+                                </androidx.cardview.widget.CardView>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:text="قنادی"
+                                    android:textAppearance="@style/TextAppearance.Bold"
+                                    android:textColor="#000000"
+                                    android:textSize="17dp" />
+
 
                             </LinearLayout>
 
 
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginLeft="25dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginRight="25dp"
+                            android:background="#92CECCCC"></LinearLayout>
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:background="#ffffff">
+
+
+                            <RelativeLayout
+                                android:id="@+id/relativeLayoutBest"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp">
+
+                                <LinearLayout
+                                    android:id="@+id/linearLayout2"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentRight="true"
+                                    android:layout_marginRight="20dp"
+                                    android:gravity="center"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="برترین ها"
+                                        android:textAppearance="@style/TextAppearance.Heavy"
+                                        android:textColor="#40494f"
+                                        android:textSize="20dp" />
+
+
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/linearLayout22"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentStart="true"
+                                    android:layout_alignParentLeft="true"
+                                    android:layout_marginLeft="20dp"
+                                    android:gravity="center"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="مشاهده همه"
+                                        android:textAppearance="@style/TextAppearance.Medium"
+                                        android:textColor="#ffc75f"
+                                        android:textSize="20dp" />
+
+
+                                </LinearLayout>
+
+
+                                <RelativeLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="190dp"
+                                    android:layout_below="@+id/linearLayout2"
+                                    android:background="#ffffff">
+
+
+                                    <androidx.recyclerview.widget.RecyclerView
+                                        android:id="@+id/best_pelato_recy"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="190dp"
+                                        android:layout_alignParentRight="true"
+                                        android:visibility="gone">
+
+
+                                    </androidx.recyclerview.widget.RecyclerView>
+
+
+                                    <LinearLayout
+                                        android:id="@+id/layout_empty_best"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_alignParentTop="true"
+                                        android:layout_centerHorizontal="true"
+                                        android:layout_marginTop="20dp"
+                                        android:gravity="center"
+                                        android:orientation="vertical"
+                                        android:visibility="gone">
+
+                                        <ImageView
+                                            android:layout_width="45dp"
+                                            android:layout_height="45dp" />
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_centerHorizontal="true"
+                                            android:layout_marginTop="10dp"
+                                            android:maxLines="1"
+                                            android:text="اطلاعات یافت نشد!"
+                                            android:textColor="#ffffff"
+                                            android:textSize="17dp" />
+
+                                    </LinearLayout>
+
+                                </RelativeLayout>
+
+
+                            </RelativeLayout>
+
+                            <LinearLayout
+                                android:id="@+id/lineseperate2"
+
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:layout_below="@+id/relativeLayoutBest"
+                                android:layout_marginLeft="25dp"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginRight="25dp"
+                                android:background="#92CECCCC"
+                                android:orientation="vertical"></LinearLayout>
+
+
+                            <RelativeLayout
+                                android:id="@+id/relativeLayoutKinds"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_below="@+id/lineseperate2"
+                                android:layout_marginTop="10dp">
+
+                                <LinearLayout
+                                    android:id="@+id/linearLayout2"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentRight="true"
+                                    android:layout_marginRight="20dp"
+                                    android:gravity="center"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="دسته بندی ها"
+                                        android:textAppearance="@style/TextAppearance.Heavy"
+                                        android:textColor="#40494f"
+                                        android:textSize="20dp" />
+
+
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/linearLayout22"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentStart="true"
+                                    android:layout_alignParentLeft="true"
+                                    android:layout_marginLeft="20dp"
+                                    android:gravity="center"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="مشاهده همه"
+                                        android:textAppearance="@style/TextAppearance.Medium"
+                                        android:textColor="#ffc75f"
+                                        android:textSize="20dp" />
+
+
+                                </LinearLayout>
+
+
+                                <RelativeLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="170dp"
+                                    android:layout_below="@+id/linearLayout2"
+                                    android:background="#ffffff">
+
+
+                                    <androidx.recyclerview.widget.RecyclerView
+                                        android:id="@+id/kind_foot_recy"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="140dp"
+                                        android:layout_alignParentRight="true"
+                                        android:layout_marginTop="30dp">
+
+
+                                    </androidx.recyclerview.widget.RecyclerView>
+
+
+                                    <LinearLayout
+                                        android:id="@+id/layout_empty_best"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_alignParentTop="true"
+                                        android:layout_centerHorizontal="true"
+                                        android:layout_marginTop="20dp"
+                                        android:gravity="center"
+                                        android:orientation="vertical"
+                                        android:visibility="gone">
+
+                                        <ImageView
+                                            android:layout_width="45dp"
+                                            android:layout_height="45dp" />
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_centerHorizontal="true"
+                                            android:layout_marginTop="10dp"
+                                            android:maxLines="1"
+                                            android:text="اطلاعات یافت نشد!"
+                                            android:textColor="#ffff"
+                                            android:textSize="17dp" />
+
+                                    </LinearLayout>
+
+                                </RelativeLayout>
+
+
+                            </RelativeLayout>
+
+                            <LinearLayout
+                                android:id="@+id/lineseperate3"
+
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:layout_below="@+id/relativeLayoutKinds"
+                                android:layout_marginLeft="25dp"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginRight="25dp"
+                                android:background="#92CECCCC"
+                                android:orientation="vertical"></LinearLayout>
+
+                            <RelativeLayout
+                                android:id="@+id/relativeLayoutNew"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_below="@+id/lineseperate3"
+                                android:layout_marginTop="10dp">
+
+                                <LinearLayout
+                                    android:id="@+id/linearLayout23"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentRight="true"
+                                    android:layout_marginRight="20dp"
+                                    android:gravity="center"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="پیشنهادی ها"
+                                        android:textAppearance="@style/TextAppearance.Heavy"
+                                        android:textColor="#40494f"
+                                        android:textSize="20dp" />
+
+
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/linearLayout222"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentStart="true"
+                                    android:layout_alignParentLeft="true"
+                                    android:layout_marginLeft="20dp"
+                                    android:gravity="center"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="مشاهده همه"
+                                        android:textAppearance="@style/TextAppearance.Medium"
+                                        android:textColor="#ffc75f"
+                                        android:textSize="20dp" />
+
+
+                                </LinearLayout>
+
+
+                                <RelativeLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="190dp"
+                                    android:layout_below="@+id/linearLayout23"
+                                    android:background="#ffffff">
+
+
+                                    <androidx.recyclerview.widget.RecyclerView
+                                        android:id="@+id/offer_pelato_recy"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="190dp"
+                                        android:layout_alignParentRight="true">
+
+
+                                    </androidx.recyclerview.widget.RecyclerView>
+
+
+                                    <LinearLayout
+                                        android:id="@+id/layout_empty_best2"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_alignParentTop="true"
+                                        android:layout_centerHorizontal="true"
+                                        android:layout_marginTop="20dp"
+                                        android:gravity="center"
+                                        android:orientation="vertical"
+                                        android:visibility="gone">
+
+                                        <ImageView
+                                            android:layout_width="45dp"
+                                            android:layout_height="45dp" />
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_centerHorizontal="true"
+                                            android:layout_marginTop="10dp"
+                                            android:maxLines="1"
+                                            android:text="اطلاعات یافت نشد!"
+                                            android:textColor="#ffff"
+                                            android:textSize="17dp" />
+
+                                    </LinearLayout>
+
+                                </RelativeLayout>
+
+
+                            </RelativeLayout>
+
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_below="@+id/relativeLayoutNew"
+                                android:layout_marginTop="10dp">
+
+                                <LinearLayout
+                                    android:id="@+id/linearLayout233"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentRight="true"
+                                    android:layout_marginRight="20dp"
+                                    android:gravity="center"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="جدید ترین ها"
+                                        android:textAppearance="@style/TextAppearance.Heavy"
+                                        android:textColor="#40494f"
+                                        android:textSize="20dp" />
+
+
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/linearLayout222"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentStart="true"
+                                    android:layout_alignParentLeft="true"
+                                    android:layout_marginLeft="20dp"
+                                    android:gravity="center"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="مشاهده همه"
+                                        android:textAppearance="@style/TextAppearance.Medium"
+                                        android:textColor="#ffc75f"
+                                        android:textSize="20dp" />
+
+
+                                </LinearLayout>
+
+
+                                <RelativeLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="190dp"
+                                    android:layout_below="@+id/linearLayout233"
+                                    android:background="#ffffff">
+
+
+                                    <androidx.recyclerview.widget.RecyclerView
+                                        android:id="@+id/new_resturan_recy"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="190dp"
+                                        android:layout_alignParentRight="true">
+
+
+                                    </androidx.recyclerview.widget.RecyclerView>
+
+
+                                    <LinearLayout
+                                        android:id="@+id/layout_empty_best2"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_alignParentTop="true"
+                                        android:layout_centerHorizontal="true"
+                                        android:layout_marginTop="20dp"
+                                        android:gravity="center"
+                                        android:orientation="vertical"
+                                        android:visibility="gone">
+
+                                        <ImageView
+                                            android:layout_width="45dp"
+                                            android:layout_height="45dp" />
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_centerHorizontal="true"
+                                            android:layout_marginTop="10dp"
+                                            android:maxLines="1"
+                                            android:text="اطلاعات یافت نشد!"
+                                            android:textColor="#ffff"
+                                            android:textSize="17dp" />
+
+                                    </LinearLayout>
+
+                                </RelativeLayout>
+
+
+                            </RelativeLayout>
+
                         </RelativeLayout>
+
+
                     </LinearLayout>
 
-
-                    <LinearLayout
-                        android:layout_marginRight="19dp"
-                        android:layout_marginLeft="19dp"
-
-                        android:layout_marginTop="13dp"
-                        android:layout_width="match_parent"
-                        android:layout_height="160dp">
+                </RelativeLayout>
 
 
-                        <LinearLayout
-                            android:orientation="vertical"
-                            android:gravity="center_horizontal"
-                            android:layout_gravity="bottom"
-                            android:layout_weight="1"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent">
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/relativeLayout4"
+                android:layout_width="match_parent"
+                android:layout_height="65dp"
+                android:layout_alignParentTop="true"
+                android:layout_marginTop="41dp">
 
 
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="9dp"
+                    android:layout_alignParentBottom="true">
 
-                            <androidx.cardview.widget.CardView xmlns:card_view="http://schemas.android.com/apk/res-auto"
-                                android:layout_width="113dp"
-                                android:layout_height="113dp"
-                                android:clipChildren="false"
-                                android:clipToPadding="false"
-                                android:divider="@android:color/transparent"
-                                android:dividerHeight="0.0px"
-                                android:elevation="8dp"
-                                card_view:cardBackgroundColor="#ffffff"
-                                card_view:cardCornerRadius="48dp"
-                                card_view:cardElevation="2dp"
-                                card_view:cardPreventCornerOverlap="false">
+                </RelativeLayout>
 
+                <RelativeLayout
 
-                                <ImageView
-                                    android:layout_gravity="center"
-                                    android:src="@drawable/ic_coffee"
-                                    android:layout_width="45dp"
-                                    android:layout_height="45dp" />
+                    android:layout_width="match_parent"
+                    android:layout_height="69dp"
+                    android:layout_alignParentTop="true"
+                    android:background="#ffff">
 
-                            </androidx.cardview.widget.CardView>
-
-
-                            <TextView
-                                android:textAppearance="@style/TextAppearance.Bold"
-                                android:layout_marginTop="12dp"
-                                android:textColor="#000000"
-                                android:textSize="17dp"
-                                android:text="کافه و نوشیدنی"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content" />
-
-                        </LinearLayout>
-                        <LinearLayout
-                            android:orientation="vertical"
-                        android:gravity="center_horizontal"
-                        android:layout_gravity="bottom"
-                        android:layout_weight="1"
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent">
+                    <RelativeLayout
+                        android:id="@+id/drawer_icon"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentRight="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginRight="20dp">
 
 
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="خانه"
+                            android:textAppearance="@style/TextAppearance.Heavy"
+                            android:textColor="#292f54"
+                            android:textSize="30dp" />
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_alignParentLeft="true">
 
                         <androidx.cardview.widget.CardView xmlns:card_view="http://schemas.android.com/apk/res-auto"
-                            android:layout_width="113dp"
-                            android:layout_height="113dp"
+                            android:id="@+id/card_view_inner"
+                            android:layout_width="55dp"
+                            android:layout_height="55dp"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="20dp"
+                            android:layout_marginTop="3dp"
+                            android:layout_marginRight="5dp"
                             android:clipChildren="false"
                             android:clipToPadding="false"
                             android:divider="@android:color/transparent"
                             android:dividerHeight="0.0px"
                             android:elevation="8dp"
-                            android:textColor="#000000"
-                            card_view:cardCornerRadius="48dp"
+                            card_view:cardBackgroundColor="#ffff"
+                            card_view:cardCornerRadius="24dp"
                             card_view:cardElevation="2dp"
                             card_view:cardPreventCornerOverlap="false">
 
-                            <ImageView
-                                android:layout_gravity="center"
-                                android:src="@drawable/ic_cutlery"
-                                android:layout_width="45dp"
-                                android:layout_height="45dp" />
 
+                            <ImageView
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_bell" />
                         </androidx.cardview.widget.CardView>
 
-                            <TextView
-                                android:textAppearance="@style/TextAppearance.Bold"
-                                android:layout_marginTop="12dp"
-                                android:textColor="#000000"
-                                android:textSize="17dp"
-                                android:text="رستوران"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content" />
 
-
-                    </LinearLayout>
-                        <LinearLayout
-                            android:orientation="vertical"
-                            android:gravity="center_horizontal"
-                            android:layout_gravity="bottom"
-                            android:layout_weight="1"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent">
-
-
-
-                            <androidx.cardview.widget.CardView xmlns:card_view="http://schemas.android.com/apk/res-auto"
-                                android:layout_width="113dp"
-                                android:layout_height="113dp"
-                                android:clipChildren="false"
-                                android:clipToPadding="false"
-                                android:divider="@android:color/transparent"
-                                android:dividerHeight="0.0px"
-                                android:elevation="8dp"
-                                android:textColor="#000000"
-                                card_view:cardCornerRadius="48dp"
-                                card_view:cardElevation="2dp"
-                                card_view:cardPreventCornerOverlap="false">
-
-
-                                <ImageView
-                                    android:layout_gravity="center"
-                                    android:src="@drawable/ic_donut"
-                                    android:layout_width="45dp"
-                                    android:layout_height="45dp" />
-
-
-                            </androidx.cardview.widget.CardView>
-
-                            <TextView
-                                android:textAppearance="@style/TextAppearance.Bold"
-                                android:layout_marginTop="12dp"
-                                android:textColor="#000000"
-                                android:textSize="17dp"
-                                android:text="قنادی"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content" />
-
-
-                        </LinearLayout>
-
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_marginTop="10dp"
-                        android:layout_marginRight="25dp"
-                        android:layout_marginLeft="25dp"
-                        android:background="#92CECCCC"
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"></LinearLayout>
-
-                    <RelativeLayout
-                        android:layout_marginTop="8dp"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="#ffffff">
-
-
-                        <RelativeLayout
-                            android:id="@+id/relativeLayoutBest"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp">
-
-                            <LinearLayout
-                                android:id="@+id/linearLayout2"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentRight="true"
-                                android:layout_marginRight="20dp"
-                                android:gravity="center"
-                                android:orientation="horizontal">
-
-                                <TextView
-                                    android:textAppearance="@style/TextAppearance.Heavy"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="برترین ها"
-                                    android:textColor="#40494f"
-                                    android:textSize="20dp" />
-
-
-                            </LinearLayout>
-
-                            <LinearLayout
-                                android:id="@+id/linearLayout22"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentStart="true"
-                                android:layout_alignParentLeft="true"
-                                android:layout_marginLeft="20dp"
-                                android:gravity="center"
-                                android:orientation="horizontal">
-
-                                <TextView
-                                    android:textAppearance="@style/TextAppearance.Medium"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="مشاهده همه"
-                                    android:textColor="#ffc75f"
-                                    android:textSize="20dp" />
-
-
-                            </LinearLayout>
-
-
-                            <RelativeLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="190dp"
-                                android:layout_below="@+id/linearLayout2"
-                                android:background="#ffffff">
-
-
-                                <androidx.recyclerview.widget.RecyclerView
-                                    android:id="@+id/best_pelato_recy"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="190dp"
-                                    android:layout_alignParentRight="true"
-                                    android:visibility="gone">
-
-
-                                </androidx.recyclerview.widget.RecyclerView>
-
-
-                                <LinearLayout
-                                    android:id="@+id/layout_empty_best"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_alignParentTop="true"
-                                    android:layout_centerHorizontal="true"
-                                    android:layout_marginTop="20dp"
-                                    android:gravity="center"
-                                    android:orientation="vertical"
-                                    android:visibility="gone">
-
-                                    <ImageView
-                                        android:layout_width="45dp"
-                                        android:layout_height="45dp" />
-
-                                    <TextView
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:layout_centerHorizontal="true"
-                                        android:layout_marginTop="10dp"
-                                        android:maxLines="1"
-                                        android:text="اطلاعات یافت نشد!"
-                                        android:textColor="#ffffff"
-                                        android:textSize="17dp" />
-
-                                </LinearLayout>
-
-                            </RelativeLayout>
-
-
-                        </RelativeLayout>
-
-                        <LinearLayout
-                            android:layout_below="@+id/relativeLayoutBest"
-
-                            android:id="@+id/lineseperate2"
-                            android:layout_marginTop="10dp"
-                            android:layout_marginRight="25dp"
-                            android:layout_marginLeft="25dp"
-                            android:background="#92CECCCC"
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            android:orientation="vertical"></LinearLayout>
-
-
-                        <RelativeLayout
-                            android:layout_below="@+id/lineseperate2"
-                            android:id="@+id/relativeLayoutKinds"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp">
-
-                            <LinearLayout
-                                android:id="@+id/linearLayout2"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentRight="true"
-                                android:layout_marginRight="20dp"
-                                android:gravity="center"
-                                android:orientation="horizontal">
-
-                                <TextView
-                                    android:textAppearance="@style/TextAppearance.Heavy"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="دسته بندی ها"
-                                    android:textColor="#40494f"
-                                    android:textSize="20dp" />
-
-
-                            </LinearLayout>
-
-                            <LinearLayout
-                                android:id="@+id/linearLayout22"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentStart="true"
-                                android:layout_alignParentLeft="true"
-                                android:layout_marginLeft="20dp"
-                                android:gravity="center"
-                                android:orientation="horizontal">
-
-                                <TextView
-                                    android:textAppearance="@style/TextAppearance.Medium"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="مشاهده همه"
-                                    android:textColor="#ffc75f"
-                                    android:textSize="20dp" />
-
-
-                            </LinearLayout>
-
-
-                            <RelativeLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="170dp"
-                                android:layout_below="@+id/linearLayout2"
-                                android:background="#ffffff">
-
-
-                                <androidx.recyclerview.widget.RecyclerView
-                                    android:layout_marginTop="30dp"
-                                    android:id="@+id/kind_foot_recy"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="140dp"
-                                    android:layout_alignParentRight="true">
-
-
-                                </androidx.recyclerview.widget.RecyclerView>
-
-
-                                <LinearLayout
-                                    android:id="@+id/layout_empty_best"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_alignParentTop="true"
-                                    android:layout_centerHorizontal="true"
-                                    android:layout_marginTop="20dp"
-                                    android:gravity="center"
-                                    android:orientation="vertical"
-                                    android:visibility="gone">
-
-                                    <ImageView
-                                        android:layout_width="45dp"
-                                        android:layout_height="45dp" />
-
-                                    <TextView
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:layout_centerHorizontal="true"
-                                        android:layout_marginTop="10dp"
-                                        android:maxLines="1"
-                                        android:text="اطلاعات یافت نشد!"
-                                        android:textColor="#ffff"
-                                        android:textSize="17dp" />
-
-                                </LinearLayout>
-
-                            </RelativeLayout>
-
-
-                        </RelativeLayout>
-
-                        <LinearLayout
-                            android:layout_below="@+id/relativeLayoutKinds"
-
-                            android:id="@+id/lineseperate3"
-                            android:layout_marginTop="10dp"
-                            android:layout_marginRight="25dp"
-                            android:layout_marginLeft="25dp"
-                            android:background="#92CECCCC"
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            android:orientation="vertical"></LinearLayout>
-
-                        <RelativeLayout
-                            android:id="@+id/relativeLayoutNew"
-                            android:layout_below="@+id/lineseperate3"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp">
-
-                            <LinearLayout
-                                android:id="@+id/linearLayout23"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentRight="true"
-                                android:layout_marginRight="20dp"
-                                android:gravity="center"
-                                android:orientation="horizontal">
-
-                                <TextView
-                                    android:textAppearance="@style/TextAppearance.Heavy"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="پیشنهادی ها"
-                                    android:textColor="#40494f"
-                                    android:textSize="20dp" />
-
-
-                            </LinearLayout>
-
-                            <LinearLayout
-                                android:id="@+id/linearLayout222"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentStart="true"
-                                android:layout_alignParentLeft="true"
-                                android:layout_marginLeft="20dp"
-                                android:gravity="center"
-                                android:orientation="horizontal">
-
-                                <TextView
-                                    android:textAppearance="@style/TextAppearance.Medium"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="مشاهده همه"
-                                    android:textColor="#ffc75f"
-                                    android:textSize="20dp" />
-
-
-                            </LinearLayout>
-
-
-                            <RelativeLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="190dp"
-                                android:layout_below="@+id/linearLayout23"
-                                android:background="#ffffff">
-
-
-                                <androidx.recyclerview.widget.RecyclerView
-                                    android:id="@+id/offer_pelato_recy"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="190dp"
-                                    android:layout_alignParentRight="true">
-
-
-                                </androidx.recyclerview.widget.RecyclerView>
-
-
-                                <LinearLayout
-                                    android:id="@+id/layout_empty_best2"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_alignParentTop="true"
-                                    android:layout_centerHorizontal="true"
-                                    android:layout_marginTop="20dp"
-                                    android:gravity="center"
-                                    android:orientation="vertical"
-                                    android:visibility="gone">
-
-                                    <ImageView
-                                        android:layout_width="45dp"
-                                        android:layout_height="45dp" />
-
-                                    <TextView
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:layout_centerHorizontal="true"
-                                        android:layout_marginTop="10dp"
-                                        android:maxLines="1"
-                                        android:text="اطلاعات یافت نشد!"
-                                        android:textColor="#ffff"
-                                        android:textSize="17dp" />
-
-                                </LinearLayout>
-
-                            </RelativeLayout>
-
-
-                        </RelativeLayout>
-
-
-                        <RelativeLayout
-                            android:layout_below="@+id/relativeLayoutNew"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp">
-
-                            <LinearLayout
-                                android:id="@+id/linearLayout233"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentRight="true"
-                                android:layout_marginRight="20dp"
-                                android:gravity="center"
-                                android:orientation="horizontal">
-
-                                <TextView
-                                    android:textAppearance="@style/TextAppearance.Heavy"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="جدید ترین ها"
-                                    android:textColor="#40494f"
-                                    android:textSize="20dp" />
-
-
-                            </LinearLayout>
-
-                            <LinearLayout
-                                android:id="@+id/linearLayout222"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentStart="true"
-                                android:layout_alignParentLeft="true"
-                                android:layout_marginLeft="20dp"
-                                android:gravity="center"
-                                android:orientation="horizontal">
-
-                                <TextView
-                                    android:textAppearance="@style/TextAppearance.Medium"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="مشاهده همه"
-                                    android:textColor="#ffc75f"
-                                    android:textSize="20dp" />
-
-
-                            </LinearLayout>
-
-
-                            <RelativeLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="190dp"
-                                android:layout_below="@+id/linearLayout233"
-                                android:background="#ffffff">
-
-
-                                <androidx.recyclerview.widget.RecyclerView
-                                    android:id="@+id/new_resturan_recy"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="190dp"
-                                    android:layout_alignParentRight="true">
-
-
-                                </androidx.recyclerview.widget.RecyclerView>
-
-
-                                <LinearLayout
-                                    android:id="@+id/layout_empty_best2"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_alignParentTop="true"
-                                    android:layout_centerHorizontal="true"
-                                    android:layout_marginTop="20dp"
-                                    android:gravity="center"
-                                    android:orientation="vertical"
-                                    android:visibility="gone">
-
-                                    <ImageView
-                                        android:layout_width="45dp"
-                                        android:layout_height="45dp" />
-
-                                    <TextView
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:layout_centerHorizontal="true"
-                                        android:layout_marginTop="10dp"
-                                        android:maxLines="1"
-                                        android:text="اطلاعات یافت نشد!"
-                                        android:textColor="#ffff"
-                                        android:textSize="17dp" />
-
-                                </LinearLayout>
-
-                            </RelativeLayout>
-
-
-                        </RelativeLayout>
-
-                    </RelativeLayout>
-
-
-                </LinearLayout>
-
-            </RelativeLayout>
-
-
-        </RelativeLayout>
-
-        <RelativeLayout
-            android:id="@+id/relativeLayout4"
-            android:layout_width="match_parent"
-            android:layout_height="65dp"
-            android:layout_alignParentTop="true"
-            android:layout_marginTop="41dp">
-
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="9dp"
-                android:layout_alignParentBottom="true">
-
-            </RelativeLayout>
-
-            <RelativeLayout
-
-                android:layout_width="match_parent"
-                android:layout_height="69dp"
-                android:layout_alignParentTop="true"
-                android:background="#ffff">
-
-                <RelativeLayout
-                    android:id="@+id/drawer_icon"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentRight="true"
-                    android:layout_centerVertical="true"
-                    android:layout_marginRight="20dp">
-
-
-                    <TextView
-                        android:textAppearance="@style/TextAppearance.Heavy"
-                        android:textColor="#292f54"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="خانه"
-                        android:textSize="30dp" />
-
-                </RelativeLayout>
-
-                <RelativeLayout
-
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:layout_alignParentLeft="true">
-
-                    <androidx.cardview.widget.CardView xmlns:card_view="http://schemas.android.com/apk/res-auto"
-                        android:id="@+id/card_view_inner"
-                        android:layout_width="55dp"
-                        android:layout_height="55dp"
-                        android:layout_gravity="center"
-                        android:layout_marginLeft="20dp"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginRight="5dp"
-                        android:clipChildren="false"
-                        android:clipToPadding="false"
-                        android:divider="@android:color/transparent"
-                        android:dividerHeight="0.0px"
-                        android:elevation="8dp"
-                        card_view:cardBackgroundColor="#ffff"
-                        card_view:cardCornerRadius="24dp"
-                        card_view:cardElevation="2dp"
-                        card_view:cardPreventCornerOverlap="false">
-
-
-                        <ImageView
+                        <androidx.cardview.widget.CardView xmlns:card_view="http://schemas.android.com/apk/res-auto"
+                            android:id="@+id/card_view_inner2"
+                            android:layout_width="55dp"
+                            android:layout_height="55dp"
                             android:layout_gravity="center"
-                            android:src="@drawable/ic_bell"
-                            android:layout_width="32dp"
-                            android:layout_height="32dp" />
-                    </androidx.cardview.widget.CardView>
+                            android:layout_marginLeft="100dp"
+                            android:layout_marginTop="3dp"
+                            android:layout_marginRight="5dp"
+                            android:clipChildren="false"
+                            android:clipToPadding="false"
+                            android:divider="@android:color/transparent"
+                            android:dividerHeight="0.0px"
+                            android:elevation="8dp"
+                            card_view:cardBackgroundColor="#ffffff"
+                            card_view:cardCornerRadius="24dp"
+                            card_view:cardElevation="2dp"
+                            card_view:cardPreventCornerOverlap="false">
 
-
-                    <androidx.cardview.widget.CardView xmlns:card_view="http://schemas.android.com/apk/res-auto"
-                        android:id="@+id/card_view_inner2"
-                        android:layout_width="55dp"
-                        android:layout_height="55dp"
-                        android:layout_gravity="center"
-                        android:layout_marginLeft="100dp"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginRight="5dp"
-                        android:clipChildren="false"
-                        android:clipToPadding="false"
-                        android:divider="@android:color/transparent"
-                        android:dividerHeight="0.0px"
-                        android:elevation="8dp"
-                        card_view:cardBackgroundColor="#ffffff"
-                        card_view:cardCornerRadius="24dp"
-                        card_view:cardElevation="2dp"
-                        card_view:cardPreventCornerOverlap="false">
-
-                        <!--<ImageView-->
+                            <!--<ImageView-->
                             <!--android:layout_gravity="center"-->
                             <!--android:src="@drawable/ic_zoom_2_big"-->
                             <!--android:layout_width="26dp"-->
                             <!--android:layout_height="26dp" />-->
 
-                    </androidx.cardview.widget.CardView>
+                        </androidx.cardview.widget.CardView>
+
+
+                    </RelativeLayout>
 
 
                 </RelativeLayout>
@@ -770,7 +778,98 @@
         </RelativeLayout>
 
 
+    </ScrollView>
+
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="500dp"
+        android:layout_alignParentBottom="true">
+
+        <com.psoffritti.slidingpanel.SlidingPanel
+            android:id="@+id/sliding_panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:visibility="gone"
+            app:elevation="0dp"
+            app:nonSlidingView="@id/non_sliding_view"
+            app:orientation="vertical"
+            app:slidingView="@id/sliding_view">
+
+            <TextView
+                android:id="@+id/non_sliding_view"
+                android:layout_width="match_parent"
+                android:layout_height="300dp"
+                android:layout_marginBottom="-200dp"
+                android:background="#00FFFFFF"
+                android:gravity="center"
+                android:visibility="visible" />
+
+            <include
+                android:id="@+id/sliding_view"
+                layout="@layout/menu" />
+
+        </com.psoffritti.slidingpanel.SlidingPanel>
+
     </RelativeLayout>
 
 
-</ScrollView>
+    <androidx.cardview.widget.CardView
+        android:id="@+id/view2"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_alignParentBottom="true"
+        android:layout_centerInParent="true"
+        android:layout_gravity="center"
+        android:layout_marginBottom="21dp"
+        android:elevation="12dp"
+        android:innerRadius="0dp"
+
+        android:shape="ring"
+        android:thicknessRatio="1.9"
+        app:cardBackgroundColor="#ffc75f"
+        app:cardCornerRadius="60dp"
+        app:cardElevation="0dp">
+
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_cart" />
+
+    </androidx.cardview.widget.CardView>
+
+
+    <RelativeLayout
+        android:id="@+id/menu"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginRight="20dp"
+        android:layout_marginBottom="5dp"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/menu_icon"
+            android:layout_width="15dp"
+            android:layout_height="15dp"
+            android:layout_centerInParent="true"
+            android:src="@drawable/ic_triangle_up" />
+
+
+    </RelativeLayout>
+
+    <ImageView
+        android:id="@+id/threedot"
+        android:layout_width="25dp"
+        android:layout_height="25dp"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginLeft="20dp"
+        android:layout_marginBottom="15dp"
+        android:src="@drawable/ic_threedot" />
+
+
+</RelativeLayout>
