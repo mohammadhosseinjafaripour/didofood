@@ -338,7 +338,7 @@ public class ReserveSingleActivity extends AppCompatActivity {
         prev = findViewById(R.id.prev);
         dayofyear = findViewById(R.id.dayofyear);
 
-//        persian_calendar = findViewById(R.id.persian_calendar);
+        persian_calendar = findViewById(R.id.persian_calendar);
 
         decrease = findViewById(R.id.decrease);
         increase = findViewById(R.id.increase);

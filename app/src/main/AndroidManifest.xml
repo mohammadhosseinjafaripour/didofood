@@ -21,14 +21,6 @@
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 
 
-
-
-
-
-
-
-
-
     <application
         android:name=".App"
         android:allowBackup="true"
@@ -43,18 +35,9 @@
         </activity>
 
 
-
-
-
-
-
-
-
-
         <activity
             android:name=".Activity.editProfile"
-            android:theme="@style/AppTheme.NoActionBar">
-        </activity>
+            android:theme="@style/AppTheme.NoActionBar"></activity>
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -79,7 +62,6 @@
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar"
             android:windowSoftInputMode="adjustResize">
-
 
 
         </activity>
@@ -118,7 +100,12 @@
         <activity
             android:name=".Activity.RestaurantList"
             android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize" >
+            android:windowSoftInputMode="adjustResize">
+
+
+        </activity>
+
+        <activity android:name=".ShopCartActivity">
 
 
         </activity>
@@ -127,13 +114,7 @@
         <activity
             android:name=".Activity.RestaurantListMontakhab"
             android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize" >
-
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
+            android:windowSoftInputMode="adjustResize">
 
 
         </activity>
@@ -157,40 +138,11 @@
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyAXm9GGAqh-wWjiJJVQCobUcCZjK7rcFhM" />
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         <activity android:name=".SingleResturanActivity">
-
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
 
 
         </activity>
-        <activity
-            android:name=".Activity.settingPage"
-            android:label="@string/title_activity_setting_page"
-            android:theme="@style/AppTheme.NoActionBar" />
-        <activity
-            android:name=".Activity.profilePage"
-            android:label="@string/title_activity_profile_page"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme.NoActionBar"
-            android:windowSoftInputMode="adjustResize" />
+
 
         <meta-data
             android:name="com.google.ar.core"
@@ -202,27 +154,6 @@
             android:windowSoftInputMode="adjustResize">
 
         </activity>
-        <activity
-            android:name=".Activity.List_kind_foot"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".Activity.RestaurantList"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".Activity.additionCredit"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".Activity.MainPage"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize"></activity>
-        <activity
-            android:name=".Activity.profile"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".ShopCartActivity" />
 
         <meta-data
             android:name="com.google.android.gms.version"
@@ -232,7 +163,16 @@
             android:value="AIzaSyAXm9GGAqh-wWjiJJVQCobUcCZjK7rcFhM" />
 
         <activity android:name=".OrderFoodActivity" />
-        <activity android:name=".ReserveSingleActivity" />
+        <activity android:name=".ReserveSingleActivity">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+
+        </activity>
     </application>
 
 </manifest>

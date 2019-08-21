@@ -7,7 +7,7 @@
 
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
-        android:layout_height="99dp"
+        android:layout_height="110dp"
         android:layout_marginLeft="20dp"
         android:layout_marginTop="20dp"
         android:layout_marginRight="20dp"
@@ -119,12 +119,13 @@
                         android:layout_height="14dp"
                         android:layout_marginTop="5dp"
                         android:layout_marginRight="20.5dp"
-                        android:src="@drawable/circle_btn_yellow" />
+                        android:src="@drawable/ic_time" />
 
 
                 </LinearLayout>
 
             </LinearLayout>
+
 
         </LinearLayout>
 
@@ -133,6 +134,9 @@
     <include
         android:id="@+id/order"
         layout="@layout/order_model"
-        android:visibility="gone" />
+        />
+
+
+
 
 </LinearLayout>
