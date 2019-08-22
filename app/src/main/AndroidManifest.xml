@@ -41,7 +41,6 @@
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-
         </activity>
 
 
@@ -143,7 +142,10 @@
         <activity
             android:name=".Activity.MainPage"
             android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize"></activity>
+            android:windowSoftInputMode="adjustResize">
+
+
+        </activity>
         <activity
             android:name=".Activity.profile"
             android:screenOrientation="portrait"
@@ -162,6 +164,13 @@
 
 
         </activity>
+
+
+        <activity android:name=".Activity.NotificationList">
+
+
+        </activity>
+
 
 
         <meta-data
