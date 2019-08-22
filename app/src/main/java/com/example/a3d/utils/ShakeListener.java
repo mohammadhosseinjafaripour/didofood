@@ -9,6 +9,7 @@ public class ShakeListener implements SensorListener
   private static final int FORCE_THRESHOLD = 350;
   private static final int TIME_THRESHOLD = 100;
   private static final int SHAKE_TIMEOUT = 3000;
+  //change this number for long moving
   private static final int SHAKE_DURATION = 4000;
   private static final int SHAKE_COUNT = 20;
 

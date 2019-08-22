@@ -85,6 +85,7 @@ public class MainActivity extends AppCompatActivity {
     private HashMap<String, List<ExpandableChildModel>> listDataChild;
 
     int last_pos = -1;
+    //should be more if you add more item to menu
     TextView[] tv = new TextView[2];
     ImageView[] img = new ImageView[2];
     int current_position = -1;
@@ -99,11 +100,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main2);
-        find();
-        viewPagerSetup();
-        shakeEvent();
-        hideView();
-        loadMenu();
+        first();
 
 
         //Uri uri = Uri.fromFile(new File(Environment.getExternalStorageDirectory().getPath() + "/test/" + /*getFile_path()*/"demo_video.mp4"));
@@ -122,6 +119,7 @@ public class MainActivity extends AppCompatActivity {
         MyPagerAdapter adapterViewPager = new MyPagerAdapter(getSupportFragmentManager());
 
         List<Fragment> fragments = new ArrayList<>();
+        //load data for each item of viewpager (content)
         for (int i = 0; i < pagerModels.size(); i++) {
             Bundle args = new Bundle();
             args.putString("img_url", pagerModels.get(i).img_url);
@@ -146,16 +144,7 @@ public class MainActivity extends AppCompatActivity {
         vpPager.setOnPageChangeListener(new ViewPager.OnPageChangeListener() {
             @Override
             public void onPageScrolled(int i, float v, int i1) {
-                GLSurfaceView glSurfaceView = new GLSurfaceView(MainActivity.this);
-                glSurfaceView.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-                gl.removeAllViews();
-                gl.addView(glSurfaceView);
-                mMediaPlayerWrapper = null;
-                mVRLibrary = null;
-                mMediaPlayerWrapper = new MediaPlayerWrapper();
-                Uri uri = Uri.fromFile(new File(Environment.getExternalStorageDirectory().getPath() + "/test/" + /*getFile_path()*/"demo_video" + i + ".mp4"));
-                initVRLibrary(uri, glSurfaceView);
-                mMediaPlayerWrapper.init();
+
 
 
             }
@@ -167,7 +156,18 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public void onPageScrollStateChanged(int i) {
+                //parnoram background in viewpager
 
+                GLSurfaceView glSurfaceView = new GLSurfaceView(MainActivity.this);
+                glSurfaceView.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                gl.removeAllViews();
+                gl.addView(glSurfaceView);
+                mMediaPlayerWrapper = null;
+                mVRLibrary = null;
+                mMediaPlayerWrapper = new MediaPlayerWrapper();
+                Uri uri = Uri.fromFile(new File(Environment.getExternalStorageDirectory().getPath() + "/test/" + /*getFile_path()*/"demo_video" + i + ".mp4"));
+                initVRLibrary(uri, glSurfaceView);
+                mMediaPlayerWrapper.init();
             }
         });
     }
@@ -242,45 +242,35 @@ public class MainActivity extends AppCompatActivity {
         mVRLibrary = MDVRLibrary.with(MainActivity.this)
                 .displayMode(MDVRLibrary.DISPLAY_MODE_NORMAL)
                 .interactiveMode(MDVRLibrary.INTERACTIVE_MODE_MOTION_WITH_TOUCH)
-                .asVideo(new MDVRLibrary.IOnSurfaceReadyCallback() {
-                    @Override
-                    public void onSurfaceReady(Surface surface) {
-                        Uri path = uri;
-                        mMediaPlayerWrapper.openRemoteFile(path.toString());
-                        mMediaPlayerWrapper.prepare();
-                        mMediaPlayerWrapper.setSurface(surface);
-                    }
+                .asVideo(surface -> {
+                    Uri path = uri;
+                    mMediaPlayerWrapper.openRemoteFile(path.toString());
+                    mMediaPlayerWrapper.prepare();
+                    mMediaPlayerWrapper.setSurface(surface);
                 })
                 .build(glSurfaceView);
+
+        mVRLibrary.onResume(this);
     }
 
 
-    @Override
-    public void onConfigurationChanged(Configuration newConfig) {
-        super.onConfigurationChanged(newConfig);
-        mVRLibrary.onOrientationChanged(MainActivity.this);
-    }
 
     /*menu*/
 
     public void bringTofront() {
+
+        //bring menu icon to front in main page
         menu.bringToFront();
         threedot.bringToFront();
         menu_card.bringToFront();
     }
 
 
-    /**
-     * method to initialize the views
-     */
-
-
     public void loadMenu() {
+        //make special sephere
         TransparentCircle customView1 = new TransparentCircle(getApplicationContext());
-
         RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 150);
         params.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
-
         customView1.setLayoutParams(params);
 
         _root.addView(customView1);
@@ -295,6 +285,7 @@ public class MainActivity extends AppCompatActivity {
             view.findViewById(R.id.scrollable).setOnTouchListener(new OnSwipeTouchListener(MainActivity.this) {
                 public void onSwipeBottom() {
                     // view.findViewById(R.id.scrollable).bringToFront();
+                    //check the scrollview is at top or not
                     if (!view.findViewById(R.id.scrollable).canScrollVertically(-1)) {
                         // top of scroll view
                         LayoutInflater inflator = getLayoutInflater();
@@ -302,8 +293,10 @@ public class MainActivity extends AppCompatActivity {
                         view.startAnimation(AnimationUtils.loadAnimation(MainActivity.this, R.anim.down));
                         setContentView(view);
                         first();
+                        //for main page if you need
                     }
                 }
+
 
             });
 
@@ -322,6 +315,7 @@ public class MainActivity extends AppCompatActivity {
 
 
     public void first() {
+        //first activty code should be here
         find();
         viewPagerSetup();
         shakeEvent();
@@ -332,6 +326,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void second() {
+
+        /*second activty find and code should came here*/
+
         find2();
         TransparentCircle customView1 = new TransparentCircle(getApplicationContext());
 
@@ -346,29 +343,27 @@ public class MainActivity extends AppCompatActivity {
             slidingPanel.setVisibility(View.VISIBLE);
             slidingPanel.toggle();
         });
+
+        //don't add more event to slidingPanel got bug just use below addSlideListener
         slidingPanel.setSlideDuration(500);
         slidingPanel.slideTo(slidingPanel.getState());
-        slidingPanel.addSlideListener(new Function3<SlidingPanel, PanelState, Float, Unit>() {
-            @Override
-            public Unit invoke(SlidingPanel slidingPanel, PanelState panelState, Float aFloat) {
-
-                switch (panelState) {
-                    case EXPANDED: {
-                        slidingPanel.setVisibility(View.VISIBLE);
-                        break;
-                    }
-                    case COLLAPSED: {
-                        slidingPanel.setVisibility(View.GONE);
-                        break;
-                    }
-                    case SLIDING: {
-                        slidingPanel.setVisibility(View.VISIBLE);
-
-                        break;
-                    }
+        slidingPanel.addSlideListener((slidingPanel, panelState, aFloat) -> {
+            switch (panelState) {
+                case EXPANDED: {
+                    slidingPanel.setVisibility(View.VISIBLE);
+                    break;
                 }
-                return null;
+                case COLLAPSED: {
+                    slidingPanel.setVisibility(View.GONE);
+                    break;
+                }
+                case SLIDING: {
+                    slidingPanel.setVisibility(View.VISIBLE);
+
+                    break;
+                }
             }
+            return null;
         });
         bringTofront2();
 
@@ -411,6 +406,10 @@ public class MainActivity extends AppCompatActivity {
             Intent intent = new Intent(MainActivity.this, ShopCartActivity.class);
             startActivity(intent);
         });
+
+
+
+
 
     }
 
@@ -485,6 +484,7 @@ public class MainActivity extends AppCompatActivity {
         title_home.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                finish();
                 Intent intent = new Intent(MainActivity.this, SingleResturanActivity.class);
                 startActivity(intent);
             }
@@ -532,17 +532,6 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        /*expandableListView.setOnGroupExpandListener(new ExpandableListView.OnGroupExpandListener() {
-
-            @Override
-            public void onGroupExpand(int groupPosition) {
-
-                Toast.makeText(getApplicationContext(),
-                        listDataGroup.get(groupPosition) + " " + getString(R.string.text_collapsed),
-                        Toast.LENGTH_SHORT).show();
-            }
-        });*/
-
         final int[] prevExpandPosition = {-1};
         expandableListView.setOnGroupExpandListener(new ExpandableListView.OnGroupExpandListener() {
             @Override
@@ -561,9 +550,14 @@ public class MainActivity extends AppCompatActivity {
                 tv[groupPosition] = v.findViewById(R.id.textViewGroup);
                 img[groupPosition] = v.findViewById(R.id.image);
 
+                // add others textview or icon that excluded from expandablelistview
+
+                //set text color for items that not in expandable listview
                 title_home.setTextColor(getResources().getColor(R.color.gray));
                 title_360.setTextColor(getResources().getColor(R.color.gray));
                 title_category.setTextColor(getResources().getColor(R.color.gray));
+                //set drawble color for items that not in expandable listview
+
                 icon_home.setColorFilter(ContextCompat.getColor(MainActivity.this, R.color.gray), android.graphics.PorterDuff.Mode.SRC_IN);
                 icon_360.setColorFilter(ContextCompat.getColor(MainActivity.this, R.color.gray), android.graphics.PorterDuff.Mode.SRC_IN);
                 icon_category.setColorFilter(ContextCompat.getColor(MainActivity.this, R.color.gray), android.graphics.PorterDuff.Mode.SRC_IN);
@@ -608,7 +602,6 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // ExpandableListView Group collapsed listener
         expandableListView.setOnGroupCollapseListener(new ExpandableListView.OnGroupCollapseListener() {
 
             @Override
@@ -742,4 +735,31 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
+    /*important for paronamr*/
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (mVRLibrary != null)
+            mVRLibrary.onResume(this);
+    }
+
+    /*important for paronamr*/
+    @Override
+    protected void onPause() {
+        super.onPause();
+        mVRLibrary.onPause(this);
+    }
+    /*important for paronamr*/
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        mVRLibrary.onDestroy();
+    }
+
+    /*important for paronamr*/
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        mVRLibrary.onOrientationChanged(this);
+    }
 }
