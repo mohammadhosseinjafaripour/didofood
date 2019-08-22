@@ -55,6 +55,7 @@ public class RestaurantList extends AppCompatActivity implements View.OnClickLis
   @Override protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     setContentView(R.layout.activity_main_restoran);
+
     this.items = createItems();
     initViews();
     initRecyclerView();
