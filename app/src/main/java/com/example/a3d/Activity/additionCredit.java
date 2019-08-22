@@ -45,7 +45,7 @@ public class additionCredit extends AppCompatActivity  implements View.OnClickLi
         addCredit1 = findViewById(R.id.addCredit1);
         addCredit2 = findViewById(R.id.addCredit2);
         addCredit3 = findViewById(R.id.addCredit3);
-        backButten = findViewById(R.id.backButten);
+        backButten = findViewById(R.id.backButtenCredit);
 
         addCredit.setOnClickListener(this);
         addCredit1.setOnClickListener(this);
@@ -80,8 +80,9 @@ public class additionCredit extends AppCompatActivity  implements View.OnClickLi
                 addCredit3.setCardBackgroundColor((Color.parseColor("#ffc75f")));
                 break;
 
-            case R.id.backButten:
+            case R.id.backButtenCredit:
 
+                finish();
                 break;
         }
     }

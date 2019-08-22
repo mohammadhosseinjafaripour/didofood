@@ -68,7 +68,7 @@ public class RestaurantListMontakhab extends AppCompatActivity implements View.O
 
     recyclerView = (RecyclerView) findViewById(R.id.recycler_view);
     progressBar = (ProgressBar) findViewById(R.id.progress_bar);
-    buttenBack =  findViewById(R.id.buttenBack);
+    buttenBack =  findViewById(R.id.buttenBackMontkhab);
     buttenBack.setOnClickListener(this);
   }
 
@@ -91,7 +91,7 @@ public class RestaurantListMontakhab extends AppCompatActivity implements View.O
         } else {
           int end = start + MAX_ITEMS_PER_REQUEST;
           final List<String> itemsLocal = getItemsToBeLoaded(start, end);
-          refreshView(recyclerView, new AdapterListRestaurant(itemsLocal), firstVisibleItemPosition);
+          refreshView(recyclerView, new AdapterListRestaurantMontakhab(itemsLocal), firstVisibleItemPosition);
         }
       }
     };
@@ -99,7 +99,7 @@ public class RestaurantListMontakhab extends AppCompatActivity implements View.O
 
   @NonNull private List<String> getItemsToBeLoaded(int start, int end) {
     List<String> newItems = items.subList(start, end);
-    final List<String> oldItems = ((AdapterListRestaurant) recyclerView.getAdapter()).getItems();
+    final List<String> oldItems = ((AdapterListRestaurantMontakhab) recyclerView.getAdapter()).getItems();
     final List<String> itemsLocal = new LinkedList<>();
     itemsLocal.addAll(oldItems);
     itemsLocal.addAll(newItems);
@@ -135,7 +135,7 @@ public class RestaurantListMontakhab extends AppCompatActivity implements View.O
   @Override
   public void onClick(View view) {
     switch (view.getId()) {
-      case R.id.backButten:
+      case R.id.buttenBackMontkhab:
         finish();
         break;
 

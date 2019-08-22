@@ -31,7 +31,7 @@
           >
 
         <ImageView
-            android:id="@+id/buttenBack"
+            android:id="@+id/buttenBackMontkhab"
             android:src="@drawable/ic_arrow_left"
             android:layout_marginRight="21dp"
             android:layout_alignParentEnd="true"
