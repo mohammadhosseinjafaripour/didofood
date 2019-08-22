@@ -39,7 +39,7 @@
 
 
     <RelativeLayout
-        android:id="@+id/backButten"
+        android:id="@+id/backButtenCredit"
         android:background="@drawable/ic_arrow_e"
         android:layout_marginRight="19dp"
         android:layout_alignParentEnd="true"

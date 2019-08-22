@@ -65,7 +65,8 @@ public class profilePage extends AppCompatActivity implements View.OnClickListen
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        ImagePiker.setOnPermissionResult(requestCode, permissions, grantResults);
+
+        dispatchTakePictureIntent();
     }
 
 

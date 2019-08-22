@@ -172,17 +172,24 @@
                     android:orientation="horizontal">
 
                     <TextView
+                        android:layout_marginRight="10dp"
+                        android:id="@+id/textGhavaninMoghararat"
                         android:textAppearance="@style/TextAppearance.Bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_alignParentRight="true"
-                        android:layout_alignParentBottom="true"
-                        android:gravity="center"
+                        android:layout_centerVertical="true"
+                       android:layout_toLeftOf="@+id/checkBoxGhavanin"
                         android:text="رعایت قوانین و مقررات"
                         android:textColor="#8c000000"
                         android:textSize="18dp" />
 
+                    <CheckBox
+                        android:layout_alignParentBottom="true"
+                        android:layout_centerVertical="true"
+                        android:layout_alignParentRight="true"
+                        android:id="@+id/checkBoxGhavanin"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
 
                     <TextView
                         android:textAppearance="@style/TextAppearance.Bold"
@@ -190,11 +197,12 @@
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
                         android:layout_alignParentLeft="true"
-                        android:layout_alignParentBottom="true"
+                        android:layout_centerVertical="true"
                         android:gravity="center"
                         android:text="مشاهده"
                         android:textColor="#FFC75F"
                         android:textSize="19dp" />
+
 
 
                 </RelativeLayout>

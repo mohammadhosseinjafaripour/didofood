@@ -3,7 +3,9 @@ package com.example.a3d.Activity;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.graphics.drawable.ColorDrawable;
+import android.net.Uri;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -182,6 +184,23 @@ public class settingPage extends AppCompatActivity implements View.OnClickListen
 
 
             case R.id.updateAplication:
+
+//                Intent intent = new Intent(Intent.ACTION_VIEW);
+//                intent.setData(Uri.parse("bazaar://details?id=" + "PACKAGE_NAME"));
+//                intent.setPackage("com.farsitel.bazaar");
+//                startActivity(intent);
+
+
+
+
+                final String appPackageName = getPackageName(); // getPackageName() from Context or Activity object
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + appPackageName)));
+                } catch (android.content.ActivityNotFoundException anfe) {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=" + appPackageName)));
+                }
+
+
 
                 break;
 
