@@ -108,6 +108,8 @@ public class MainActivity extends AppCompatActivity {
         //mMediaPlayerWrapper.init();
 
 
+
+
     }
 
     public void viewPagerSetup() {
