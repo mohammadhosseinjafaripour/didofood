@@ -29,6 +29,7 @@ import androidx.fragment.app.Fragment;
 import androidx.viewpager.widget.ViewPager;
 
 import com.asha.vrlib.MDVRLibrary;
+import com.example.a3d.Activity.List_kind_foot;
 import com.example.a3d.Activity.profile;
 import com.example.a3d.utils.OnSwipeTouchListener;
 import com.example.a3d.utils.ShakeListener;
@@ -476,6 +477,18 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
+        title_category.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, List_kind_foot.class);
+            startActivity(intent);
+        });
+
+        title_home.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(MainActivity.this, SingleResturanActivity.class);
+                startActivity(intent);
+            }
+        });
 
 
     }

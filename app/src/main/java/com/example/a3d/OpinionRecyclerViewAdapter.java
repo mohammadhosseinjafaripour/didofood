@@ -36,7 +36,7 @@ public class OpinionRecyclerViewAdapter extends RecyclerView.Adapter<OpinionRecy
 
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
-        View view = mInflater.inflate(R.layout.resturant_model, parent, false);
+        View view = mInflater.inflate(R.layout.opinion_model, parent, false);
         return new ViewHolder(view);
     }
 
@@ -70,7 +70,7 @@ public class OpinionRecyclerViewAdapter extends RecyclerView.Adapter<OpinionRecy
             name = itemView.findViewById(R.id.name);
             time = itemView.findViewById(R.id.time);
             opinion = itemView.findViewById(R.id.opinion);
-            rating_main = itemView.findViewById(R.id.rating_main);
+            rating_main = itemView.findViewById(R.id.rating);
             itemView.setOnClickListener(this);
         }
 
