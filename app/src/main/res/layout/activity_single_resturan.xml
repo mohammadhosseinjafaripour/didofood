@@ -23,13 +23,15 @@
             android:id="@+id/side"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="0.1"></androidx.recyclerview.widget.RecyclerView>
+            android:layout_weight="0.1"
+            android:visibility="visible"></androidx.recyclerview.widget.RecyclerView>
 
-        <androidx.recyclerview.widget.RecyclerView
+        <ListView
             android:id="@+id/main"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="0.8"></androidx.recyclerview.widget.RecyclerView>
+            android:layout_weight="0.8"
+            android:animateLayoutChanges="false"></ListView>
 
     </LinearLayout>
 

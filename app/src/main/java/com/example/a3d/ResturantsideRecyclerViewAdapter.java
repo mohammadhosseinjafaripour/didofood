@@ -42,7 +42,6 @@ public class ResturantsideRecyclerViewAdapter extends RecyclerView.Adapter<Restu
         holder.icon.setImageResource(sideModel.getIcon());
         holder.setIsRecyclable(false);
 
-
         if (Config.row_index == position) {
             ImageViewCompat.setImageTintList(holder.icon, ColorStateList.valueOf(context.getResources().getColor(R.color.yellow)));
         } else {

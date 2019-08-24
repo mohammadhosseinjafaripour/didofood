@@ -112,7 +112,12 @@ dependencies {
 
     api 'com.theartofdev.edmodo:android-image-cropper:2.8.+'
 
-    
+
+    implementation 'com.simplecityapps:recyclerview-fastscroll:2.0.0'
+
+
+
+
 
 
 }

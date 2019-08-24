@@ -25,6 +25,7 @@ public class RestaurantMainRecyclerViewAdapter extends RecyclerView.Adapter<Rest
     private ItemClickListener mClickListener;
     Context context;
     public static int count;
+    RestaurantMainModel restaurantMainModel;
 
     RestaurantMainRecyclerViewAdapter(Context context, List<RestaurantMainModel> restaurantMainModels) {
         this.mInflater = LayoutInflater.from(context);
@@ -41,32 +42,34 @@ public class RestaurantMainRecyclerViewAdapter extends RecyclerView.Adapter<Rest
 
     @Override
     public void onBindViewHolder(ViewHolder holder, int position) {
-        holder.setIsRecyclable(false);
+        // holder.setIsRecyclable(false);
 
-        RestaurantMainModel restaurantMainModel = restaurantMainModels.get(position);
+        restaurantMainModel = restaurantMainModels.get(position);
         if (restaurantMainModel.getMain_icon().length() == 0) {
             holder.category.setVisibility(View.GONE);
         } else {
             holder.category.setVisibility(View.VISIBLE);
+            if (restaurantMainModel.getMain_title().length() != 0) {
+                holder.main_title.setText(restaurantMainModel.main_title);
+            }
+            if (restaurantMainModel.getMain_icon().length() != 0) {
+                Glide.with(context).asBitmap().load(restaurantMainModel.getMain_icon()).into(holder.icon);
+            }
+
+
         }
-        if (restaurantMainModel.getMain_title().length() != 0) {
-            holder.main_title.setText(restaurantMainModel.main_title);
-        }
+
 
         holder.title.setText(restaurantMainModel.getTitle());
         holder.price.setText(restaurantMainModel.getPrice());
         holder.sub_title.setText(restaurantMainModel.getSub_title());
 
-        if (restaurantMainModel.getMain_icon().length() != 0) {
-            Glide.with(context).asBitmap().load(restaurantMainModel.getMain_icon()).into(holder.icon);
-        }
 
 
-        if (position == (getItemCount() - 1)) {
+
+       /* if (position == (count - 1)) {
             setMarginBottom(holder.lin_restaurant, 300);
-            Config.run_once = true;
-        }
-
+        }*/
 
     }
 

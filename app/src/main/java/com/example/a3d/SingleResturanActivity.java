@@ -12,8 +12,11 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.AbsListView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -26,7 +29,7 @@ public class SingleResturanActivity extends AppCompatActivity {
 
     private int draggingView = -1;
     RecyclerView side;
-    RecyclerView main;
+    ListView main;
     TextView position;
     HashMap<Integer, Integer> positions = new HashMap<>();
     HashMap<Integer, String> hash = new HashMap<>();
@@ -56,6 +59,7 @@ public class SingleResturanActivity extends AppCompatActivity {
         side.setLayoutManager(new LinearLayoutManager(this));
         ResturantsideRecyclerViewAdapter adapter = new ResturantsideRecyclerViewAdapter(this, sideModels);
         adapter.setClickListener((view, position) -> {
+            //main.smoothScrollToPosition(positions.get(position));
             main.smoothScrollToPosition(positions.get(position));
             Config.row_index = position;
             adapter.notifyDataSetChanged();
@@ -71,6 +75,15 @@ public class SingleResturanActivity extends AppCompatActivity {
     public void prepareMainRecyclerView() {
         main = findViewById(R.id.main);
         List<RestaurantMainModel> restaurantMainModels = new ArrayList<>();
+
+       /* main.setLayoutManager(new LinearLayoutManagerWithSmoothScroller(SingleResturanActivity.this));
+        main.setHasFixedSize(true);
+        main.setItemViewCacheSize(20);
+        main.setDrawingCacheEnabled(true);
+        main.setDrawingCacheQuality(View.DRAWING_CACHE_QUALITY_HIGH);
+*/
+
+
         /*temp data*/
         restaurantMainModels.add(new RestaurantMainModel("خورشت", "https://i.ibb.co/V3jhn8q/serving-dish-2.png", "قرمه سبزی",
                 "به همراه برنج و انواع سبزیجات که برای بدن مفید است", " ۲۲,۰۰۰ تومان"));
@@ -162,24 +175,49 @@ public class SingleResturanActivity extends AppCompatActivity {
 
 
 
-        main.setLayoutManager(new LinearLayoutManagerWithSmoothScroller(SingleResturanActivity.this));
 
-        RestaurantMainRecyclerViewAdapter adapter = new RestaurantMainRecyclerViewAdapter(SingleResturanActivity.this, restaurantMainModels);
+
+
+       /* RestaurantMainRecyclerViewAdapter adapter = new RestaurantMainRecyclerViewAdapter(SingleResturanActivity.this, restaurantMainModels);
         adapter.setClickListener((view, position) -> {
 
+        });*/
+        //main.getRecycledViewPool().setMaxRecycledViews(1, 0);
+//        main.setAdapter(adapter);
+
+
+        ListAdapter customAdapter = new ListAdapter(this, R.layout.resturant_model, restaurantMainModels);
+
+        main.setAdapter(customAdapter);
+
+
+        main.setOnScrollListener(new AbsListView.OnScrollListener() {
+            @Override
+            public void onScrollStateChanged(AbsListView view, int scrollState) {
+//                int position = view.getChildAt(0).getVerticalScrollbarPosition();
+                int position = main.getFirstVisiblePosition() + 1;
+
+                Toast.makeText(SingleResturanActivity.this, "we are in place " + positions.get(Integer.parseInt(hash.get(position))) + " hash = " + hash.get(position), Toast.LENGTH_SHORT).show();
+
+                for (int i = 0; i < sideModels.size(); i++) {
+                    ImageViewCompat.setImageTintList(Config.img[i], ColorStateList.valueOf(getResources().getColor(R.color.gray_res)));
+                }
+                ImageViewCompat.setImageTintList(Config.img[Integer.parseInt(hash.get(position))], ColorStateList.valueOf(getResources().getColor(R.color.yellow)));
+            }
+
+            @Override
+            public void onScroll(AbsListView view, int firstVisibleItem, int visibleItemCount, int totalItemCount) {
+
+            }
         });
-        main.getRecycledViewPool().setMaxRecycledViews(1, 0);
 
 
-        main.setAdapter(adapter);
-
-
-        main.addOnScrollListener(new RecyclerView.OnScrollListener() {
+        /*main.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
                 int position = ((LinearLayoutManager) recyclerView.getLayoutManager()).findFirstVisibleItemPosition();
 
-                Toast.makeText(SingleResturanActivity.this, "we are in place" + positions.get(Integer.parseInt(hash.get(position))) + "hash = " + hash.get(position), Toast.LENGTH_SHORT).show();
+                Toast.makeText(SingleResturanActivity.this, "we are in place " + positions.get(Integer.parseInt(hash.get(position))) + " hash = " + hash.get(position), Toast.LENGTH_SHORT).show();
 
                 for (int i = 0; i < sideModels.size(); i++) {
                     ImageViewCompat.setImageTintList(Config.img[i], ColorStateList.valueOf(getResources().getColor(R.color.gray_res)));
@@ -189,7 +227,7 @@ public class SingleResturanActivity extends AppCompatActivity {
 
                 super.onScrollStateChanged(recyclerView, newState);
             }
-        });
+        });*/
 
 
     }
