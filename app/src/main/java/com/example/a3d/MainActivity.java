@@ -9,7 +9,6 @@ import android.os.Environment;
 import android.os.Handler;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
-import android.view.Surface;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.Animation;
@@ -33,16 +32,12 @@ import com.example.a3d.Activity.List_kind_foot;
 import com.example.a3d.Activity.profile;
 import com.example.a3d.utils.OnSwipeTouchListener;
 import com.example.a3d.utils.ShakeListener;
-import com.psoffritti.slidingpanel.PanelState;
 import com.psoffritti.slidingpanel.SlidingPanel;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-
-import kotlin.Unit;
-import kotlin.jvm.functions.Function3;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -108,8 +103,6 @@ public class MainActivity extends AppCompatActivity {
         //mMediaPlayerWrapper.init();
 
 
-
-
     }
 
     public void viewPagerSetup() {
@@ -143,25 +136,19 @@ public class MainActivity extends AppCompatActivity {
         vpPager.setAdapter(adapterViewPager);
         vpPager.setCurrentItem(adapterViewPager.getCount());
 
+
         vpPager.setOnPageChangeListener(new ViewPager.OnPageChangeListener() {
             @Override
             public void onPageScrolled(int i, float v, int i1) {
-
 
 
             }
 
             @Override
             public void onPageSelected(int i) {
-
-            }
-
-            @Override
-            public void onPageScrollStateChanged(int i) {
-                //parnoram background in viewpager
-
                 GLSurfaceView glSurfaceView = new GLSurfaceView(MainActivity.this);
                 glSurfaceView.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
                 gl.removeAllViews();
                 gl.addView(glSurfaceView);
                 mMediaPlayerWrapper = null;
@@ -171,7 +158,21 @@ public class MainActivity extends AppCompatActivity {
                 initVRLibrary(uri, glSurfaceView);
                 mMediaPlayerWrapper.init();
             }
+
+            @Override
+            public void onPageScrollStateChanged(int i) {
+                //parnoram background in viewpager
+
+            }
         });
+
+        Handler handler = new Handler();
+        handler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                vpPager.setCurrentItem(0);
+            }
+        },5000);
     }
 
 
@@ -241,6 +242,8 @@ public class MainActivity extends AppCompatActivity {
 
     private void initVRLibrary(final Uri uri, GLSurfaceView glSurfaceView) {
         // new instance
+        mVRLibrary = null;
+        mMediaPlayerWrapper = new MediaPlayerWrapper();
         mVRLibrary = MDVRLibrary.with(MainActivity.this)
                 .displayMode(MDVRLibrary.DISPLAY_MODE_NORMAL)
                 .interactiveMode(MDVRLibrary.INTERACTIVE_MODE_MOTION_WITH_TOUCH)
@@ -408,9 +411,6 @@ public class MainActivity extends AppCompatActivity {
             Intent intent = new Intent(MainActivity.this, ShopCartActivity.class);
             startActivity(intent);
         });
-
-
-
 
 
     }
@@ -751,6 +751,7 @@ public class MainActivity extends AppCompatActivity {
         super.onPause();
         mVRLibrary.onPause(this);
     }
+
     /*important for paronamr*/
     @Override
     protected void onDestroy() {

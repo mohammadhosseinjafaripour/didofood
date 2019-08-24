@@ -1,1 +1,1 @@
-include ':app', ':engine', ':persiancalendar'
+include ':app', ':engine', ':persiancalendar', ':vrlib'

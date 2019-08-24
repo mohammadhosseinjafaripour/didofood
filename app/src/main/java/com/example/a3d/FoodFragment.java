@@ -30,7 +30,6 @@ public class FoodFragment extends Fragment {
         FoodFragment fragmentFirst = new FoodFragment();
         Bundle args = new Bundle();
 
-
         args.putString("img_url", pagerModel.img_url);
         args.putString("title", pagerModel.title);
         args.putString("sub_title", pagerModel.sub_title);

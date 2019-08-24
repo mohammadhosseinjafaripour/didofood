@@ -16,7 +16,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
 public class ServiceGenerator {
 
     public static final String AppMode = "";
-    public static final String BASE_URL_RAW = "http://"+AppMode+"pelart.org/";
+    public static final String BASE_URL_RAW = "http://didofood.silverpathco.ir/";
     public static final String BASE_URL = BASE_URL_RAW + "api/v1/";
 
     private static Retrofit retrofit = null;

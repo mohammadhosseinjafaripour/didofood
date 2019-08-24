@@ -30,7 +30,6 @@ public class SingleResturanActivity extends AppCompatActivity {
     TextView position;
     HashMap<Integer, Integer> positions = new HashMap<>();
     HashMap<Integer, String> hash = new HashMap<>();
-    HashMap<Integer, String> second_hash = new HashMap<>();
     List<sideModel> sideModels;
 
 
@@ -161,10 +160,6 @@ public class SingleResturanActivity extends AppCompatActivity {
         hash.put(14, "3");
         hash.put(15, "3");
 
-        second_hash.put(0, "0,1,2,3");
-        second_hash.put(1, "4,5,6,7");
-        second_hash.put(2, "8,9,10,11");
-        second_hash.put(3, "12,13,14,15");
 
 
         main.setLayoutManager(new LinearLayoutManagerWithSmoothScroller(SingleResturanActivity.this));
