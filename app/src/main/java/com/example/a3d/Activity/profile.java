@@ -9,6 +9,18 @@ import com.example.a3d.amir.adapter.Best_pelatos_in_main_Adapter;
 import com.example.a3d.amir.model_fake.Providers;
 import com.example.a3d.networks.api.ApiService;
 import com.example.a3d.networks.api.ServiceGenerator;
+import com.example.a3d.networks.api.models.UpdateCustomerProfileRequest;
+import com.example.a3d.networks.api.models.request.AddCustomerAddressRequest;
+import com.example.a3d.networks.api.models.request.AddFavoriteStoreRequest;
+import com.example.a3d.networks.api.models.request.IncreaseCustomerCreditRequest;
+import com.example.a3d.networks.api.models.request.InsertUserAvatarRequest;
+import com.example.a3d.networks.api.models.request.UpdateCustomerAddressRequest;
+import com.example.a3d.networks.api.models.result.GetCustomerAddressesResult;
+import com.example.a3d.networks.api.models.result.GetCustomerProfileInfoResult;
+import com.example.a3d.networks.api.models.result.IncreaseCustomerCreditResult;
+import com.example.a3d.networks.api.services.IApiResult;
+import com.example.a3d.networks.api.services.didofoodCustomersService;
+import com.example.a3d.networks.api.services.didofoodUsersService;
 import com.example.a3d.utils.SpOnItemTouchListener;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
@@ -17,8 +29,11 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import retrofit2.Call;
+import retrofit2.Response;
 import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper;
 
+import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
@@ -56,7 +71,266 @@ public class profile extends AppCompatActivity  implements View.OnClickListener{
 
         init();
         GetBestProviders();
+        getProfileData();
+
+        update_customer_profile();
     }
+
+
+    //متدی جهت گرفتن اطلاعات پروفایل
+    private void getProfileData() {
+//        spLoader();
+        Log.i("ZaryadDocsServicesss", "start");
+        new didofoodCustomersService(this).get_customer_profile_info(new IApiResult<GetCustomerProfileInfoResult>() {
+            @Override
+            public void onResponse(Call<GetCustomerProfileInfoResult> call, Response<GetCustomerProfileInfoResult> response, boolean Successfull) {
+                if (Successfull) {
+//                    spLoader.dismiss();
+
+
+                    Log.i("getDocsCategoriesList", "yes");
+                    GetCustomerProfileInfoResult getDocsCategoriesList = response.body();
+
+
+                } else {
+                    Log.i("getDocsCategoriesList", "no1");
+//                    spLoader.dismiss();
+                }
+            }
+
+            @Override
+            public void onFailure() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no2");
+            }
+
+            @Override
+            public void unableToConnection() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no3");
+            }
+        });
+    }
+
+
+
+    //    متدی آپدیت پروفایل
+    private void update_customer_profile() {
+//        spLoader();
+        UpdateCustomerProfileRequest updateCustomerProfileRequest = null;
+        new didofoodCustomersService(this).update_customer_profile(updateCustomerProfileRequest,new IApiResult<String>() {
+            @Override
+            public void onResponse(Call<String> call, Response<String> response, boolean Successfull) {
+                if (Successfull) {
+//                    spLoader.dismiss();
+
+
+                    Log.i("getDocsCategoriesList", "yes");
+                    String getDocsCategoriesList = response.body();
+
+
+                } else {
+                    Log.i("getDocsCategoriesList", "no1");
+//                    spLoader.dismiss();
+                }
+            }
+
+            @Override
+            public void onFailure() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no2");
+            }
+
+            @Override
+            public void unableToConnection() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no3");
+            }
+        });
+    }
+
+    //    متدی اضافه کردن آدرس
+    private void add_customer_address() {
+//        spLoader();
+        AddCustomerAddressRequest addCustomerAddressRequest = null;
+        new didofoodCustomersService(this).add_customer_address(addCustomerAddressRequest,new IApiResult<String>() {
+            @Override
+            public void onResponse(Call<String> call, Response<String> response, boolean Successfull) {
+                if (Successfull) {
+//                    spLoader.dismiss();
+
+
+                    Log.i("getDocsCategoriesList", "yes");
+                    String getDocsCategoriesList = response.body();
+
+
+                } else {
+                    Log.i("getDocsCategoriesList", "no1");
+//                    spLoader.dismiss();
+                }
+            }
+
+            @Override
+            public void onFailure() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no2");
+            }
+
+            @Override
+            public void unableToConnection() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no3");
+            }
+        });
+    }
+
+    //متد گرفتن آدرس ها
+    private void get_customer_addresses() {
+//        spLoader();
+        new didofoodCustomersService(this).get_customer_addresses(  new IApiResult<GetCustomerAddressesResult>() {
+            @Override
+            public void onResponse(Call<GetCustomerAddressesResult> call, Response<GetCustomerAddressesResult> response, boolean Successfull) {
+                if (Successfull) {
+//                    spLoader.dismiss();
+
+
+                    Log.i("getDocsCategoriesList", "yes");
+                    GetCustomerAddressesResult getDocsCategoriesList = response.body();
+
+
+                } else {
+                    Log.i("getDocsCategoriesList", "no1");
+//                    spLoader.dismiss();
+                }
+            }
+
+            @Override
+            public void onFailure() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no2");
+            }
+
+            @Override
+            public void unableToConnection() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no3");
+            }
+        });
+    }
+
+    //متدی گرفتن لیست علاقه مندی ها
+    private void get_favorite_stores() {
+//        spLoader();
+
+        new didofoodCustomersService(this).get_favorite_stores(new IApiResult<String>() {
+            @Override
+            public void onResponse(Call<String> call, Response<String> response, boolean Successfull) {
+                if (Successfull) {
+//                    spLoader.dismiss();
+
+
+                    Log.i("getDocsCategoriesList", "yes");
+                    String getDocsCategoriesList = response.body();
+
+
+                } else {
+                    Log.i("getDocsCategoriesList", "no1");
+//                    spLoader.dismiss();
+                }
+            }
+
+            @Override
+            public void onFailure() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no2");
+            }
+
+            @Override
+            public void unableToConnection() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no3");
+            }
+        });
+    }
+
+    //متدی اضافه گردن به لیست علاقه مندی ها
+    private void add_favorite_store() {
+//        spLoader();
+        AddFavoriteStoreRequest addFavoriteStoreRequest = null;
+        new didofoodCustomersService(this).add_favorite_store(addFavoriteStoreRequest ,  new IApiResult<String>() {
+            @Override
+            public void onResponse(Call<String> call, Response<String> response, boolean Successfull) {
+                if (Successfull) {
+//                    spLoader.dismiss();
+
+
+                    Log.i("getDocsCategoriesList", "yes");
+                    String getDocsCategoriesList = response.body();
+
+
+                } else {
+                    Log.i("getDocsCategoriesList", "no1");
+//                    spLoader.dismiss();
+                }
+            }
+
+            @Override
+            public void onFailure() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no2");
+            }
+
+            @Override
+            public void unableToConnection() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no3");
+            }
+        });
+    }
+
+
+
+    //اپدیت آدرس ها
+    private void update_customer_address() {
+//        spLoader();
+        UpdateCustomerAddressRequest updateCustomerAddressRequest=null;
+        new didofoodCustomersService(this).update_customer_address( updateCustomerAddressRequest, new IApiResult<String>() {
+            @Override
+            public void onResponse(Call<String> call, Response<String> response, boolean Successfull) {
+                if (Successfull) {
+//                    spLoader.dismiss();
+
+
+                    Log.i("getDocsCategoriesList", "yes");
+                    String getDocsCategoriesList = response.body();
+
+
+                } else {
+                    Log.i("getDocsCategoriesList", "no1");
+//                    spLoader.dismiss();
+                }
+            }
+
+            @Override
+            public void onFailure() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no2");
+            }
+
+            @Override
+            public void unableToConnection() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no3");
+            }
+        });
+    }
+
+
+
+
+
+
+
 
     public void init(){
         editUserAcount = findViewById(R.id.editUserAcount);

@@ -16,6 +16,9 @@ import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 
+import com.example.a3d.networks.api.models.request.InsertUserAvatarRequest;
+import com.example.a3d.networks.api.services.IApiResult;
+import com.example.a3d.networks.api.services.didofoodUsersService;
 import com.example.a3d.utils.FileUtils;
 import com.example.a3d.utils.SpFileUtils;
 import com.example.a3d.utils.SpImagePiker;
@@ -25,6 +28,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
+import retrofit2.Call;
+import retrofit2.Response;
 import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper;
 
 import android.os.Environment;
@@ -55,7 +60,7 @@ public class profilePage extends AppCompatActivity implements View.OnClickListen
     Uri imageUri;
     String FileData;
     File mPhotoFile;
-
+    Bitmap bitmap;
     @Override
     protected void attachBaseContext(Context newBase) {
         super.attachBaseContext(CalligraphyContextWrapper.wrap(newBase));
@@ -259,7 +264,7 @@ public class profilePage extends AppCompatActivity implements View.OnClickListen
             String imagePath = FileUtils.getPath(this,resultUri);
             BitmapFactory.Options options = new BitmapFactory.Options();
             options.inPreferredConfig = Bitmap.Config.ARGB_8888;
-            Bitmap bitmap = BitmapFactory.decodeFile(imagePath, options);
+             bitmap = BitmapFactory.decodeFile(imagePath, options);
 
 
             ////////////
@@ -285,53 +290,40 @@ public class profilePage extends AppCompatActivity implements View.OnClickListen
             }
 
 //
-//                //ارسال عکس به سرور توسط سرویس
-//                btnAccept.setOnClickListener(new View.OnClickListener() {
-//                    @Override
-//                    public void onClick(View view) {
-//                        dialog.dismiss();
-//                        if (iOnImageSelected!=null){
-//                            try {
-//                                if(bitmap==null){
-//                                    return;
-//                                }
-////                                if (imageUri==null){
-////                                    return;
-////                                }
-//                                iOnImageSelected.onLoadImage(null, bitmap
-//                                        ,SpFileUtils.imageToString(activity,null,bitmap)
-//                                        ,SpFileUtils.imageToStringWithCompressed(activity,null,bitmap)
-//                                        ,SpFileUtils.getFileName(SpFileUtils.getRealPathFromURI(activity,imageUri))
-//                                        ,SpFileUtils.getMimeType(activity,imageUri));
-//
-//                            }catch (Exception e){}
-//                        }
-//
-//                    }
-//                });
+                //ارسال عکس به سرور توسط سرویس
+                btnAccept.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        dialog.dismiss();
+
+                        delete_user_avatar();
+                        //delete last image
+
+                    }
+                });
 //
 //
-//                //بستن دیالوگ و انصراف از ارسال عکس
-//                btnReject.setOnClickListener(new View.OnClickListener() {
-//                    @Override
-//                    public void onClick(View view) {
-//                        dialog.dismiss();
-//                    }
-//                });
-//
+                //بستن دیالوگ و انصراف از ارسال عکس
+                btnReject.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        dialog.dismiss();
+                    }
+                });
+
 //
             dialog.show();
-//                dialog.setOnKeyListener(new Dialog.OnKeyListener() {
-//                    @Override
-//                    public boolean onKey(DialogInterface arg0, int keyCode,
-//                                         KeyEvent event) {
-//                        if (keyCode == KeyEvent.KEYCODE_BACK) {
-//
-//                            dialog.dismiss();
-//                        }
-//                        return true;
-//                    }
-//                });
+                dialog.setOnKeyListener(new Dialog.OnKeyListener() {
+                    @Override
+                    public boolean onKey(DialogInterface arg0, int keyCode,
+                                         KeyEvent event) {
+                        if (keyCode == KeyEvent.KEYCODE_BACK) {
+
+                            dialog.dismiss();
+                        }
+                        return true;
+                    }
+                });
 
             //vaghty mikhad vared result galery beshe
         }else if( (requestCode == 1)&&resultCode==-1) {
@@ -344,6 +336,83 @@ public class profilePage extends AppCompatActivity implements View.OnClickListen
 
 
 }
+
+
+
+    //حذف عکس
+    private void delete_user_avatar() {
+//        spLoader();
+        new didofoodUsersService(this).delete_user_avatar(new IApiResult<String>() {
+            @Override
+            public void onResponse(Call<String> call, Response<String> response, boolean Successfull) {
+                if (Successfull) {
+//                    spLoader.dismiss();
+
+//
+//                    Log.i("getDocsCategoriesList", "yes");
+//                    String getDocsCategoriesList = response.body();
+                    insert_user_avatar();
+
+                } else {
+                    Log.i("getDocsCategoriesList", "no1");
+//                    spLoader.dismiss();
+                }
+            }
+
+            @Override
+            public void onFailure() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no2");
+            }
+
+            @Override
+            public void unableToConnection() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no3");
+            }
+        });
+    }
+
+
+    //اپدیت عکس
+    private void insert_user_avatar() {
+//        spLoader();
+        InsertUserAvatarRequest insertUserAvatarRequest = null;
+        insertUserAvatarRequest.setFileData(SpFileUtils.imageToStringWithCompressed(this,null,bitmap));
+        insertUserAvatarRequest.setFileName(SpFileUtils.getFileName(SpFileUtils.getRealPathFromURI(this,imageUri)));
+//
+//
+        new didofoodUsersService(this).insert_user_avatar( insertUserAvatarRequest, new IApiResult<String>() {
+            @Override
+            public void onResponse(Call<String> call, Response<String> response, boolean Successfull) {
+                if (Successfull) {
+//                    spLoader.dismiss();
+
+
+                    Log.i("getDocsCategoriesList", "yes");
+                    String getDocsCategoriesList = response.body();
+
+
+                } else {
+                    Log.i("getDocsCategoriesList", "no1");
+//                    spLoader.dismiss();
+                }
+            }
+
+            @Override
+            public void onFailure() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no2");
+            }
+
+            @Override
+            public void unableToConnection() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no3");
+            }
+        });
+    }
+
 
 
 }

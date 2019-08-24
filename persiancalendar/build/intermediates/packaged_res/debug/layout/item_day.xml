@@ -22,7 +22,7 @@
         android:visibility="gone"
         android:id="@+id/today"/>
 
-    <android.support.v7.widget.AppCompatTextView
+    <TextView
         android:layout_width="@dimen/day_item_select_size"
         android:layout_height="@dimen/day_item_select_size"
         android:gravity="center"
