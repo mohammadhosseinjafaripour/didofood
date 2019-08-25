@@ -11,7 +11,7 @@ import co.silverpath.didofood.ArModel;
 public class DatabaseHelper extends SQLiteOpenHelper {
     private static final int DB_VERSION = 1;
     private static final String DB_NAME = "db";
-    private static final String TABLE_AR = "tbl_file";
+    private static final String TABLE_AR = "tbl_ar";
     private static final String KEY_ID = "id";
     private static final String KEY_AR_DOWNLOAD_STATUS = "ar_download_status";
     private static final String KEY_AR_EXIST = "ar_exist";
@@ -37,7 +37,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
     public void insertArFile(ArModel arModel) {
-        SQLiteDatabase db = getReadableDatabase();
+        SQLiteDatabase db = getWritableDatabase();
         ContentValues values = new ContentValues();
         values.put(KEY_STORE_ID, arModel.getStore_id());
         values.put(KEY_AR_DOWNLOAD_STATUS, arModel.getDownload_Status());
@@ -50,7 +50,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         // if return empty it means ar file not exist in sdcard
         String result = "";
         SQLiteDatabase db = getReadableDatabase();
-        String query = "select * from " + TABLE_AR + " where " + KEY_STORE_ID + " = " + store_id;
+        String query = "select * from " + TABLE_AR + " where " + KEY_STORE_ID + " = " + store_id + " and " + KEY_AR_DOWNLOAD_STATUS + " = true " ;
         Cursor cursor = db.rawQuery(query, null);
         while (cursor.moveToNext()) {
             result = cursor.getString(3);
@@ -60,7 +60,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return result;
     }
 
-    /*public void UpdateArValue*/
+    public void updateArValue(String key, String value, String store_id) {
+        SQLiteDatabase db = getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(key, value);
+        db.update(TABLE_AR, values, " store_id = " + store_id, null);
+    }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {

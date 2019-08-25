@@ -2,6 +2,7 @@ package co.silverpath.didofood;
 
 import android.content.Context;
 import android.os.AsyncTask;
+import android.os.Environment;
 import android.os.Handler;
 import android.util.Log;
 import android.widget.ProgressBar;
@@ -13,6 +14,7 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.net.URL;
 import java.net.URLConnection;
+import java.util.UUID;
 
 import co.silverpath.didofood.Database.DatabaseHelper;
 
@@ -32,12 +34,19 @@ public class DownloadFileAsync extends AsyncTask<String, String, String> {
     private ProgressBar progressBar;
     DatabaseHelper db;
 
-    public DownloadFileAsync(String downloadLocation, Context context, PostDownload callback, ProgressBar progressBar) {
+    public DownloadFileAsync(String store_id, Context context, PostDownload callback, ProgressBar progressBar) {
         this.context = context;
         this.callback = callback;
-        this.downloadLocation = downloadLocation;
-        this.progressBar = progressBar;
         db = new DatabaseHelper(context);
+        File folder = new File(Environment.getExternalStorageDirectory().toString() + "/didofood/");
+        folder.mkdirs();
+        UUID uuid = UUID.randomUUID();
+        String folderPath = uuid.toString();
+        File second_folder = new File(Environment.getExternalStorageDirectory().toString() + "/didofood/" + folderPath);
+        String extStorageDirectory = folder.toString() + "content.zip";
+        db.insertArFile(new ArModel("false", "false", folderPath, store_id));
+        this.downloadLocation = extStorageDirectory;
+        this.progressBar = progressBar;
     }
 
     @Override
