@@ -66,6 +66,7 @@ public class MainActivity extends AppCompatActivity {
     LinearLayout linear_category, linear_home, linear_360;
 
     Boolean menu_state = false;
+    ViewPager vpPager;
 
     /*end menu*/
 
@@ -107,7 +108,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void viewPagerSetup() {
-        ViewPager vpPager = findViewById(R.id.viewpager_main);
+        vpPager = findViewById(R.id.viewpager_main);
         List<PagerModel> pagerModels = new ArrayList<>();
         pagerModels.add(new PagerModel("https://i.ibb.co/TT8ThbJ/burger.png", "فست فود دلیشتز 1", "فست فود", "4.5", "4.5"));
         pagerModels.add(new PagerModel("https://i.ibb.co/TT8ThbJ/burger.png", "فست فود دلیشتز 1", "فست فود", "4.5", "4.5"));
@@ -225,6 +226,8 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onShake() {
                 Toast.makeText(MainActivity.this, "wow your phone is shaking :D", Toast.LENGTH_SHORT).show();
+                gl.bringToFront();
+                vpPager.bringToFront();
             }
         });
     }
@@ -769,7 +772,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void setListViewHeight(ExpandableListView listView,
                                    int group) {
-        ExpandableListAdapter listAdapter = (ExpandableListAdapter) listView.getExpandableListAdapter();
+        ExpandableListAdapter listAdapter = listView.getExpandableListAdapter();
         int totalHeight = 0;
         int desiredWidth = View.MeasureSpec.makeMeasureSpec(listView.getWidth(),
                 View.MeasureSpec.EXACTLY);
