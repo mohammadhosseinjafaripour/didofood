@@ -688,7 +688,7 @@ public class MainActivity extends AppCompatActivity {
         integers.add(R.drawable.ic_360);
         integers.add(R.drawable.ic_table);
         integers.add(R.drawable.ic_bag);
-        integers.add(R.drawable.ic_ca);
+        integers.add(R.drawable.ic_category);
 
 
 
@@ -704,9 +704,11 @@ public class MainActivity extends AppCompatActivity {
 
         // Adding group data
 
+        listDataGroup.add("خانه");
+        listDataGroup.add("360 درجه");
         listDataGroup.add("رزرو میز");
         listDataGroup.add("سفارش");
-        listDataGroup.add("test");
+        listDataGroup.add("دسته بندی");
 
         // array of strings
         String[] array;
