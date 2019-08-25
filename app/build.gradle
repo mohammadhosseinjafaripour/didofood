@@ -3,7 +3,7 @@ apply plugin: 'com.google.ar.sceneform.plugin'
 android {
     compileSdkVersion 28
     defaultConfig {
-        applicationId "com.example.a3d"
+        applicationId 'co.silverpath.didofood'
         minSdkVersion 21
         targetSdkVersion 28
         versionCode 1
@@ -98,22 +98,15 @@ dependencies {
     implementation 'biz.borealis.numberpicker:NumberPicker:1.0.1'
     implementation 'com.android.support:recyclerview-v7:28.0.0'
     implementation 'com.google.android.gms:play-services:12.0.0'
-
-
     implementation 'com.github.GrenderG:Toasty:1.4.2'
     implementation 'com.github.ashqal:MD360Player4Android:2.5.0'
     implementation project(path: ':persiancalendar')
     implementation 'com.psoffritti.slidingpanel:core:1.0.0'
-
     implementation 'com.squareup.picasso:picasso:2.71828'
     implementation 'com.google.android.gms:play-services-auth:12.0.0'
-
-
-
+    implementation 'pl.rjuszczyk:panorama-view:0.0.7'
     api 'com.theartofdev.edmodo:android-image-cropper:2.8.+'
 
-
-    implementation 'com.simplecityapps:recyclerview-fastscroll:2.0.0'
 
 
 

@@ -1,337 +1,327 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-
-<ScrollView
-    android:fillViewport="true"
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:fillViewport="true">
 
 
-
-    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:id="@+id/LinearLayoutMain"
-        android:background="#f5d38d"
+        android:background="#00FFFFFF"
         android:orientation="vertical">
 
-        <RelativeLayout
-            android:id="@+id/timerforShowTime"
+        <pl.rjuszczyk.panorama.viewer.PanoramaGLSurfaceView
+            android:id="@+id/panorama"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="5"
-            android:gravity="center"
-            android:layout_gravity="center"
-            >
-            <RelativeLayout
-                android:layout_alignParentTop="true"
-                android:layout_centerHorizontal="true"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
-
-
-
-
-                <LinearLayout
-                    android:visibility="gone"
-                    android:orientation="horizontal"
-                    android:id="@+id/titleEnterPhone"
-                    android:layout_marginTop="30dp"
-                    android:gravity="center"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-                    <TextView
-                        android:layout_marginRight="-70dp"
-                        android:gravity="center"
-                        android:textSize="16dp"
-                        android:text="برای اصلاح شماره همراه بر روی بازگشت  ضربه بزنید"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
-
-                    <ImageView
-                        android:id="@+id/backButten"
-                        android:layout_marginRight="70dp"
-                        android:src="@drawable/ic_bell"
-                        android:layout_width="35dp"
-                        android:layout_height="35dp"
-                        android:layout_alignParentRight="true" />
-
-                </LinearLayout>
-
-
-
-                <TextView
-                    android:id="@+id/showPhoneForVarify"
-                    android:visibility="gone"
-                    android:layout_below="@+id/titleEnterPhone"
-                    android:layout_marginTop="10dp"
-                    android:gravity="center"
-                    android:textSize="16dp"
-                    android:text="09037289588"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-
-
-            </RelativeLayout>
-
-            <LinearLayout
-                android:layout_centerInParent="true"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <TextView
-                    android:visibility="gone"
-                    android:layout_marginTop="90dp"
-                    android:id="@+id/sentCode"
-                    android:gravity="center"
-                    android:textSize="24dp"
-                    android:text="کد ارسال شده را وارد کنید"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-
-                <TextView
-                    android:visibility="gone"
-                    android:layout_marginTop="10dp"
-                    android:id="@+id/sendCodeTimer"
-                    android:gravity="center"
-                    android:textSize="24dp"
-                    android:text="۰۰:۵۰"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-
-
-                <TextView
-                    android:visibility="gone"
-                    android:textColor="#292f54"
-                    android:id="@+id/sendAgainCode"
-                    android:gravity="center"
-                    android:textSize="20dp"
-                    android:text="ارسال دوباره"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-
-            </LinearLayout>
-
-
-
-            <RelativeLayout
-                android:background="@drawable/pic_of_login"
-                android:layout_centerInParent="true"
-                android:gravity="center"
-                android:id="@+id/pictureOflogin"
-                android:layout_width="320dp"
-                android:layout_height="260dp"></RelativeLayout>
-
-
-        </RelativeLayout>
+            android:layout_height="match_parent"
+            app:gyroscopeEnabled="true"
+            app:img="@drawable/vr_login" />
 
 
         <LinearLayout
-            android:layout_gravity="bottom"
-            android:layout_marginTop="15dp"
+            android:id="@+id/LinearLayoutMain"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="5"
-            android:gravity="center_horizontal|bottom"
-            android:orientation="vertical"
-            tools:ignore="Suspicious0dp">
+            android:layout_height="match_parent"
+            android:orientation="vertical">
 
-            <TextView
-                android:textAppearance="@style/TextAppearance.Heavy"
-
-                android:id="@+id/titleAplication"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="دیدو فود"
-                android:textColor="#292f54"
-                android:textSize="34dp" />
-
-            <TextView
-                android:textAppearance="@style/TextAppearance.Regular"
-
-                android:id="@+id/decriptionAplication"
-                android:layout_marginBottom="25dp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="نمایی متفاوت از رستوران ها"
-                android:textColor="#292f54"
-                android:textSize="25dp" />
-
-
-
-
-
-            <LinearLayout
-
-                android:id="@+id/LinearEnterPhone"
-                android:layout_marginBottom="15dp"
+            <RelativeLayout
+                android:id="@+id/timerforShowTime"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:layout_height="0dp"
+                android:layout_gravity="center"
+                android:layout_weight="5"
+                android:gravity="center"
+                android:visibility="gone">
 
                 <RelativeLayout
-                    android:id="@+id/countryPicker"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="2"
-                    android:background="@drawable/btn_with_corner_white">
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentTop="true"
+                    android:layout_centerHorizontal="true">
 
-                    <Spinner
-                        android:id="@+id/spinner"
-                        android:layout_width="wrap_content"
+
+                    <LinearLayout
+                        android:id="@+id/titleEnterPhone"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        android:layout_marginStart="8dp"
-                        android:layout_marginLeft="8dp"
-                        android:layout_marginTop="8dp">
-                    </Spinner>
-                </RelativeLayout>
+                        android:layout_marginTop="30dp"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:visibility="gone">
 
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginRight="-70dp"
+                            android:gravity="center"
+                            android:text="برای اصلاح شماره همراه بر روی بازگشت  ضربه بزنید"
+                            android:textSize="16dp" />
 
+                        <ImageView
+                            android:id="@+id/backButten"
+                            android:layout_width="35dp"
+                            android:layout_height="35dp"
+                            android:layout_alignParentRight="true"
+                            android:layout_marginRight="70dp"
+                            android:src="@drawable/ic_bell" />
 
-                <LinearLayout
-                    android:orientation="horizontal"
-                    android:layout_marginLeft="10dp"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="6"
-                    android:background="@drawable/btn_with_corner_white"
-                    >
-
-
+                    </LinearLayout>
 
 
                     <TextView
-                        android:textAppearance="@style/TextAppearance.Bold"
-                        android:textSize="15dp"
+                        android:id="@+id/showPhoneForVarify"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/titleEnterPhone"
+                        android:layout_marginTop="10dp"
                         android:gravity="center"
-                        android:text="+98"
-                        android:layout_weight="2"
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent" />
-                    <EditText
-                        android:textAppearance="@style/TextAppearance.Medium"
-                        android:inputType="number"
-                        android:maxLines="1"
-                        android:maxLength="10"
-                        android:id="@+id/phoneNumber"
-                        android:gravity="center_vertical|right"
-                        android:background="@color/transparent"
-                        android:layout_weight="8"
+                        android:text="09037289588"
+                        android:textSize="16dp"
+                        android:visibility="gone" />
+
+
+                </RelativeLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/sentCode"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="90dp"
+                        android:gravity="center"
+                        android:text="کد ارسال شده را وارد کنید"
+                        android:textSize="24dp"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/sendCodeTimer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center"
+                        android:text="۰۰:۵۰"
+                        android:textSize="24dp"
+                        android:visibility="gone" />
+
+
+                    <TextView
+                        android:id="@+id/sendAgainCode"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="ارسال دوباره"
+                        android:textColor="#292f54"
+                        android:textSize="20dp"
+                        android:visibility="gone" />
+
+                </LinearLayout>
+
+
+                <RelativeLayout
+                    android:id="@+id/pictureOflogin"
+                    android:layout_width="320dp"
+                    android:layout_height="260dp"
+                    android:layout_centerInParent="true"
+                    android:background="@drawable/pic_of_login"
+                    android:gravity="center"></RelativeLayout>
+
+
+            </RelativeLayout>
+
+            <LinearLayout
+
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_gravity="bottom"
+                android:layout_marginTop="15dp"
+                android:layout_weight="5"
+                android:gravity="center_horizontal|bottom"
+                android:orientation="vertical"
+                tools:ignore="Suspicious0dp">
+
+                <TextView
+                    android:id="@+id/titleAplication"
+
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="دیدو فود"
+                    android:textAppearance="@style/TextAppearance.Heavy"
+                    android:textColor="#292f54"
+                    android:textSize="34dp" />
+
+                <TextView
+                    android:id="@+id/decriptionAplication"
+
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="25dp"
+                    android:text="نمایی متفاوت از رستوران ها"
+                    android:textAppearance="@style/TextAppearance.Regular"
+                    android:textColor="#292f54"
+                    android:textSize="25dp" />
+
+
+                <LinearLayout
+
+                    android:id="@+id/LinearEnterPhone"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginLeft="20dp"
+                    android:layout_marginRight="20dp"
+                    android:layout_marginBottom="15dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <RelativeLayout
+                        android:id="@+id/countryPicker"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
-                        android:layout_marginRight="12dp"
-                        android:hint="  شماره تلفن همراه خود را وارد کنید   "
-                        android:textColor="#b2b2b2"
-                        android:textColorHint="#b2b2b2"
-                        android:textSize="15dp" />
+                        android:layout_weight="2"
+                        android:background="@drawable/btn_with_corner_white">
+
+                        <Spinner
+                            android:id="@+id/spinner"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginLeft="8dp"
+                            android:layout_marginTop="8dp"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"></Spinner>
+                    </RelativeLayout>
 
 
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="10dp"
+                        android:layout_weight="6"
+                        android:background="@drawable/btn_with_corner_white"
+                        android:orientation="horizontal">
+
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="2"
+                            android:gravity="center"
+                            android:text="+98"
+                            android:textAppearance="@style/TextAppearance.Bold"
+                            android:textSize="15dp" />
+
+                        <EditText
+                            android:id="@+id/phoneNumber"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginRight="12dp"
+                            android:layout_weight="8"
+                            android:background="@color/transparent"
+                            android:gravity="center_vertical|right"
+                            android:hint="  شماره تلفن همراه خود را وارد کنید   "
+                            android:inputType="number"
+                            android:maxLength="10"
+                            android:maxLines="1"
+                            android:textAppearance="@style/TextAppearance.Medium"
+                            android:textColor="#b2b2b2"
+                            android:textColorHint="#b2b2b2"
+                            android:textSize="15dp" />
+
+
+                    </LinearLayout>
 
 
                 </LinearLayout>
 
 
-
-            </LinearLayout>
-
-
-
-
-
-
-            <TextView
-                android:visibility="gone"
-                android:id="@+id/notValidCode"
-                android:textColor="#e87272"
-                android:layout_marginBottom="5dp"
-                android:text="کد وارد شده صحیح نمی باشد"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
-
-
-
-            <LinearLayout
-                android:visibility="gone"
-                android:id="@+id/verifyCode"
-                android:layout_marginBottom="15dp"
-                android:layout_width="match_parent"
-                android:layout_height="59dp"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:gravity="center"
-                android:background="@drawable/btn_with_corner_white"
-                android:orientation="horizontal">
-
-
-
-                <com.jkb.vcedittext.VerificationCodeEditText
-                    android:id="@+id/edittextEnterText"
-                    android:layout_width="110dp"
-                    android:layout_height="45dp"
-                    android:inputType="number"
-                    android:textColor="#000000"
-                    android:textSize="27sp"
-                    app:bottomLineHeight="2dp"
-                    app:bottomLineNormalColor="@color/colorGray"
-                    app:bottomLineSelectedColor="@color/colorGray"
-                    app:figures="5"
-                    app:selectedBackgroundColor="@color/cardview_light_background"
-                    app:verCodeMargin="10dp" />
-
-
-
-            </LinearLayout>
-
-
-            <RelativeLayout
-                android:id="@+id/nextLevelContue"
-                android:layout_marginBottom="52dp"
-                android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:background="@drawable/btn_with_corner"
-                android:gravity="center_vertical">
-
-
                 <TextView
-                    android:textAppearance="@style/TextAppearance.Bold"
+                    android:id="@+id/notValidCode"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginRight="45dp"
-                    android:text="ادامه"
-                    android:textColor="#ffffff"
-                    android:layout_centerVertical="true"
-                    android:textSize="20dp"
-                    android:layout_alignParentRight="true" />
+                    android:layout_marginBottom="5dp"
+                    android:text="کد وارد شده صحیح نمی باشد"
+                    android:textColor="#e87272"
+                    android:visibility="gone" />
 
 
-                <ImageView
-                    android:src="@drawable/ic_arrow_e"
-                    android:layout_marginLeft="50dp"
-                    android:layout_centerVertical="true"
-                    android:layout_alignParentLeft="true"
-                    android:layout_width="40dp"
-                    android:layout_height="20dp" />
+                <LinearLayout
+                    android:id="@+id/verifyCode"
+                    android:layout_width="match_parent"
+                    android:layout_height="59dp"
+                    android:layout_marginLeft="20dp"
+                    android:layout_marginRight="20dp"
+                    android:layout_marginBottom="15dp"
+                    android:background="@drawable/btn_with_corner_white"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
 
 
-            </RelativeLayout>
+                    <com.jkb.vcedittext.VerificationCodeEditText
+                        android:id="@+id/edittextEnterText"
+                        android:layout_width="110dp"
+                        android:layout_height="45dp"
+                        android:inputType="number"
+                        android:textColor="#000000"
+                        android:textSize="27sp"
+                        app:bottomLineHeight="2dp"
+                        app:bottomLineNormalColor="@color/colorGray"
+                        app:bottomLineSelectedColor="@color/colorGray"
+                        app:figures="5"
+                        app:selectedBackgroundColor="@color/cardview_light_background"
+                        app:verCodeMargin="10dp" />
 
 
+                </LinearLayout>
+
+
+                <RelativeLayout
+                    android:id="@+id/nextLevelContue"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:layout_marginLeft="20dp"
+                    android:layout_marginRight="20dp"
+                    android:layout_marginBottom="52dp"
+                    android:background="@drawable/btn_with_corner"
+                    android:gravity="center_vertical">
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentRight="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginRight="45dp"
+                        android:text="ادامه"
+                        android:textAppearance="@style/TextAppearance.Bold"
+                        android:textColor="#ffffff"
+                        android:textSize="20dp" />
+
+
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="20dp"
+                        android:layout_alignParentLeft="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginLeft="50dp"
+                        android:src="@drawable/ic_arrow_e" />
+
+
+                </RelativeLayout>
+
+
+            </LinearLayout>
         </LinearLayout>
 
 
-    </LinearLayout>
+    </RelativeLayout>
 
 </ScrollView>

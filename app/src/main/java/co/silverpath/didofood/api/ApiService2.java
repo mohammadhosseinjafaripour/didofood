@@ -1,0 +1,74 @@
+package co.silverpath.didofood.api;
+
+
+import co.silverpath.didofood.api.models.UpdateCustomerProfileRequest;
+import co.silverpath.didofood.api.models.request.AddCustomerAddressRequest;
+import co.silverpath.didofood.api.models.request.AddFavoriteStoreRequest;
+import co.silverpath.didofood.api.models.request.IncreaseCustomerCreditRequest;
+import co.silverpath.didofood.api.models.request.InsertUserAvatarRequest;
+import co.silverpath.didofood.api.models.request.UpdateCustomerAddressRequest;
+import co.silverpath.didofood.api.models.result.GetCustomerAddressesResult;
+import co.silverpath.didofood.api.models.result.GetCustomerProfileInfoResult;
+import co.silverpath.didofood.api.models.result.IncreaseCustomerCreditResult;
+import retrofit2.Call;
+import retrofit2.http.Body;
+import retrofit2.http.DELETE;
+import retrofit2.http.GET;
+import retrofit2.http.POST;
+import retrofit2.http.PUT;
+
+public interface ApiService2 {
+
+
+    //    //گرفتن اطلاعات کاربر
+    @GET("Customers/get_customer_profile_info")
+    Call<GetCustomerProfileInfoResult> get_customer_profile_info();
+
+
+    //    آپدیت اطلاعات کاربر
+    @PUT("Customers/update_customer_profile")
+    Call<String> update_customer_profile(@Body UpdateCustomerProfileRequest updateCustomerProfileRequest);
+
+//
+    //   اضافه کردن به علاقه مندی
+    @POST("Customers/add_favorite_store")
+    Call<String> add_favorite_store(@Body AddFavoriteStoreRequest addFavoriteStoreRequest);
+//
+//    //حذف از علاقه مندی
+//    @POST("Customers/remove_favorite_store")
+//    Call<GetPaymentInfo_Result> remove_favorite_store(@Body RemoveFavoriteStoreRequest removeFavoriteStoreRequest);
+
+
+
+    //*//////
+    //گرفتن علاقه مندی ها
+    @GET("Customers/get_favorite_stores/{page_number}/{page_size}")
+    Call<String> get_favorite_stores();
+
+
+    //    افزایش اعتبار
+    @POST("Customers/increase_customer_credit")
+    Call<IncreaseCustomerCreditResult> increase_customer_credit(@Body IncreaseCustomerCreditRequest increaseCustomerCreditRequest);
+
+    //    اضافه کردن آدرس
+    @POST("Customers/add_customer_address")
+    Call<String> add_customer_address(@Body AddCustomerAddressRequest addCustomerAddressRequest);
+
+    //    گرفتن آدرس
+    @POST("Customers/get_customer_addresses")
+    Call<GetCustomerAddressesResult> get_customer_addresses();
+//
+    //    آپدیت آدرس
+    @PUT("Customers/update_customer_address")
+    Call<String> update_customer_address(@Body UpdateCustomerAddressRequest updateCustomerAddressRequest);
+
+
+    //    اضافه کردن عکس
+    @POST("Users/insert_user_avatar")
+    Call<String> insert_user_avatar(@Body InsertUserAvatarRequest insertUserAvatarRequest);
+
+    // حذف عکس
+    @DELETE("Users/delete_user_avatar")
+    Call<String> delete_user_avatar();
+
+}

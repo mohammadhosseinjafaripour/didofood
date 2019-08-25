@@ -9,9 +9,9 @@
     <androidx.cardview.widget.CardView
         android:id="@+id/first_card"
         android:layout_width="match_parent"
-        android:layout_height="40dp"
+        android:layout_height="50dp"
         app:cardBackgroundColor="#373c5c"
-        app:cardCornerRadius="5dp"
+        app:cardCornerRadius="20dp"
         app:cardElevation="1dp"></androidx.cardview.widget.CardView>
 
 
@@ -35,7 +35,7 @@
                 android:layout_marginTop="40dp"
                 android:orientation="vertical">
 
-                <LinearLayout
+               <!-- <LinearLayout
                     android:id="@+id/menu_items"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -127,7 +127,7 @@
 
                     </LinearLayout>
 
-                </LinearLayout>
+                </LinearLayout>-->
 
                 <ExpandableListView
                     android:id="@+id/expandableListView"

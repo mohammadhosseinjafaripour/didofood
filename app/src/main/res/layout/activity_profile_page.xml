@@ -24,6 +24,16 @@
             android:gravity="bottom|center_horizontal">
 
 
+            <com.google.android.gms.common.SignInButton
+                android:id="@+id/sign_in_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:layout_marginLeft="20dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginRight="20dp" />
+
+
             <RelativeLayout
                 android:id="@+id/selectPic"
                 android:layout_width="90dp"
@@ -43,12 +53,12 @@
 
 
             <TextView
-                android:textAppearance="@style/TextAppearance.Medium"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_alignParentBottom="true"
                 android:gravity="center"
                 android:text="انتخاب تصویر پروفایل"
+                android:textAppearance="@style/TextAppearance.Medium"
                 android:textColor="#8c000000"
                 android:textSize="18dp" />
 
@@ -94,7 +104,6 @@
 
 
                         <EditText
-                            android:textAppearance="@style/TextAppearance.Medium"
                             android:id="@+id/name"
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
@@ -105,6 +114,7 @@
                             android:hint="نام   "
                             android:maxLength="10"
                             android:maxLines="1"
+                            android:textAppearance="@style/TextAppearance.Medium"
                             android:textColor="#b2b2b2"
                             android:textColorHint="#b2b2b2"
                             android:textSize="15dp" />
@@ -139,7 +149,6 @@
 
 
                         <EditText
-                            android:textAppearance="@style/TextAppearance.Medium"
                             android:id="@+id/lastName"
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
@@ -150,9 +159,164 @@
                             android:hint="    نام خانوادگی  "
                             android:maxLength="10"
                             android:maxLines="1"
+                            android:textAppearance="@style/TextAppearance.Medium"
                             android:textColor="#b2b2b2"
                             android:textColorHint="#b2b2b2"
                             android:textSize="15dp" />
+
+
+                    </LinearLayout>
+
+
+                </LinearLayout>
+
+
+                <LinearLayout
+
+                    android:id="@+id/LinearGender"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginLeft="20dp"
+                    android:layout_marginRight="20dp"
+                    android:layout_marginBottom="15dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+
+                        android:layout_height="match_parent"
+                        android:layout_weight="6"
+                        android:background="@drawable/btn_with_corner_white_edittext"
+
+                        android:orientation="horizontal">
+
+
+                        <LinearLayout
+                            android:id="@+id/gender"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginRight="12dp"
+                            android:layout_weight="8"
+                            android:background="@color/transparent"
+                            android:gravity="center_vertical|right"
+                            android:orientation="horizontal"
+                            android:weightSum="1">
+
+
+                            <RelativeLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="0.8"
+                                android:orientation="horizontal">
+
+
+                                <!--male-->
+
+                                <RelativeLayout
+                                    android:id="@+id/male_click"
+                                    android:layout_width="80dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_toRightOf="@id/female_click">
+
+                                    <ImageView
+                                        android:id="@+id/male"
+                                        android:layout_width="20dp"
+                                        android:layout_height="20dp"
+                                        android:layout_above="@id/male_line"
+                                        android:layout_alignParentRight="true"
+                                        android:layout_marginBottom="10dp"
+                                        android:src="@drawable/ic_plus" />
+
+                                    <TextView
+                                        android:id="@+id/male_tv"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_above="@id/male_line"
+                                        android:layout_alignParentRight="true"
+                                        android:layout_marginRight="25dp"
+                                        android:layout_marginBottom="10dp"
+                                        android:text="مرد"
+                                        android:textColor="#ffab41" />
+
+
+                                    <LinearLayout
+                                        android:id="@+id/male_line"
+                                        android:layout_width="50dp"
+                                        android:layout_height="1.5dp"
+                                        android:layout_alignParentRight="true"
+                                        android:layout_alignParentBottom="true"
+                                        android:background="#ffab41"
+                                        android:orientation="vertical">
+
+
+                                    </LinearLayout>
+
+
+                                </RelativeLayout>
+
+                                <!--female-->
+
+                                <RelativeLayout
+                                    android:id="@+id/female_click"
+                                    android:layout_width="80dp"
+                                    android:layout_height="wrap_content">
+
+                                    <ImageView
+                                        android:id="@+id/female"
+                                        android:layout_width="20dp"
+                                        android:layout_height="20dp"
+                                        android:layout_above="@id/female_line"
+                                        android:layout_alignParentRight="true"
+                                        android:layout_marginBottom="10dp"
+                                        android:src="@drawable/ic_plus"
+                                        android:tint="#A4A4A4" />
+
+                                    <TextView
+                                        android:id="@+id/female_tv"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_above="@id/female_line"
+                                        android:layout_alignParentRight="true"
+                                        android:layout_marginRight="25dp"
+                                        android:layout_marginBottom="10dp"
+                                        android:text="زن"
+                                        android:textColor="#A4A4A4" />
+
+
+                                    <LinearLayout
+                                        android:id="@+id/female_line"
+                                        android:layout_width="50dp"
+                                        android:layout_height="1.5dp"
+                                        android:layout_alignParentRight="true"
+                                        android:layout_alignParentBottom="true"
+                                        android:background="#ffab41"
+                                        android:orientation="vertical"
+                                        android:visibility="invisible">
+
+
+                                    </LinearLayout>
+
+
+                                </RelativeLayout>
+
+
+                            </RelativeLayout>
+
+
+                            <TextView
+                                android:id="@+id/tv"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="0.2"
+                                android:text="جنسیت"
+                                android:textColor="@android:color/black"
+                                android:textSize="16dp"
+                                android:textStyle="bold" />
+
+
+                        </LinearLayout>
 
 
                     </LinearLayout>
@@ -172,27 +336,26 @@
                     android:orientation="horizontal">
 
                     <TextView
-                        android:layout_marginRight="10dp"
                         android:id="@+id/textGhavaninMoghararat"
-                        android:textAppearance="@style/TextAppearance.Bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_centerVertical="true"
-                       android:layout_toLeftOf="@+id/checkBoxGhavanin"
+                        android:layout_marginRight="10dp"
+                        android:layout_toLeftOf="@+id/checkBoxGhavanin"
                         android:text="رعایت قوانین و مقررات"
+                        android:textAppearance="@style/TextAppearance.Bold"
                         android:textColor="#8c000000"
                         android:textSize="18dp" />
 
                     <CheckBox
-                        android:layout_alignParentBottom="true"
-                        android:layout_centerVertical="true"
-                        android:layout_alignParentRight="true"
                         android:id="@+id/checkBoxGhavanin"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentRight="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_centerVertical="true" />
 
                     <TextView
-                        android:textAppearance="@style/TextAppearance.Bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
@@ -200,9 +363,9 @@
                         android:layout_centerVertical="true"
                         android:gravity="center"
                         android:text="مشاهده"
+                        android:textAppearance="@style/TextAppearance.Bold"
                         android:textColor="#FFC75F"
                         android:textSize="19dp" />
-
 
 
                 </RelativeLayout>
@@ -220,7 +383,6 @@
 
 
                     <TextView
-                        android:textAppearance="@style/TextAppearance.Bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentLeft="true"
@@ -228,6 +390,7 @@
                         android:layout_alignParentRight="true"
                         android:gravity="center"
                         android:text="تکمیل پروفایل"
+                        android:textAppearance="@style/TextAppearance.Bold"
                         android:textColor="#ffffff"
                         android:textSize="20dp" />
 

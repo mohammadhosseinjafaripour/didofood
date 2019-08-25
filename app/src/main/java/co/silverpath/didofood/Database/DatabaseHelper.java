@@ -1,0 +1,70 @@
+package co.silverpath.didofood.Database;
+
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+
+import co.silverpath.didofood.ArModel;
+
+public class DatabaseHelper extends SQLiteOpenHelper {
+    private static final int DB_VERSION = 1;
+    private static final String DB_NAME = "db";
+    private static final String TABLE_AR = "tbl_file";
+    private static final String KEY_ID = "id";
+    private static final String KEY_AR_DOWNLOAD_STATUS = "ar_download_status";
+    private static final String KEY_AR_EXIST = "ar_exist";
+    private static final String KEY_STORE_ID = "store_id";
+    private static final String KEY_AR_GUID = "ar_guid";// the name of each folder for ar files
+
+
+    public DatabaseHelper(Context context) {
+        super(context, DB_NAME, null, DB_VERSION);
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        String CREATE_TABLE = "CREATE TABLE " + TABLE_AR + "("
+                + KEY_ID + " INTEGER PRIMARY KEY AUTOINCREMENT,"
+                + KEY_AR_DOWNLOAD_STATUS + " TEXT,"
+                + KEY_AR_EXIST + " TEXT,"
+                + KEY_STORE_ID + " TEXT,"
+                + KEY_AR_GUID + " TEXT" + ")";
+
+
+        db.execSQL(CREATE_TABLE);
+    }
+
+    public void insertArFile(ArModel arModel) {
+        SQLiteDatabase db = getReadableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(KEY_STORE_ID, arModel.getStore_id());
+        values.put(KEY_AR_DOWNLOAD_STATUS, arModel.getDownload_Status());
+        values.put(KEY_AR_EXIST, arModel.getAr_exist());
+        values.put(KEY_AR_GUID, arModel.getAr_guid());
+        db.insert(TABLE_AR, null, values);
+    }
+
+    public String arExist(String store_id) {
+        // if return empty it means ar file not exist in sdcard
+        String result = "";
+        SQLiteDatabase db = getReadableDatabase();
+        String query = "select * from " + TABLE_AR + " where " + KEY_STORE_ID + " = " + store_id;
+        Cursor cursor = db.rawQuery(query, null);
+        while (cursor.moveToNext()) {
+            result = cursor.getString(3);
+        }
+        cursor.close();
+        db.close();
+        return result;
+    }
+
+    /*public void UpdateArValue*/
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_AR);
+        onCreate(db);
+    }
+}
