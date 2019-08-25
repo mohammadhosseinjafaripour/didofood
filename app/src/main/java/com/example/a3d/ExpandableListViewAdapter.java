@@ -2,6 +2,7 @@ package com.example.a3d;
 
 import android.content.Context;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -22,6 +23,10 @@ public class ExpandableListViewAdapter extends BaseExpandableListAdapter {
 
     // child data
     private HashMap<String, List<ExpandableChildModel>> listDataChild;
+
+
+    private static final int[] GROUP_STATE_SETS = {R.drawable.ic_arrow_down_expand, R.drawable.ic_arrow_down};
+
 
     public ExpandableListViewAdapter(Context context, List<String> listDataGroup, HashMap<String, List<ExpandableChildModel>> listChildData, List<Integer> integers) {
         this.context = context;
@@ -90,12 +95,25 @@ public class ExpandableListViewAdapter extends BaseExpandableListAdapter {
             convertView = layoutInflater.inflate(R.layout.list_row_group, null);
         }
 
-        TextView textViewGroup = convertView
-                .findViewById(R.id.textViewGroup);
+        TextView textViewGroup = convertView.findViewById(R.id.textViewGroup);
         textViewGroup.setTypeface(null, Typeface.BOLD);
         ImageView imageView = convertView.findViewById(R.id.image);
         imageView.setImageResource(res);
         textViewGroup.setText(expandableGroupModel);
+
+
+        View ind = convertView.findViewById(R.id.iv_navigation);
+        if (ind != null) {
+            ImageView indicator = (ImageView) ind;
+            if (getChildrenCount(groupPosition) == 0) {
+                indicator.setVisibility(View.INVISIBLE);
+            } else {
+                indicator.setVisibility(View.VISIBLE);
+                int stateSetIndex = (isExpanded ? 1 : 0);
+                indicator.setImageResource(GROUP_STATE_SETS[stateSetIndex]);
+            }
+        }
+
 
         return convertView;
     }

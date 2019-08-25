@@ -195,7 +195,7 @@ public class SingleResturanActivity extends AppCompatActivity {
             @Override
             public void onScrollStateChanged(AbsListView view, int scrollState) {
 //                int position = view.getChildAt(0).getVerticalScrollbarPosition();
-                int position = main.getFirstVisiblePosition() + 1;
+                int position = main.getFirstVisiblePosition() + 3;
 
                 Toast.makeText(SingleResturanActivity.this, "we are in place " + positions.get(Integer.parseInt(hash.get(position))) + " hash = " + hash.get(position), Toast.LENGTH_SHORT).show();
 

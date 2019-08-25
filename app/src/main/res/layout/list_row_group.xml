@@ -7,6 +7,14 @@
     android:orientation="horizontal">
 
 
+
+    <ImageView
+        android:id="@+id/iv_navigation"
+        android:layout_width="25dp"
+        android:layout_marginLeft="25dp"
+        android:layout_height="20dp" />
+
+
     <TextView
         android:id="@+id/textViewGroup"
         android:layout_width="match_parent"

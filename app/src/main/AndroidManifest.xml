@@ -21,7 +21,6 @@
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 
 
-
     <application
         android:name=".App"
         android:allowBackup="true"
@@ -37,6 +36,11 @@
 
         <activity android:name=".MainActivity">
 
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
         </activity>
 
 
@@ -68,11 +72,6 @@
             android:theme="@style/AppTheme.NoActionBar"
             android:windowSoftInputMode="adjustResize">
 
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
 
         </activity>
 
@@ -139,22 +138,6 @@
             android:windowSoftInputMode="adjustResize">
 
 
-
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data
-                    android:host="zaryad.silverpathco.ir"
-                    android:pathPattern="/IncreaseCredit"
-                    android:scheme="http" />
-                <data
-                    android:pathPattern="/IncreaseCredit"
-                    android:scheme="http" />
-            </intent-filter>
-
         </activity>
         <activity
             android:name=".Activity.MainPage"
@@ -187,7 +170,6 @@
 
 
         </activity>
-
 
 
         <meta-data

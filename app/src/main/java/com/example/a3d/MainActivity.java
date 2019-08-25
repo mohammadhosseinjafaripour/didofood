@@ -46,10 +46,15 @@ public class MainActivity extends AppCompatActivity {
     private MDVRLibrary mVRLibrary;
     MediaPlayerWrapper mMediaPlayerWrapper = new MediaPlayerWrapper();
     LinearLayout gl;
+    TransparentCircle customView1;
 
     int once = 0;
 
     CardView shop_cart;
+
+    Boolean is_shaking_eanbled = false;
+
+    LinearLayout row_1;
 
 
     /*menu*/
@@ -67,6 +72,7 @@ public class MainActivity extends AppCompatActivity {
 
     Boolean menu_state = false;
     ViewPager vpPager;
+    LinearLayout menu_items;
 
     /*end menu*/
 
@@ -83,26 +89,23 @@ public class MainActivity extends AppCompatActivity {
 
     int last_pos = -1;
     //should be more if you add more item to menu
-    TextView[] tv = new TextView[2];
-    ImageView[] img = new ImageView[2];
+    TextView[] tv = new TextView[3];
+    ImageView[] img = new ImageView[3];
     int current_position = -1;
 
     /*end of second menu*/
 
 
     Boolean first = false;
+    CardView close_btn;
 
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main2);
+        //all method should be in this void
         first();
-
-
-        //Uri uri = Uri.fromFile(new File(Environment.getExternalStorageDirectory().getPath() + "/test/" + /*getFile_path()*/"demo_video.mp4"));
-        //initVRLibrary(uri);
-        //mMediaPlayerWrapper.init();
 
 
     }
@@ -183,6 +186,7 @@ public class MainActivity extends AppCompatActivity {
         gl = findViewById(R.id.gl);
 
 
+
         /*menu*/
 
         menu = findViewById(R.id.menu);
@@ -214,6 +218,23 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
+        close_btn = findViewById(R.id.close_btn);
+        row_1 = findViewById(R.id.row_1);
+
+
+        close_btn.setOnClickListener(v -> {
+            if (is_shaking_eanbled) {
+                is_shaking_eanbled = false;
+                threedot.setVisibility(View.VISIBLE);
+                menu.setVisibility(View.VISIBLE);
+                shop_cart.setVisibility(View.VISIBLE);
+                vpPager.setVisibility(View.VISIBLE);
+                customView1.setVisibility(View.VISIBLE);
+                row_1.setVisibility(View.VISIBLE);
+                close_btn.setVisibility(View.GONE);
+            }
+        });
+
 
 
         /*end menu*/
@@ -222,14 +243,27 @@ public class MainActivity extends AppCompatActivity {
 
     public void shakeEvent() {
         ShakeListener shakeListener = new ShakeListener(MainActivity.this);
-        shakeListener.setOnShakeListener(new ShakeListener.OnShakeListener() {
-            @Override
-            public void onShake() {
-                Toast.makeText(MainActivity.this, "wow your phone is shaking :D", Toast.LENGTH_SHORT).show();
-                gl.bringToFront();
-                vpPager.bringToFront();
-            }
+        shakeListener.setOnShakeListener(() -> {
+            Toast.makeText(MainActivity.this, "wow your phone is shaking :D", Toast.LENGTH_SHORT).show();
+            //gl.bringToFront();
+            is_shaking_eanbled = true;
+            close_btn.bringToFront();
+            threedot.setVisibility(View.GONE);
+            menu.setVisibility(View.GONE);
+            shop_cart.setVisibility(View.GONE);
+            vpPager.setVisibility(View.GONE);
+            customView1.setVisibility(View.GONE);
+            row_1.setVisibility(View.GONE);
+            close_btn.setVisibility(View.VISIBLE);
         });
+    }
+
+    public static void sendViewToBack(final View child) {
+        final ViewGroup parent = (ViewGroup) child.getParent();
+        if (null != parent) {
+            parent.removeView(child);
+            parent.addView(child, 0);
+        }
     }
 
     public void hideView() {
@@ -277,7 +311,7 @@ public class MainActivity extends AppCompatActivity {
 
     public void loadMenu() {
         //make special sephere
-        TransparentCircle customView1 = new TransparentCircle(getApplicationContext());
+        customView1 = new TransparentCircle(getApplicationContext());
         RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 150);
         params.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
         customView1.setLayoutParams(params);
@@ -474,6 +508,7 @@ public class MainActivity extends AppCompatActivity {
         linear_home = findViewById(R.id.linear_home);
         linear_360 = findViewById(R.id.linear_360);
         shop_cart = findViewById(R.id.shop_cart);
+        menu_items = findViewById(R.id.menu_items);
 
 
         LinearLayout profile = findViewById(R.id.profile);
@@ -568,6 +603,20 @@ public class MainActivity extends AppCompatActivity {
                 icon_360.setColorFilter(ContextCompat.getColor(MainActivity.this, R.color.gray), android.graphics.PorterDuff.Mode.SRC_IN);
                 icon_category.setColorFilter(ContextCompat.getColor(MainActivity.this, R.color.gray), android.graphics.PorterDuff.Mode.SRC_IN);
 
+                // TODO: 24/08/2019 work from here tomorrow
+                /*if(parent.isGroupExpanded(groupPosition))
+                {
+
+                    menu_items.setVisibility(View.VISIBLE);
+                }
+                else{
+                    menu_items.setVisibility(View.GONE);
+
+                }*/
+
+
+
+
                 if (last_pos == -1) {
                     tv[groupPosition] = v.findViewById(R.id.textViewGroup);
                     img[groupPosition] = v.findViewById(R.id.image);
@@ -635,8 +684,14 @@ public class MainActivity extends AppCompatActivity {
         // initializing the adapter object
         List<Integer> integers = new ArrayList<>();
 
+        integers.add(R.drawable.ic_home);
+        integers.add(R.drawable.ic_360);
         integers.add(R.drawable.ic_table);
         integers.add(R.drawable.ic_bag);
+        integers.add(R.drawable.ic_ca);
+
+
+
         expandableListViewAdapter = new ExpandableListViewAdapter(this, listDataGroup, listDataChild, integers);
 
         // setting list adapter
@@ -651,6 +706,7 @@ public class MainActivity extends AppCompatActivity {
 
         listDataGroup.add("رزرو میز");
         listDataGroup.add("سفارش");
+        listDataGroup.add("test");
 
         // array of strings
         String[] array;
@@ -673,10 +729,13 @@ public class MainActivity extends AppCompatActivity {
             f++;
         }
 
+        List<ExpandableChildModel> secondLIst = new ArrayList<>();
+
 
         // Adding child data
         listDataChild.put(listDataGroup.get(0), alcoholList);
         listDataChild.put(listDataGroup.get(1), coffeeList);
+        listDataChild.put(listDataGroup.get(2), secondLIst);
 
 
         // notify the adapter
@@ -703,13 +762,13 @@ public class MainActivity extends AppCompatActivity {
             }
         });
         linear_360.setOnClickListener(v -> {
-            title_home.setTextColor(getResources().getColor(R.color.gray));
+          /*  title_home.setTextColor(getResources().getColor(R.color.gray));
             title_360.setTextColor(getResources().getColor(R.color.yellow));
             title_category.setTextColor(getResources().getColor(R.color.gray));
             icon_home.setColorFilter(ContextCompat.getColor(MainActivity.this, R.color.gray), android.graphics.PorterDuff.Mode.SRC_IN);
             icon_360.setColorFilter(ContextCompat.getColor(MainActivity.this, R.color.yellow), android.graphics.PorterDuff.Mode.SRC_IN);
             icon_category.setColorFilter(ContextCompat.getColor(MainActivity.this, R.color.gray), android.graphics.PorterDuff.Mode.SRC_IN);
-
+*/
             if (tv[0] != null) {
                 tv[0].setTextColor(getResources().getColor(R.color.gray));
                 img[0].setColorFilter(ContextCompat.getColor(MainActivity.this, R.color.gray), android.graphics.PorterDuff.Mode.SRC_IN);
@@ -721,13 +780,13 @@ public class MainActivity extends AppCompatActivity {
             }
         });
         linear_category.setOnClickListener(v -> {
-            title_home.setTextColor(getResources().getColor(R.color.gray));
+           /* title_home.setTextColor(getResources().getColor(R.color.gray));
             title_360.setTextColor(getResources().getColor(R.color.gray));
             title_category.setTextColor(getResources().getColor(R.color.yellow));
             icon_home.setColorFilter(ContextCompat.getColor(MainActivity.this, R.color.gray), android.graphics.PorterDuff.Mode.SRC_IN);
             icon_360.setColorFilter(ContextCompat.getColor(MainActivity.this, R.color.gray), android.graphics.PorterDuff.Mode.SRC_IN);
             icon_category.setColorFilter(ContextCompat.getColor(MainActivity.this, R.color.yellow), android.graphics.PorterDuff.Mode.SRC_IN);
-
+*/
             if (tv[0] != null) {
                 tv[0].setTextColor(getResources().getColor(R.color.gray));
                 img[0].setColorFilter(ContextCompat.getColor(MainActivity.this, R.color.gray), android.graphics.PorterDuff.Mode.SRC_IN);
