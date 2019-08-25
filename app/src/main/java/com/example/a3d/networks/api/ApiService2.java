@@ -14,6 +14,7 @@ import com.example.a3d.networks.api.models.result.IncreaseCustomerCreditResult;
 
 import retrofit2.Call;
 import retrofit2.http.Body;
+import retrofit2.http.DELETE;
 import retrofit2.http.GET;
 import retrofit2.http.POST;
 import retrofit2.http.PUT;
@@ -69,7 +70,7 @@ public interface ApiService2 {
     Call<String> insert_user_avatar(@Body InsertUserAvatarRequest insertUserAvatarRequest);
 
     // حذف عکس
-    @POST("Users/delete_user_avatar")
+    @DELETE("Users/delete_user_avatar")
     Call<String> delete_user_avatar();
 
 }

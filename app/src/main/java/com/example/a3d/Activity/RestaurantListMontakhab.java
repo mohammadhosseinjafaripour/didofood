@@ -13,6 +13,9 @@ import android.widget.ProgressBar;
 import com.example.a3d.R;
 import com.example.a3d.amir.adapter.AdapterListRestaurant;
 import com.example.a3d.amir.adapter.AdapterListRestaurantMontakhab;
+import com.example.a3d.networks.api.models.request.AddFavoriteStoreRequest;
+import com.example.a3d.networks.api.services.IApiResult;
+import com.example.a3d.networks.api.services.didofoodCustomersService;
 import com.github.pwittchen.infinitescroll.library.InfiniteScrollListener;
 
 import java.util.LinkedList;
@@ -24,6 +27,8 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import io.github.inflationx.viewpump.ViewPumpContextWrapper;
+import retrofit2.Call;
+import retrofit2.Response;
 
 
 public class RestaurantListMontakhab extends AppCompatActivity implements View.OnClickListener{
@@ -49,11 +54,87 @@ public class RestaurantListMontakhab extends AppCompatActivity implements View.O
   @Override protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     setContentView(R.layout.activity_main_restoran_montakhab);
-    this.items = createItems();
-    initViews();
-    initRecyclerView();
+//    this.items = createItems();
+
+    get_favorite_stores();
+
     setSupportActionBar(toolbar);
   }
+
+
+  //متدی گرفتن لیست علاقه مندی ها
+  private void get_favorite_stores() {
+//        spLoader();
+
+    new didofoodCustomersService(this).get_favorite_stores(new IApiResult<String>() {
+      @Override
+      public void onResponse(Call<String> call, Response<String> response, boolean Successfull) {
+        if (Successfull) {
+//                    spLoader.dismiss();
+
+
+//          Log.i("getDocsCategoriesList", "yes");
+//          String getDocsCategoriesList = response.body();
+//          items =response.body();
+          initViews();
+          initRecyclerView();
+
+        } else {
+          Log.i("getDocsCategoriesList", "no1");
+//                    spLoader.dismiss();
+        }
+      }
+
+      @Override
+      public void onFailure() {
+//                spLoader.dismiss();
+        Log.i("getDocsCategoriesList", "no2");
+      }
+
+      @Override
+      public void unableToConnection() {
+//                spLoader.dismiss();
+        Log.i("getDocsCategoriesList", "no3");
+      }
+    });
+  }
+
+  //متدی اضافه گردن به لیست علاقه مندی ها
+  private void add_favorite_store() {
+//        spLoader();
+    AddFavoriteStoreRequest addFavoriteStoreRequest = null;
+    new didofoodCustomersService(this).add_favorite_store(addFavoriteStoreRequest ,  new IApiResult<String>() {
+      @Override
+      public void onResponse(Call<String> call, Response<String> response, boolean Successfull) {
+        if (Successfull) {
+//                    spLoader.dismiss();
+
+
+          Log.i("getDocsCategoriesList", "yes");
+          String getDocsCategoriesList = response.body();
+
+
+        } else {
+          Log.i("getDocsCategoriesList", "no1");
+//                    spLoader.dismiss();
+        }
+      }
+
+      @Override
+      public void onFailure() {
+//                spLoader.dismiss();
+        Log.i("getDocsCategoriesList", "no2");
+      }
+
+      @Override
+      public void unableToConnection() {
+//                spLoader.dismiss();
+        Log.i("getDocsCategoriesList", "no3");
+      }
+    });
+  }
+
+
 
   private static List<String> createItems() {
     List<String> itemsLocal = new LinkedList<>();

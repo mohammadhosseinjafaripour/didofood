@@ -354,7 +354,7 @@ public class profilePage extends AppCompatActivity implements View.OnClickListen
                     insert_user_avatar();
 
                 } else {
-                    Log.i("getDocsCategoriesList", "no1");
+                    Log.i("delete_user_avatar", "no1");
 //                    spLoader.dismiss();
                 }
             }
@@ -362,13 +362,15 @@ public class profilePage extends AppCompatActivity implements View.OnClickListen
             @Override
             public void onFailure() {
 //                spLoader.dismiss();
-                Log.i("getDocsCategoriesList", "no2");
+                insert_user_avatar();
+                Log.i("delete_user_avatar", "no2");
             }
 
             @Override
             public void unableToConnection() {
 //                spLoader.dismiss();
-                Log.i("getDocsCategoriesList", "no3");
+                insert_user_avatar();
+                Log.i("delete_user_avatar", "no3");
             }
         });
     }
@@ -377,7 +379,7 @@ public class profilePage extends AppCompatActivity implements View.OnClickListen
     //اپدیت عکس
     private void insert_user_avatar() {
 //        spLoader();
-        InsertUserAvatarRequest insertUserAvatarRequest = null;
+        InsertUserAvatarRequest insertUserAvatarRequest = new InsertUserAvatarRequest();
         insertUserAvatarRequest.setFileData(SpFileUtils.imageToStringWithCompressed(this,null,bitmap));
         insertUserAvatarRequest.setFileName(SpFileUtils.getFileName(SpFileUtils.getRealPathFromURI(this,imageUri)));
 //

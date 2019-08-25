@@ -1,7 +1,9 @@
 package com.example.a3d.Activity;
 
 import android.content.Context;
+import android.content.Intent;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Bundle;
 
 import com.example.a3d.networks.api.models.request.IncreaseCustomerCreditRequest;
@@ -22,6 +24,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.RelativeLayout;
+import android.widget.Toast;
 
 import com.example.a3d.R;
 
@@ -66,38 +69,53 @@ public class additionCredit extends AppCompatActivity  implements View.OnClickLi
     //متدی جهت گرفتن لینک افزایش اعتبار
     private void getCreaditData() {
 //        spLoader();
-        IncreaseCustomerCreditRequest increaseCustomerCreditRequest = null;
-        increaseCustomerCreditRequest.setAddedAmount(Amount);
-        new didofoodCustomersService(this).increase_customer_credit(increaseCustomerCreditRequest,new IApiResult<IncreaseCustomerCreditResult>() {
-            @Override
-            public void onResponse(Call<IncreaseCustomerCreditResult> call, Response<IncreaseCustomerCreditResult> response, boolean Successfull) {
-                if (Successfull) {
+
+        IncreaseCustomerCreditRequest increaseCustomerCreditRequest =  new IncreaseCustomerCreditRequest();
+        if (Amount==null){
+            Amount= editTextCredit.getText().toString();
+        }
+
+        if (Amount==null){
+            Toast.makeText(this, "لطفا مبلغ را وارد کنید", Toast.LENGTH_LONG).show();
+          return;
+        }else {
+            Log.i("logggg",Amount);
+            increaseCustomerCreditRequest.setAddedAmount(Amount);
+            new didofoodCustomersService(this).increase_customer_credit(increaseCustomerCreditRequest,new IApiResult<IncreaseCustomerCreditResult>() {
+                @Override
+                public void onResponse(Call<IncreaseCustomerCreditResult> call, Response<IncreaseCustomerCreditResult> response, boolean Successfull) {
+                    if (Successfull) {
 //                    spLoader.dismiss();
 
+                        Log.i("getDocsCategoriesList", "yes");
+                        IncreaseCustomerCreditResult increaseCustomerCreditResult = response.body();
 
-                    Log.i("getDocsCategoriesList", "yes");
-                    IncreaseCustomerCreditResult getDocsCategoriesList = response.body();
+                        Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(increaseCustomerCreditResult.getPaymentUrl()));
 
-
-                } else {
-                    Log.i("getDocsCategoriesList", "no1");
+                        startActivity(browserIntent);
+                    } else {
+                        Log.i("getDocsCategoriesList", "no1");
 //                    spLoader.dismiss();
+                    }
                 }
-            }
 
-            @Override
-            public void onFailure() {
+                @Override
+                public void onFailure() {
 //                spLoader.dismiss();
-                Log.i("getDocsCategoriesList", "no2");
-            }
+                    Log.i("getDocsCategoriesList", "no2");
+                }
 
-            @Override
-            public void unableToConnection() {
+                @Override
+                public void unableToConnection() {
 //                spLoader.dismiss();
-                Log.i("getDocsCategoriesList", "no3");
-            }
-        });
-    }
+                    Log.i("getDocsCategoriesList", "no3");
+                }
+            });
+
+        }
+
+
+     }
 
     @Override
     public void onClick(View view) {
@@ -109,11 +127,13 @@ public class additionCredit extends AppCompatActivity  implements View.OnClickLi
 
                 break;
             case R.id.addCredit1:
+
                 if(stateButten==1){
+                    Amount=null;
                     stateButten=0;
                     addCredit1.setCardBackgroundColor((Color.parseColor("#ffffff")));
                 }else {
-                    Amount = "5000";
+                    Amount = "150000";
                     stateButten=1;
                     addCredit1.setCardBackgroundColor((Color.parseColor("#ffc75f")));
                     addCredit2.setCardBackgroundColor((Color.parseColor("#ffffff")));
@@ -124,16 +144,40 @@ public class additionCredit extends AppCompatActivity  implements View.OnClickLi
 
             case R.id.addCredit2:
 
-                addCredit1.setCardBackgroundColor((Color.parseColor("#ffffff")));
-                addCredit2.setCardBackgroundColor((Color.parseColor("#ffc75f")));
-                addCredit3.setCardBackgroundColor((Color.parseColor("#ffffff")));
+
+                if(stateButten==2){
+                    Amount=null;
+                    stateButten=0;
+                    addCredit2.setCardBackgroundColor((Color.parseColor("#ffffff")));
+                }else {
+                    Amount = "100000";
+                    stateButten=2;
+                    addCredit1.setCardBackgroundColor((Color.parseColor("#ffffff")));
+                    addCredit2.setCardBackgroundColor((Color.parseColor("#ffc75f")));
+                    addCredit3.setCardBackgroundColor((Color.parseColor("#ffffff")));
+                }
+
+
 
                 break;
 
             case R.id.addCredit3:
-                addCredit1.setCardBackgroundColor((Color.parseColor("#ffffff")));
-                addCredit2.setCardBackgroundColor((Color.parseColor("#ffffff")));
-                addCredit3.setCardBackgroundColor((Color.parseColor("#ffc75f")));
+
+
+
+                if(stateButten==3){
+                    Amount=null;
+                    stateButten=0;
+                    addCredit3.setCardBackgroundColor((Color.parseColor("#ffffff")));
+                }else {
+                    Amount = "100000";
+                    stateButten=3;
+
+                    addCredit1.setCardBackgroundColor((Color.parseColor("#ffffff")));
+                    addCredit2.setCardBackgroundColor((Color.parseColor("#ffffff")));
+                    addCredit3.setCardBackgroundColor((Color.parseColor("#ffc75f")));             }
+
+
                 break;
 
             case R.id.backButtenCredit:

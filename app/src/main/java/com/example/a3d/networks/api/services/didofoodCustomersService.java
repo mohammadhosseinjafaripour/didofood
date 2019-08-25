@@ -20,6 +20,7 @@ import retrofit2.Response;
 
 public class didofoodCustomersService {
 
+    String token="Bearer CfDJ8JOFI015uAVLlUe4uHV9buOAHmVYG1gdOeZpUbQv0rKBe_6cDJSgbv4eLsrOnwmuHRPwGz6uDecwbfsSIkgdoM-4FFN69lJ9WD4jwxP79nj0xU5b9y4UgwnkiHmAm-uZLd43A8_LHsBDWhmv67UUNEwq693LE664iIXPLSx78RThQMuag6WjH0CTOsHsgro5ClMIS1JFKMRbOa99i-O56XSzoNpODBqGlOgiKxKu_o5T6w-0ftWTXvjDY-VhjwVc_55L1ihK07Y8vFWAaVRKppuF6ub_xrO-4dBpPdrQvvlYyRqkZjU4p59-7a0Ri3d6hWaF6OeJLSjDqZDKkpR4MM4ydd07sfvIAeiMvT02W9PLYrivWgzSnLEie-cvoPpsOIajFMETQEYuMNWFgQqqJChdwxnIeNOhptFNfrFmYyFzOTkZj-k6ea65xfZsLnSNeW9z8A1J4e_KNPpDjv6IlBdIKFDBrspIPth5JAE-6fGU8-wcOW_bChJzn7w-C2MNknqjgCD9gOj-6CJ-DkKInNL9ZT2dDk6_Hr4R4ZnAOjv0yqtNmJlcXThoK50bhvBLTqo7OjvKXZhqu9ZkQJAHjEi3spxcrFlSpOX67cvYjAl3YFXKYKJncqKjLfwpLK71ff7glu65PJlqojWjaV1AoGMmccAbBoKZ5HRRCW2GRX44SgCWll7npLR8RtMjD4vyNw";
 
     private Context context;
 
@@ -35,7 +36,7 @@ public class didofoodCustomersService {
         if (SpUtils.isNetworkAvailable(context)) {
             ServiceGenerator2 serviceGenerator2=new ServiceGenerator2();
 //            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer "+ SharedPreference.getInstance().getAccessToken());
-            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer CfDJ8IbjoqskjD9LhffXBXYl2Me7FvvX1KZ9r0U6gT9Fk5xhIufmBfu8B0PMVTm40pm4WEzzrZv4Nyuse_b1oLFdGDtAjQUPsmpM9IcoLZlKioGLQme5KHOhsuov8SqLrzIHhFDY3mW6ObNsF8CINd1kfyBYtHEemdYBqajVDatLfgZ_hcLBSOfWzFbTZwbiziBdmYHrszIB8oZbMl9WuXe9N_8Sidr_KSIw-PhBrIS5X4HDWUj6T9k3eGclMGWSIUzQq0Gobgg_94ga-QKPfK0njr_U6-ji7k_tqeD3e9LVH1uOpuutJn88wLvFYaCuCvQtQO9qDpqgayRn1Ydg0Hza_C0FZLc9Bp14U-LzU7CrmVZygFAiKUaIZ1YofTcpPBIex8vPLwV4TlvhrH3h7u_esjzbF9-5suHp0DT7qiSchy2CZ8qO1XdIoDgmTbwYXsLBppPpYakXTdaTdsERQwpsn9eiOKQBzJM1XNwcWHwiPo18WGLwaFoJL5cY_VPwgac95JHHLBTzifyu14quBvY14gR8KqpW2JpPGGX5jAzBtXP3xW-9ljrNy0C6O4vj0sSH4QMNaYFKWTO4pmHnJhEP28hOW3-LmrEhSVmOJL2OKRxwXjXYb1fFMBdQmvkxLvOfPhTsqh1GzmOx3aZbwPbeFQaQtiuORoUXZB7fjysrdF1dkp_eKgOylNRcxYNUi2Wccg");
+            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,token);
 
 
             Call<GetCustomerProfileInfoResult> call = apiService2.get_customer_profile_info();
@@ -77,7 +78,7 @@ public class didofoodCustomersService {
         if (SpUtils.isNetworkAvailable(context)) {
             ServiceGenerator2 serviceGenerator2=new ServiceGenerator2();
 //            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer "+ SharedPreference.getInstance().getAccessToken());
-            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer CfDJ8IbjoqskjD9LhffXBXYl2Me7FvvX1KZ9r0U6gT9Fk5xhIufmBfu8B0PMVTm40pm4WEzzrZv4Nyuse_b1oLFdGDtAjQUPsmpM9IcoLZlKioGLQme5KHOhsuov8SqLrzIHhFDY3mW6ObNsF8CINd1kfyBYtHEemdYBqajVDatLfgZ_hcLBSOfWzFbTZwbiziBdmYHrszIB8oZbMl9WuXe9N_8Sidr_KSIw-PhBrIS5X4HDWUj6T9k3eGclMGWSIUzQq0Gobgg_94ga-QKPfK0njr_U6-ji7k_tqeD3e9LVH1uOpuutJn88wLvFYaCuCvQtQO9qDpqgayRn1Ydg0Hza_C0FZLc9Bp14U-LzU7CrmVZygFAiKUaIZ1YofTcpPBIex8vPLwV4TlvhrH3h7u_esjzbF9-5suHp0DT7qiSchy2CZ8qO1XdIoDgmTbwYXsLBppPpYakXTdaTdsERQwpsn9eiOKQBzJM1XNwcWHwiPo18WGLwaFoJL5cY_VPwgac95JHHLBTzifyu14quBvY14gR8KqpW2JpPGGX5jAzBtXP3xW-9ljrNy0C6O4vj0sSH4QMNaYFKWTO4pmHnJhEP28hOW3-LmrEhSVmOJL2OKRxwXjXYb1fFMBdQmvkxLvOfPhTsqh1GzmOx3aZbwPbeFQaQtiuORoUXZB7fjysrdF1dkp_eKgOylNRcxYNUi2Wccg");
+            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,token);
 
 
             Call<String> call = apiService2.update_customer_profile(updateCustomerProfileRequest);
@@ -118,7 +119,7 @@ public class didofoodCustomersService {
         if (SpUtils.isNetworkAvailable(context)) {
             ServiceGenerator2 serviceGenerator2=new ServiceGenerator2();
 //            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer "+ SharedPreference.getInstance().getAccessToken());
-            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer CfDJ8IbjoqskjD9LhffXBXYl2Me7FvvX1KZ9r0U6gT9Fk5xhIufmBfu8B0PMVTm40pm4WEzzrZv4Nyuse_b1oLFdGDtAjQUPsmpM9IcoLZlKioGLQme5KHOhsuov8SqLrzIHhFDY3mW6ObNsF8CINd1kfyBYtHEemdYBqajVDatLfgZ_hcLBSOfWzFbTZwbiziBdmYHrszIB8oZbMl9WuXe9N_8Sidr_KSIw-PhBrIS5X4HDWUj6T9k3eGclMGWSIUzQq0Gobgg_94ga-QKPfK0njr_U6-ji7k_tqeD3e9LVH1uOpuutJn88wLvFYaCuCvQtQO9qDpqgayRn1Ydg0Hza_C0FZLc9Bp14U-LzU7CrmVZygFAiKUaIZ1YofTcpPBIex8vPLwV4TlvhrH3h7u_esjzbF9-5suHp0DT7qiSchy2CZ8qO1XdIoDgmTbwYXsLBppPpYakXTdaTdsERQwpsn9eiOKQBzJM1XNwcWHwiPo18WGLwaFoJL5cY_VPwgac95JHHLBTzifyu14quBvY14gR8KqpW2JpPGGX5jAzBtXP3xW-9ljrNy0C6O4vj0sSH4QMNaYFKWTO4pmHnJhEP28hOW3-LmrEhSVmOJL2OKRxwXjXYb1fFMBdQmvkxLvOfPhTsqh1GzmOx3aZbwPbeFQaQtiuORoUXZB7fjysrdF1dkp_eKgOylNRcxYNUi2Wccg");
+            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,token);
 
 
             Call<IncreaseCustomerCreditResult> call = apiService2.increase_customer_credit(increaseCustomerCreditRequest);
@@ -161,7 +162,7 @@ public class didofoodCustomersService {
         if (SpUtils.isNetworkAvailable(context)) {
             ServiceGenerator2 serviceGenerator2=new ServiceGenerator2();
 //            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer "+ SharedPreference.getInstance().getAccessToken());
-            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer CfDJ8IbjoqskjD9LhffXBXYl2Me7FvvX1KZ9r0U6gT9Fk5xhIufmBfu8B0PMVTm40pm4WEzzrZv4Nyuse_b1oLFdGDtAjQUPsmpM9IcoLZlKioGLQme5KHOhsuov8SqLrzIHhFDY3mW6ObNsF8CINd1kfyBYtHEemdYBqajVDatLfgZ_hcLBSOfWzFbTZwbiziBdmYHrszIB8oZbMl9WuXe9N_8Sidr_KSIw-PhBrIS5X4HDWUj6T9k3eGclMGWSIUzQq0Gobgg_94ga-QKPfK0njr_U6-ji7k_tqeD3e9LVH1uOpuutJn88wLvFYaCuCvQtQO9qDpqgayRn1Ydg0Hza_C0FZLc9Bp14U-LzU7CrmVZygFAiKUaIZ1YofTcpPBIex8vPLwV4TlvhrH3h7u_esjzbF9-5suHp0DT7qiSchy2CZ8qO1XdIoDgmTbwYXsLBppPpYakXTdaTdsERQwpsn9eiOKQBzJM1XNwcWHwiPo18WGLwaFoJL5cY_VPwgac95JHHLBTzifyu14quBvY14gR8KqpW2JpPGGX5jAzBtXP3xW-9ljrNy0C6O4vj0sSH4QMNaYFKWTO4pmHnJhEP28hOW3-LmrEhSVmOJL2OKRxwXjXYb1fFMBdQmvkxLvOfPhTsqh1GzmOx3aZbwPbeFQaQtiuORoUXZB7fjysrdF1dkp_eKgOylNRcxYNUi2Wccg");
+            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,token);
 
 
             Call<String> call = apiService2.add_customer_address(addCustomerAddressRequest);
@@ -205,7 +206,7 @@ public class didofoodCustomersService {
         if (SpUtils.isNetworkAvailable(context)) {
             ServiceGenerator2 serviceGenerator2=new ServiceGenerator2();
 //            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer "+ SharedPreference.getInstance().getAccessToken());
-            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer CfDJ8IbjoqskjD9LhffXBXYl2Me7FvvX1KZ9r0U6gT9Fk5xhIufmBfu8B0PMVTm40pm4WEzzrZv4Nyuse_b1oLFdGDtAjQUPsmpM9IcoLZlKioGLQme5KHOhsuov8SqLrzIHhFDY3mW6ObNsF8CINd1kfyBYtHEemdYBqajVDatLfgZ_hcLBSOfWzFbTZwbiziBdmYHrszIB8oZbMl9WuXe9N_8Sidr_KSIw-PhBrIS5X4HDWUj6T9k3eGclMGWSIUzQq0Gobgg_94ga-QKPfK0njr_U6-ji7k_tqeD3e9LVH1uOpuutJn88wLvFYaCuCvQtQO9qDpqgayRn1Ydg0Hza_C0FZLc9Bp14U-LzU7CrmVZygFAiKUaIZ1YofTcpPBIex8vPLwV4TlvhrH3h7u_esjzbF9-5suHp0DT7qiSchy2CZ8qO1XdIoDgmTbwYXsLBppPpYakXTdaTdsERQwpsn9eiOKQBzJM1XNwcWHwiPo18WGLwaFoJL5cY_VPwgac95JHHLBTzifyu14quBvY14gR8KqpW2JpPGGX5jAzBtXP3xW-9ljrNy0C6O4vj0sSH4QMNaYFKWTO4pmHnJhEP28hOW3-LmrEhSVmOJL2OKRxwXjXYb1fFMBdQmvkxLvOfPhTsqh1GzmOx3aZbwPbeFQaQtiuORoUXZB7fjysrdF1dkp_eKgOylNRcxYNUi2Wccg");
+            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,token);
 
 
             Call<String> call = apiService2.get_favorite_stores();
@@ -246,7 +247,7 @@ public class didofoodCustomersService {
         if (SpUtils.isNetworkAvailable(context)) {
             ServiceGenerator2 serviceGenerator2=new ServiceGenerator2();
 //            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer "+ SharedPreference.getInstance().getAccessToken());
-            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer CfDJ8IbjoqskjD9LhffXBXYl2Me7FvvX1KZ9r0U6gT9Fk5xhIufmBfu8B0PMVTm40pm4WEzzrZv4Nyuse_b1oLFdGDtAjQUPsmpM9IcoLZlKioGLQme5KHOhsuov8SqLrzIHhFDY3mW6ObNsF8CINd1kfyBYtHEemdYBqajVDatLfgZ_hcLBSOfWzFbTZwbiziBdmYHrszIB8oZbMl9WuXe9N_8Sidr_KSIw-PhBrIS5X4HDWUj6T9k3eGclMGWSIUzQq0Gobgg_94ga-QKPfK0njr_U6-ji7k_tqeD3e9LVH1uOpuutJn88wLvFYaCuCvQtQO9qDpqgayRn1Ydg0Hza_C0FZLc9Bp14U-LzU7CrmVZygFAiKUaIZ1YofTcpPBIex8vPLwV4TlvhrH3h7u_esjzbF9-5suHp0DT7qiSchy2CZ8qO1XdIoDgmTbwYXsLBppPpYakXTdaTdsERQwpsn9eiOKQBzJM1XNwcWHwiPo18WGLwaFoJL5cY_VPwgac95JHHLBTzifyu14quBvY14gR8KqpW2JpPGGX5jAzBtXP3xW-9ljrNy0C6O4vj0sSH4QMNaYFKWTO4pmHnJhEP28hOW3-LmrEhSVmOJL2OKRxwXjXYb1fFMBdQmvkxLvOfPhTsqh1GzmOx3aZbwPbeFQaQtiuORoUXZB7fjysrdF1dkp_eKgOylNRcxYNUi2Wccg");
+            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,token);
 
 
             Call<String> call = apiService2.add_favorite_store(addFavoriteStoreRequest);
@@ -288,7 +289,7 @@ public class didofoodCustomersService {
         if (SpUtils.isNetworkAvailable(context)) {
             ServiceGenerator2 serviceGenerator2=new ServiceGenerator2();
 //            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer "+ SharedPreference.getInstance().getAccessToken());
-            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer CfDJ8IbjoqskjD9LhffXBXYl2Me7FvvX1KZ9r0U6gT9Fk5xhIufmBfu8B0PMVTm40pm4WEzzrZv4Nyuse_b1oLFdGDtAjQUPsmpM9IcoLZlKioGLQme5KHOhsuov8SqLrzIHhFDY3mW6ObNsF8CINd1kfyBYtHEemdYBqajVDatLfgZ_hcLBSOfWzFbTZwbiziBdmYHrszIB8oZbMl9WuXe9N_8Sidr_KSIw-PhBrIS5X4HDWUj6T9k3eGclMGWSIUzQq0Gobgg_94ga-QKPfK0njr_U6-ji7k_tqeD3e9LVH1uOpuutJn88wLvFYaCuCvQtQO9qDpqgayRn1Ydg0Hza_C0FZLc9Bp14U-LzU7CrmVZygFAiKUaIZ1YofTcpPBIex8vPLwV4TlvhrH3h7u_esjzbF9-5suHp0DT7qiSchy2CZ8qO1XdIoDgmTbwYXsLBppPpYakXTdaTdsERQwpsn9eiOKQBzJM1XNwcWHwiPo18WGLwaFoJL5cY_VPwgac95JHHLBTzifyu14quBvY14gR8KqpW2JpPGGX5jAzBtXP3xW-9ljrNy0C6O4vj0sSH4QMNaYFKWTO4pmHnJhEP28hOW3-LmrEhSVmOJL2OKRxwXjXYb1fFMBdQmvkxLvOfPhTsqh1GzmOx3aZbwPbeFQaQtiuORoUXZB7fjysrdF1dkp_eKgOylNRcxYNUi2Wccg");
+            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,token);
 
 
             Call<GetCustomerAddressesResult> call = apiService2.get_customer_addresses();
@@ -332,7 +333,7 @@ public class didofoodCustomersService {
         if (SpUtils.isNetworkAvailable(context)) {
             ServiceGenerator2 serviceGenerator2=new ServiceGenerator2();
 //            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer "+ SharedPreference.getInstance().getAccessToken());
-            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer CfDJ8IbjoqskjD9LhffXBXYl2Me7FvvX1KZ9r0U6gT9Fk5xhIufmBfu8B0PMVTm40pm4WEzzrZv4Nyuse_b1oLFdGDtAjQUPsmpM9IcoLZlKioGLQme5KHOhsuov8SqLrzIHhFDY3mW6ObNsF8CINd1kfyBYtHEemdYBqajVDatLfgZ_hcLBSOfWzFbTZwbiziBdmYHrszIB8oZbMl9WuXe9N_8Sidr_KSIw-PhBrIS5X4HDWUj6T9k3eGclMGWSIUzQq0Gobgg_94ga-QKPfK0njr_U6-ji7k_tqeD3e9LVH1uOpuutJn88wLvFYaCuCvQtQO9qDpqgayRn1Ydg0Hza_C0FZLc9Bp14U-LzU7CrmVZygFAiKUaIZ1YofTcpPBIex8vPLwV4TlvhrH3h7u_esjzbF9-5suHp0DT7qiSchy2CZ8qO1XdIoDgmTbwYXsLBppPpYakXTdaTdsERQwpsn9eiOKQBzJM1XNwcWHwiPo18WGLwaFoJL5cY_VPwgac95JHHLBTzifyu14quBvY14gR8KqpW2JpPGGX5jAzBtXP3xW-9ljrNy0C6O4vj0sSH4QMNaYFKWTO4pmHnJhEP28hOW3-LmrEhSVmOJL2OKRxwXjXYb1fFMBdQmvkxLvOfPhTsqh1GzmOx3aZbwPbeFQaQtiuORoUXZB7fjysrdF1dkp_eKgOylNRcxYNUi2Wccg");
+            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,token);
 
 
             Call<String> call = apiService2.update_customer_address(updateCustomerAddressRequest);
