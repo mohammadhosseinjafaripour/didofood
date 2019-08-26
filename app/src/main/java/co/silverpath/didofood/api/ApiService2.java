@@ -1,12 +1,16 @@
 package co.silverpath.didofood.api;
 
 
+import java.util.List;
+
 import co.silverpath.didofood.api.models.UpdateCustomerProfileRequest;
 import co.silverpath.didofood.api.models.request.AddCustomerAddressRequest;
 import co.silverpath.didofood.api.models.request.AddFavoriteStoreRequest;
 import co.silverpath.didofood.api.models.request.IncreaseCustomerCreditRequest;
 import co.silverpath.didofood.api.models.request.InsertUserAvatarRequest;
+import co.silverpath.didofood.api.models.request.RemoveFavoriteStoreRequest;
 import co.silverpath.didofood.api.models.request.UpdateCustomerAddressRequest;
+import co.silverpath.didofood.api.models.result.FavoriteStoresResult;
 import co.silverpath.didofood.api.models.result.GetCustomerAddressesResult;
 import co.silverpath.didofood.api.models.result.GetCustomerProfileInfoResult;
 import co.silverpath.didofood.api.models.result.IncreaseCustomerCreditResult;
@@ -16,6 +20,7 @@ import retrofit2.http.DELETE;
 import retrofit2.http.GET;
 import retrofit2.http.POST;
 import retrofit2.http.PUT;
+import retrofit2.http.Path;
 
 public interface ApiService2 {
 
@@ -29,21 +34,22 @@ public interface ApiService2 {
     @PUT("Customers/update_customer_profile")
     Call<String> update_customer_profile(@Body UpdateCustomerProfileRequest updateCustomerProfileRequest);
 
-//
+    //
     //   اضافه کردن به علاقه مندی
     @POST("Customers/add_favorite_store")
     Call<String> add_favorite_store(@Body AddFavoriteStoreRequest addFavoriteStoreRequest);
 //
-//    //حذف از علاقه مندی
-//    @POST("Customers/remove_favorite_store")
-//    Call<GetPaymentInfo_Result> remove_favorite_store(@Body RemoveFavoriteStoreRequest removeFavoriteStoreRequest);
 
+    //حذف از علاقه مندی
+    @POST("Customers/remove_favorite_store")
+    Call<Void> remove_favorite_store(@Body RemoveFavoriteStoreRequest removeFavoriteStoreRequest);
 
 
     //*//////
     //گرفتن علاقه مندی ها
     @GET("Customers/get_favorite_stores/{page_number}/{page_size}")
-    Call<String> get_favorite_stores();
+    Call<List<FavoriteStoresResult>> get_favorite_stores(@Path("page_number") int page_number, @Path("page_size") int page_size);
+
 
 
     //    افزایش اعتبار
@@ -57,7 +63,7 @@ public interface ApiService2 {
     //    گرفتن آدرس
     @POST("Customers/get_customer_addresses")
     Call<GetCustomerAddressesResult> get_customer_addresses();
-//
+    //
     //    آپدیت آدرس
     @PUT("Customers/update_customer_address")
     Call<String> update_customer_address(@Body UpdateCustomerAddressRequest updateCustomerAddressRequest);
@@ -65,7 +71,7 @@ public interface ApiService2 {
 
     //    اضافه کردن عکس
     @POST("Users/insert_user_avatar")
-    Call<String> insert_user_avatar(@Body InsertUserAvatarRequest insertUserAvatarRequest);
+    Call<Void> insert_user_avatar(@Body InsertUserAvatarRequest insertUserAvatarRequest);
 
     // حذف عکس
     @DELETE("Users/delete_user_avatar")

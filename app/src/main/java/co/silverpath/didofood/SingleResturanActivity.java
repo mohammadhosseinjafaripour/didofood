@@ -31,7 +31,7 @@ public class SingleResturanActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_single_resturan);
-        position = findViewById(R.id.position);
+//        position = findViewById(R.id.position);
         preparesideRecyclerView();
         prepareMainRecyclerView();
 

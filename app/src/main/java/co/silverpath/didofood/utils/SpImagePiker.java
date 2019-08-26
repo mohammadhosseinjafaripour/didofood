@@ -13,6 +13,7 @@ import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.provider.MediaStore;
+import android.util.Base64;
 import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
@@ -20,18 +21,21 @@ import android.view.Window;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 
+
+import com.soundcloud.android.crop.Crop;
+import com.theartofdev.edmodo.cropper.CropImage;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.util.List;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
-
 import co.silverpath.didofood.R;
-import com.soundcloud.android.crop.Crop;
-import com.theartofdev.edmodo.cropper.CropImage;
-
-import java.io.File;
-
 import co.silverpath.didofood.api.models.request.InsertUserAvatarRequest;
+import co.silverpath.didofood.api.models.result.FavoriteStoresResult;
 import co.silverpath.didofood.api.services.IApiResult;
 import co.silverpath.didofood.api.services.didofoodUsersService;
 import retrofit2.Call;
@@ -50,7 +54,7 @@ public class SpImagePiker{
     public static int RESULT_CROP = 400;
     public static int SpImagePikerRequestCode=1;
     IOnImageSelected iOnImageSelected;
-//    SpCustomToast spCustomToast;
+    //    SpCustomToast spCustomToast;
     Activity activity;
     Context context;
 
@@ -115,7 +119,7 @@ public class SpImagePiker{
                     String imagePath = FileUtils.getPath(context,resultUri);
                     BitmapFactory.Options options = new BitmapFactory.Options();
                     options.inPreferredConfig = Bitmap.Config.ARGB_8888;
-                     bitmap = BitmapFactory.decodeFile(imagePath, options);
+                    bitmap = BitmapFactory.decodeFile(imagePath, options);
 
 
                     ////////////
@@ -145,8 +149,8 @@ public class SpImagePiker{
                         @Override
                         public void onClick(View view) {
                             dialog.dismiss();
-
-                            delete_user_avatar();
+                            insert_user_avatar();
+//                            delete_user_avatar();
                             //delete last image
 
                         }
@@ -154,27 +158,27 @@ public class SpImagePiker{
 
 
 
-                //بستن دیالوگ و انصراف از ارسال عکس
-                btnReject.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View view) {
-                        dialog.dismiss();
-                    }
-                });
+                    //بستن دیالوگ و انصراف از ارسال عکس
+                    btnReject.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View view) {
+                            dialog.dismiss();
+                        }
+                    });
 //
 //
                     dialog.show();
-                dialog.setOnKeyListener(new Dialog.OnKeyListener() {
-                    @Override
-                    public boolean onKey(DialogInterface arg0, int keyCode,
-                                         KeyEvent event) {
-                        if (keyCode == KeyEvent.KEYCODE_BACK) {
+                    dialog.setOnKeyListener(new Dialog.OnKeyListener() {
+                        @Override
+                        public boolean onKey(DialogInterface arg0, int keyCode,
+                                             KeyEvent event) {
+                            if (keyCode == KeyEvent.KEYCODE_BACK) {
 
-                            dialog.dismiss();
+                                dialog.dismiss();
+                            }
+                            return true;
                         }
-                        return true;
-                    }
-                });
+                    });
 //
 
 
@@ -198,7 +202,7 @@ public class SpImagePiker{
 
             if (requestCode == SpImagePikerRequestCode && null != data) {
 
-                 imageUri = data.getData();
+                imageUri = data.getData();
                 performCrop(imageUri);
 
             }
@@ -244,6 +248,7 @@ public class SpImagePiker{
                     Log.i("getDocsCategoriesList", "no1");
 //                    spLoader.dismiss();
                 }
+
             }
 
             @Override
@@ -264,26 +269,33 @@ public class SpImagePiker{
     //اپدیت عکس
     private void insert_user_avatar() {
 //        spLoader();
+
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        bitmap.compress(Bitmap.CompressFormat.PNG, 100, byteArrayOutputStream);
+        byte[] byteArray = byteArrayOutputStream .toByteArray();
+        String encoded = Base64.encodeToString(byteArray, Base64.DEFAULT);
+
         InsertUserAvatarRequest insertUserAvatarRequest = null;
-        insertUserAvatarRequest.setFileData(SpFileUtils.imageToStringWithCompressed(context,null,bitmap));
+        insertUserAvatarRequest.setFileData(encoded);
         insertUserAvatarRequest.setFileName(SpFileUtils.getFileName(SpFileUtils.getRealPathFromURI(context,imageUri)));
 //
 //
-        new didofoodUsersService(context).insert_user_avatar( insertUserAvatarRequest, new IApiResult<String>() {
+        new didofoodUsersService(context).insert_user_avatar( insertUserAvatarRequest, new IApiResult<Void>() {
             @Override
-            public void onResponse(Call<String> call, Response<String> response, boolean Successfull) {
+            public void onResponse(Call<Void> call, Response<Void> response, boolean Successfull) {
                 if (Successfull) {
 //                    spLoader.dismiss();
 
 
                     Log.i("getDocsCategoriesList", "yes");
-                    String getDocsCategoriesList = response.body();
+//                    String getDocsCategoriesList = response.body();
 
 
                 } else {
                     Log.i("getDocsCategoriesList", "no1");
 //                    spLoader.dismiss();
                 }
+
             }
 
             @Override

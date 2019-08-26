@@ -1,5 +1,7 @@
 package co.silverpath.didofood.api.services;
 
+import java.util.List;
+
 import retrofit2.Call;
 import retrofit2.Response;
 
@@ -8,7 +10,7 @@ import retrofit2.Response;
  */
 
 public interface IApiResult<T> {
-    void onResponse(Call<T> call, Response<T> response, boolean Successfull);
+    void onResponse(Call<T> call, Response<T> response,boolean Successfull);
     void onFailure();
     void unableToConnection();
 }

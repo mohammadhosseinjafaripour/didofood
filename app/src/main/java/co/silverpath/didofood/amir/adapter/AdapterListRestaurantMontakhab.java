@@ -8,17 +8,20 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import androidx.recyclerview.widget.RecyclerView;
 
-import co.silverpath.didofood.R;
+
 import java.util.List;
+
+import androidx.recyclerview.widget.RecyclerView;
+import co.silverpath.didofood.R;
+import co.silverpath.didofood.api.models.result.FavoriteStoresResult;
 
 
 public class AdapterListRestaurantMontakhab extends RecyclerView.Adapter<AdapterListRestaurantMontakhab.ViewHolder> {
 
-    private final List<String> items;
+    private final List<FavoriteStoresResult> items;
 
-    public AdapterListRestaurantMontakhab(final List<String> items) {
+    public AdapterListRestaurantMontakhab(final List<FavoriteStoresResult> items) {
         this.items = items;
     }
 
@@ -30,10 +33,17 @@ public class AdapterListRestaurantMontakhab extends RecyclerView.Adapter<Adapter
         return viewHolder;
     }
 
+    public void addItem(FavoriteStoresResult favoriteStoresResult)
+    {
+        items.add(favoriteStoresResult);
+        notifyDataSetChanged();
+    }
+
     @Override
     public void onBindViewHolder(final ViewHolder holder, final int position) {
-        final String itemText = items.get(position);
-        holder.title.setText(itemText);
+        FavoriteStoresResult itemText = items.get(position);
+        holder.title.setText(itemText.getType() + " " +itemText.getStoreTitle());
+        holder.description.setText(itemText.getAddress());
 
 
         //            if (items.get(i).getLogoImage()!=null){
@@ -47,6 +57,7 @@ public class AdapterListRestaurantMontakhab extends RecyclerView.Adapter<Adapter
 //            }else {
 //                holder.picOfrestoran.setImageResource(R.drawable.pelato_dark);
 //            }
+
     }
 
     @Override
@@ -54,7 +65,7 @@ public class AdapterListRestaurantMontakhab extends RecyclerView.Adapter<Adapter
         return items.size();
     }
 
-    public List<String> getItems() {
+    public List<FavoriteStoresResult> getItems() {
         return items;
     }
 

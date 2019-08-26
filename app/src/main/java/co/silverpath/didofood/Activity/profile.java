@@ -23,6 +23,7 @@ import co.silverpath.didofood.api.ServiceGenerator;
 import co.silverpath.didofood.api.models.UpdateCustomerProfileRequest;
 import co.silverpath.didofood.api.models.request.AddCustomerAddressRequest;
 import co.silverpath.didofood.api.models.request.UpdateCustomerAddressRequest;
+import co.silverpath.didofood.api.models.result.FavoriteStoresResult;
 import co.silverpath.didofood.api.models.result.GetCustomerAddressesResult;
 import co.silverpath.didofood.api.models.result.GetCustomerProfileInfoResult;
 import co.silverpath.didofood.api.services.IApiResult;
@@ -85,6 +86,7 @@ public class profile extends AppCompatActivity  implements View.OnClickListener{
                     Log.i("getDocsCategoriesList", "no1");
 //                    spLoader.dismiss();
                 }
+
             }
 
             @Override
@@ -122,6 +124,7 @@ public class profile extends AppCompatActivity  implements View.OnClickListener{
                     Log.i("getDocsCategoriesList", "no1");
 //                    spLoader.dismiss();
                 }
+
             }
 
             @Override
@@ -157,6 +160,7 @@ public class profile extends AppCompatActivity  implements View.OnClickListener{
                     Log.i("getDocsCategoriesList", "no1");
 //                    spLoader.dismiss();
                 }
+
             }
 
             @Override
@@ -191,6 +195,7 @@ public class profile extends AppCompatActivity  implements View.OnClickListener{
                     Log.i("getDocsCategoriesList", "no1");
 //                    spLoader.dismiss();
                 }
+
             }
 
             @Override
@@ -228,6 +233,7 @@ public class profile extends AppCompatActivity  implements View.OnClickListener{
                     Log.i("getDocsCategoriesList", "no1");
 //                    spLoader.dismiss();
                 }
+
             }
 
             @Override
@@ -265,7 +271,7 @@ public class profile extends AppCompatActivity  implements View.OnClickListener{
         bookmarkResturan.setOnClickListener(this);
         settingButten.setOnClickListener(this);
         creaditPage.setOnClickListener(this);
-           }
+    }
 
 
     //متدی جهت گرفتن لیست تمامی پلاتو های منتخب

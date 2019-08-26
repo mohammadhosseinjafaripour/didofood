@@ -44,9 +44,13 @@ import java.io.File;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.List;
 
+import co.silverpath.didofood.api.models.UpdateCustomerProfileRequest;
 import co.silverpath.didofood.api.models.request.InsertUserAvatarRequest;
+import co.silverpath.didofood.api.models.result.FavoriteStoresResult;
 import co.silverpath.didofood.api.services.IApiResult;
+import co.silverpath.didofood.api.services.didofoodCustomersService;
 import co.silverpath.didofood.api.services.didofoodUsersService;
 import co.silverpath.didofood.utils.FileUtils;
 import co.silverpath.didofood.utils.SpFileUtils;
@@ -69,6 +73,9 @@ public class profilePage extends AppCompatActivity implements View.OnClickListen
     LinearLayout male_line, female_line;
     RelativeLayout male_click, female_click;
     String gender_status = "male";
+
+    TextView name,lastName;
+    RelativeLayout nextLevelContue;
 
     @Override
     protected void attachBaseContext(Context newBase) {
@@ -171,13 +178,13 @@ public class profilePage extends AppCompatActivity implements View.OnClickListen
 
                 showSelectKind();
 
-//                //انتخاب عکس از گالری و ارسال به سرور
+                break;
+            case R.id.nextLevelContue:
 
-
-//                checkPermissionCamera();
-
+                update_customer_profile();
 
                 break;
+
         }
 
 
@@ -234,7 +241,7 @@ public class profilePage extends AppCompatActivity implements View.OnClickListen
             }
             if (photoFile != null) {
                 Uri photoURI = FileProvider.getUriForFile(this,
-                        "com.example.a3d" + ".provider",
+                        "co.silverpath.didofood" + ".provider",
                         photoFile);
                 imageUri = photoURI;
                 mPhotoFile = photoFile;
@@ -370,6 +377,7 @@ public class profilePage extends AppCompatActivity implements View.OnClickListen
                     Log.i("delete_user_avatar", "no1");
 //                    spLoader.dismiss();
                 }
+
             }
 
             @Override
@@ -394,18 +402,19 @@ public class profilePage extends AppCompatActivity implements View.OnClickListen
 //        spLoader();
         InsertUserAvatarRequest insertUserAvatarRequest = new InsertUserAvatarRequest();
         insertUserAvatarRequest.setFileData(SpFileUtils.imageToStringWithCompressed(this, null, bitmap));
-        insertUserAvatarRequest.setFileName(SpFileUtils.getFileName(SpFileUtils.getRealPathFromURI(this, imageUri)));
+        insertUserAvatarRequest.setFileName(getFileName(imageUri));
+//        insertUserAvatarRequest.setFileData(getFileName(imageUri));
 //
 //
-        new didofoodUsersService(this).insert_user_avatar(insertUserAvatarRequest, new IApiResult<String>() {
+        new didofoodUsersService(this).insert_user_avatar(insertUserAvatarRequest, new IApiResult<Void>() {
             @Override
-            public void onResponse(Call<String> call, Response<String> response, boolean Successfull) {
+            public void onResponse(Call<Void> call, Response<Void> response, boolean Successfull) {
                 if (Successfull) {
 //                    spLoader.dismiss();
 
 
                     Log.i("getDocsCategoriesList", "yes");
-                    String getDocsCategoriesList = response.body();
+//                    String getDocsCategoriesList = response.body();
 
 
                 } else {
@@ -439,6 +448,10 @@ public class profilePage extends AppCompatActivity implements View.OnClickListen
         female_line = findViewById(R.id.female_line);
         female_click = findViewById(R.id.female_click);
         male_click = findViewById(R.id.male_click);
+
+        name = findViewById(R.id.name);
+        lastName = findViewById(R.id.lastName);
+        nextLevelContue = findViewById(R.id.nextLevelContue);
 
     }
 
@@ -504,5 +517,58 @@ public class profilePage extends AppCompatActivity implements View.OnClickListen
         }
     }
 
+
+
+
+    public static String getFileName(Uri uri) {
+        if (uri == null) return null;
+        String fileName = null;
+        String path = uri.getPath();
+        int cut = path.lastIndexOf('/');
+        if (cut != -1) {
+            fileName = path.substring(cut + 1);
+        }
+        return fileName;
+    }
+
+
+
+    //    متدی آپدیت پروفایل
+    private void update_customer_profile() {
+//        spLoader();
+        UpdateCustomerProfileRequest updateCustomerProfileRequest = new UpdateCustomerProfileRequest();
+        updateCustomerProfileRequest.setFirstName(name.getText().toString());
+        updateCustomerProfileRequest.setLastName(lastName.getText().toString());
+        updateCustomerProfileRequest.setGender(1);
+        new didofoodCustomersService(this).update_customer_profile(updateCustomerProfileRequest, new IApiResult<String>() {
+            @Override
+            public void onResponse(Call<String> call, Response<String> response, boolean Successfull) {
+                if (Successfull) {
+//                    spLoader.dismiss();
+
+
+                    Log.i("getDocsCategoriesList", "yes");
+                    String getDocsCategoriesList = response.body();
+
+
+                } else {
+                    Log.i("getDocsCategoriesList", "no1");
+//                    spLoader.dismiss();
+                }
+            }
+
+            @Override
+            public void onFailure() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no2");
+            }
+
+            @Override
+            public void unableToConnection() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no3");
+            }
+        });
+    }
 
 }

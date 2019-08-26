@@ -162,15 +162,15 @@ public class MainActivity extends AppCompatActivity {
             start_camera();
 
 
-            if (utils.checkBuildVersionPermission()) {
-                if (!utils.checkIfAlreadyhavePermission(MainActivity.this, Manifest.permission.WRITE_EXTERNAL_STORAGE) || !utils.checkIfAlreadyhavePermission(MainActivity.this, Manifest.permission.CAMERA)) {
-                    utils.requestForSpecificPermission(MainActivity.this, new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.CAMERA});
-                } else {
-                    Load3DModel(view3d);
-                }
-            } else {
-                Load3DModel(view3d);
-            }
+//            if (utils.checkBuildVersionPermission()) {
+//                if (!utils.checkIfAlreadyhavePermission(MainActivity.this, Manifest.permission.WRITE_EXTERNAL_STORAGE) || !utils.checkIfAlreadyhavePermission(MainActivity.this, Manifest.permission.CAMERA)) {
+//                    utils.requestForSpecificPermission(MainActivity.this, new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.CAMERA});
+//                } else {
+//                    Load3DModel(view3d);
+//                }
+//            } else {
+//                Load3DModel(view3d);
+//            }
 
 
             Handler handler = new Handler();
@@ -287,7 +287,7 @@ public class MainActivity extends AppCompatActivity {
                     }
                     linearLayout.setVisibility(View.VISIBLE);
                     if (!is_loaded) {
-                        Load3DModel(linearLayout);
+//                        Load3DModel(linearLayout);
                         is_loaded = true;
                     } else {
                         gLView.setVisibility(View.VISIBLE);
@@ -560,7 +560,7 @@ public class MainActivity extends AppCompatActivity {
         switch (requestCode) {
             case 110: {
                 if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED && grantResults[1] == PackageManager.PERMISSION_GRANTED) {
-                    Load3DModel(view3d);
+//                    Load3DModel(view3d);
                 } else {
                     showPermissionError();
                 }
