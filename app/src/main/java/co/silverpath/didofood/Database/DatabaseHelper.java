@@ -50,7 +50,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         // if return empty it means ar file not exist in sdcard
         String result = "";
         SQLiteDatabase db = getReadableDatabase();
-        String query = "select * from " + TABLE_AR + " where " + KEY_STORE_ID + " = " + store_id + " and " + KEY_AR_DOWNLOAD_STATUS + " = true ";
+        String query = "select * from " + TABLE_AR + " where " + KEY_STORE_ID + " = " + store_id + " and " + KEY_AR_DOWNLOAD_STATUS + " = 'true' ";
         Cursor cursor = db.rawQuery(query, null);
         while (cursor.moveToNext()) {
             result = cursor.getString(3);
@@ -70,14 +70,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public ArModel getUuid(String store_id) {
         ArModel result = new ArModel();
         SQLiteDatabase db = getReadableDatabase();
-        String query = "select * from " + TABLE_AR + " where " + KEY_STORE_ID + " = " + store_id + " and " + KEY_AR_DOWNLOAD_STATUS + " = true and " + KEY_AR_EXIST + " = true ";
+        String query = "select * from " + TABLE_AR + " where " + KEY_STORE_ID + " = " + store_id + " and " + KEY_AR_DOWNLOAD_STATUS + " = 'true' and " + KEY_AR_EXIST + " = 'true' ";
         Cursor cursor = db.rawQuery(query, null);
         while (cursor.moveToNext()) {
             result = new ArModel(
                     cursor.getString(1),
                     cursor.getString(2),
-                    cursor.getString(3),
-                    cursor.getString(4)
+                    cursor.getString(4),
+                    cursor.getString(3)
             );
         }
         cursor.close();

@@ -49,9 +49,11 @@ public class DownloadFileAsync extends AsyncTask<String, String, String> {
         String folderPath = uuid.toString();
         File second_folder = new File(Environment.getExternalStorageDirectory().toString() + "/didofood/" + folderPath);
         second_folder.mkdirs();
-        String extStorageDirectory = folder.toString() + "content.zip";
+
+        String extStorageDirectory = Environment.getExternalStorageDirectory().toString() + "/didofood/" + folderPath + "/content.zip";
         db.insertArFile(new ArModel("false", "false", folderPath, store_id));
         this.downloadLocation = extStorageDirectory;
+
     }
 
     @Override
@@ -67,8 +69,11 @@ public class DownloadFileAsync extends AsyncTask<String, String, String> {
         try {
             URL url = new URL(aurl[0]);
             URLConnection connection = url.openConnection();
-            connection.setRequestProperty("Accept-Encoding", "identity");
-
+            /*connection.setRequestProperty("Accept-Encoding", "identity");
+            connection.setRequestProperty("Accept-Charset", "UTF-8");
+            connection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded" );*/
+           /* connection.setConnectTimeout(30000);
+            connection.setReadTimeout(30000);*/
             connection.connect();
 
             int lenghtOfFile = connection.getContentLength();
@@ -92,6 +97,7 @@ public class DownloadFileAsync extends AsyncTask<String, String, String> {
             output.close();
             input.close();
         } catch (Exception e) {
+            Log.e("bug",e.toString());
         }
         return null;
 

@@ -1,6 +1,7 @@
 package co.silverpath.didofood;
 
 import android.content.Context;
+import android.os.Environment;
 import android.util.Log;
 
 import java.io.ByteArrayOutputStream;
@@ -12,20 +13,24 @@ import java.io.InputStream;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
+import co.silverpath.didofood.Database.DatabaseHelper;
+
 /**
- *
  * @author dhaval nagar
  */
 public class Decompress {
     private File _zipFile;
     private InputStream _zipFileStream;
     private Context context;
-    private static final String ROOT_LOCATION = "/sdcard/test";
+    private String ROOT_LOCATION = Environment.getExternalStorageDirectory().toString() + "/didofood/";
     private static final String TAG = "UNZIPUTIL";
+    DatabaseHelper db;
 
-    public Decompress(Context context, File zipFile) {
+    public Decompress(Context context, File zipFile, String store_id) {
+        db = new DatabaseHelper(context);
         _zipFile = zipFile;
         this.context = context;
+        ROOT_LOCATION += db.getUuid(store_id).getAr_guid();
 
         _dirChecker("");
     }
@@ -38,10 +43,10 @@ public class Decompress {
     }
 
     public void unzip() {
-        try  {
+        try {
             Log.i(TAG, "Starting to unzip");
             InputStream fin = _zipFileStream;
-            if(fin == null) {
+            if (fin == null) {
                 fin = new FileInputStream(_zipFile);
             }
             ZipInputStream zin = new ZipInputStream(fin);
@@ -49,7 +54,7 @@ public class Decompress {
             while ((ze = zin.getNextEntry()) != null) {
                 Log.v(TAG, "Unzipping " + ze.getName());
 
-                if(ze.isDirectory()) {
+                if (ze.isDirectory()) {
                     _dirChecker(ROOT_LOCATION + "/" + ze.getName());
                 } else {
                     FileOutputStream fout = new FileOutputStream(new File(ROOT_LOCATION, ze.getName()));
@@ -58,8 +63,7 @@ public class Decompress {
                     int count;
 
                     // reading and writing
-                    while((count = zin.read(buffer)) != -1)
-                    {
+                    while ((count = zin.read(buffer)) != -1) {
                         baos.write(buffer, 0, count);
                         byte[] bytes = baos.toByteArray();
                         fout.write(bytes);
@@ -73,7 +77,7 @@ public class Decompress {
             }
             zin.close();
             Log.i(TAG, "Finished unzip");
-        } catch(Exception e) {
+        } catch (Exception e) {
             Log.e(TAG, "Unzip Error", e);
         }
 
@@ -83,7 +87,7 @@ public class Decompress {
         File f = new File(dir);
         Log.i(TAG, "creating dir " + dir);
 
-        if(dir.length() >= 0 && !f.isDirectory() ) {
+        if (dir.length() >= 0 && !f.isDirectory()) {
             f.mkdirs();
         }
     }

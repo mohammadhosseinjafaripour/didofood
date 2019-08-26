@@ -16,21 +16,11 @@ import android.view.SurfaceHolder;
 import android.view.SurfaceView;
 import android.view.View;
 import android.widget.LinearLayout;
-import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.ActivityCompat;
-import androidx.core.content.ContextCompat;
-
-import co.silverpath.didofood.Config;
-import co.silverpath.didofood.Database.DatabaseHelper;
-import co.silverpath.didofood.Decompress;
-import co.silverpath.didofood.DownloadFileAsync;
-import co.silverpath.didofood.FileModel;
-import co.silverpath.didofood.R;
 
 import com.google.ar.core.Anchor;
 import com.google.ar.core.Frame;
@@ -49,12 +39,17 @@ import com.google.ar.sceneform.ux.TransformableNode;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
+import co.silverpath.didofood.Config;
 import co.silverpath.didofood.Controller.ModelSurfaceView;
 import co.silverpath.didofood.Controller.SceneLoader;
+import co.silverpath.didofood.Database.DatabaseHelper;
+import co.silverpath.didofood.Decompress;
+import co.silverpath.didofood.DownloadFileAsync;
+import co.silverpath.didofood.FileModel;
+import co.silverpath.didofood.R;
 import co.silverpath.didofood.utils.Utils;
 
 
@@ -83,7 +78,8 @@ public class MainActivity extends AppCompatActivity {
     Boolean is_loaded = false;
     LinearLayout linearLayout = null;
     String store_id = "1";
-    String url = "";
+    String url = "http://didofood.silverpathco.ir/SpFileHandler/90d15a0a-5334-405d-bc2c-280a9d212ab4?cat=db";
+//    String url = "https://programchi.ir/example/dl.zip";
 
 
     /*cam*/
@@ -111,8 +107,6 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         db = new DatabaseHelper(MainActivity.this);
 
-        checkPermission();
-
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             setContentView(R.layout.activity_main);
@@ -130,6 +124,29 @@ public class MainActivity extends AppCompatActivity {
                 fragment.getPlaneDiscoveryController().hide();
                 fragment.getPlaneDiscoveryController().setInstructionView(null);
                 fragment.getArSceneView().getPlaneRenderer().setEnabled(false);
+            }
+
+            view3d = findViewById(R.id.view3d);
+            if (utils.checkBuildVersionPermission()) {
+                if (!utils.checkIfAlreadyhavePermission(MainActivity.this, Manifest.permission.WRITE_EXTERNAL_STORAGE) || !utils.checkIfAlreadyhavePermission(MainActivity.this, Manifest.permission.CAMERA)) {
+                    utils.requestForSpecificPermission(MainActivity.this, new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.CAMERA});
+                } else {
+                    if (db.arExist(store_id).length() != 0) {
+                        FileModel fileModel = ReadSDCard(store_id);
+                        view3d.setVisibility(View.VISIBLE);
+                        Load3DModel(view3d, fileModel.getPng(), fileModel.getObj());
+
+                    } else {
+                        downloadAndUnzipContent(url, store_id);
+                    }
+                }
+            } else {
+                if (db.arExist(store_id).length() != 0) {
+                    Load3DModel(findViewById(R.id.view3d), ReadSDCard(store_id).getPng(), ReadSDCard(store_id).getObj());
+
+                } else {
+                    downloadAndUnzipContent(url, store_id);
+                }
             }
 
 
@@ -166,10 +183,21 @@ public class MainActivity extends AppCompatActivity {
                 if (!utils.checkIfAlreadyhavePermission(MainActivity.this, Manifest.permission.WRITE_EXTERNAL_STORAGE) || !utils.checkIfAlreadyhavePermission(MainActivity.this, Manifest.permission.CAMERA)) {
                     utils.requestForSpecificPermission(MainActivity.this, new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.CAMERA});
                 } else {
-                    Load3DModel(view3d);
+                    if (db.arExist(store_id).length() != 0) {
+                        FileModel fileModel = ReadSDCard(store_id);
+                        Load3DModel(view3d, fileModel.getPng(), fileModel.getObj());
+
+                    } else {
+                        downloadAndUnzipContent(url, store_id);
+                    }
                 }
             } else {
-                Load3DModel(view3d);
+                if (db.arExist(store_id).length() != 0) {
+                    Load3DModel(view3d, ReadSDCard(store_id).getPng(), ReadSDCard(store_id).getObj());
+
+                } else {
+                    downloadAndUnzipContent(url, store_id);
+                }
             }
 
 
@@ -181,23 +209,6 @@ public class MainActivity extends AppCompatActivity {
 
 
         handlers.post(runnable);
-
-
-    }
-
-    private void checkPermission() {
-
-        if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_DENIED
-                && ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.WRITE_EXTERNAL_STORAGE)
-                == PackageManager.PERMISSION_DENIED) {
-            ActivityCompat.requestPermissions(MainActivity.this, new String[]{Manifest.permission.CAMERA, Manifest.permission.WRITE_EXTERNAL_STORAGE}, 15);
-        } else {
-            if (db.arExist(store_id).length() != 0) {
-
-            } else {
-                downloadAndUnzipContent(url, store_id);
-            }
-        }
 
 
     }
@@ -269,14 +280,6 @@ public class MainActivity extends AppCompatActivity {
                 if (gl_linearLayout != null) {
                     gl_linearLayout.setVisibility(View.GONE);
                     gLView.setVisibility(View.GONE);
-                    /*Handler handler = new Handler();
-                    handler.postDelayed(new Runnable() {
-                        @Override
-                        public void run() {
-                            show_3d = false;
-
-                        }
-                    }, 2000);*/
                 }
             } else {
                 if (!show_3d) {
@@ -286,14 +289,17 @@ public class MainActivity extends AppCompatActivity {
                         find_once = true;
                     }
                     linearLayout.setVisibility(View.VISIBLE);
-                    if (!is_loaded) {
-                        Load3DModel(linearLayout);
-                        is_loaded = true;
-                    } else {
-                        gLView.setVisibility(View.VISIBLE);
+                    if (db.arExist(store_id).length() != 0) {
+                        FileModel fileModel = ReadSDCard(store_id);
+                        if (!is_loaded) {
+                            Load3DModel(linearLayout, fileModel.getPng(), fileModel.getObj());
+                            is_loaded = true;
+                        } else {
+                            gLView.setVisibility(View.VISIBLE);
+                        }
+                        gl_linearLayout = linearLayout;
+                        show_3d = true;
                     }
-                    gl_linearLayout = linearLayout;
-                    show_3d = true;
                 }
             }
         }
@@ -498,7 +504,9 @@ public class MainActivity extends AppCompatActivity {
     public void Load3DModel(LinearLayout view, String texture, String obj) {
         //Bundle bundle = getIntent().getExtras();
         //file_path = bundle.getString("file_name");
-        Uri uri = Uri.fromFile(new File(Environment.getExternalStorageDirectory().getPath() + "/didofood/" + obj));
+        String guid = db.getUuid(store_id).getAr_guid();
+
+        Uri uri = Uri.fromFile(new File(Environment.getExternalStorageDirectory().getPath() + "/didofood/" + guid + "/" + obj));
 
         this.paramUri = uri;
         this.paramType = 0;
@@ -517,6 +525,7 @@ public class MainActivity extends AppCompatActivity {
         handler = new Handler(getMainLooper());
         scene = new SceneLoader(this);
         scene.setTexture(texture);
+        scene.setGuid(guid);
         scene.init();
         gLView = new ModelSurfaceView(this);
         view.addView(gLView);
@@ -560,7 +569,15 @@ public class MainActivity extends AppCompatActivity {
         switch (requestCode) {
             case 110: {
                 if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED && grantResults[1] == PackageManager.PERMISSION_GRANTED) {
-                    Load3DModel(view3d);
+                    if (db.arExist(store_id).length() != 0) {
+                        FileModel fileModel = ReadSDCard(store_id);
+                        if (view3d != null)
+                            Load3DModel(view3d, fileModel.getPng(), fileModel.getObj());
+                        else
+                            Load3DModel(linearLayout, fileModel.getPng(), fileModel.getObj());
+                    } else {
+                        downloadAndUnzipContent(url, store_id);
+                    }
                 } else {
                     showPermissionError();
                 }
@@ -578,14 +595,20 @@ public class MainActivity extends AppCompatActivity {
 
             db.updateArValue(Config.KEY_AR_DOWNLOAD_STATUS, "true", store_id);
             db.updateArValue(Config.KEY_AR_EXIST, "true", store_id);
-            Decompress unzip = new Decompress(MainActivity.this, file);
+            Decompress unzip = new Decompress(MainActivity.this, file, store_id);
             unzip.unzip();
 
 
-
             Log.i("dl", "file unzip completed");
-            file.delete();
+            //file.delete();
             Toast.makeText(MainActivity.this, "unzip", Toast.LENGTH_SHORT).show();
+
+            FileModel fileModel = ReadSDCard(store_id);
+            if (view3d != null) {
+                Load3DModel(view3d, fileModel.getPng(), fileModel.getObj());
+            } else {
+                Load3DModel(linearLayout, fileModel.getPng(), fileModel.getObj());
+            }
 
 
         });
@@ -594,7 +617,7 @@ public class MainActivity extends AppCompatActivity {
 
 
     private FileModel ReadSDCard(String store_id) {
-        File f = new File("sdcard/didofood/" + db.getUuid(store_id).getStore_id());
+        File f = new File(Environment.getExternalStorageDirectory().toString() + "/didofood/" + db.getUuid(store_id).getAr_guid());
 
         FileModel fileModels = new FileModel();
         File[] files = f.listFiles();
