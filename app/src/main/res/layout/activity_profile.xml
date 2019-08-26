@@ -82,6 +82,7 @@
 
 
 
+
                 <ImageView
                     android:id="@+id/creaditPage"
                     android:src="@drawable/ic_group_7"
