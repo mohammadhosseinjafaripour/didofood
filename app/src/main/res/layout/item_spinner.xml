@@ -6,6 +6,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <ImageView
+
         android:id="@+id/spinnerImageView"
         android:layout_width="30dp"
         android:layout_height="20dp"
@@ -21,7 +22,7 @@
         app:layout_constraintTop_toTopOf="@id/spinnerImageView"
         app:layout_constraintBottom_toBottomOf="@id/spinnerImageView"
         app:layout_constraintStart_toEndOf="@id/spinnerImageView"
-        android:text="تست"
+        android:text=""
         android:layout_marginStart="20dp"
         android:layout_marginLeft="20dp" />
 

@@ -1,13 +1,26 @@
 package co.silverpath.didofood.api;
 
+import co.silverpath.didofood.api.models.request.RequestSendActivation;
+import co.silverpath.didofood.api.models.request.RequestsendActivationCode;
+import retrofit2.Call;
+import retrofit2.http.Body;
+import retrofit2.http.POST;
+
 public interface ApiService {
 
-//
-//    //درخواست تغییر رمز عبور
-//    @POST("pelato/Users/SendResetPasswordInfo")
-//    Call<Result> Request_resetPass(@Body RequestVerifyCode requestVerifyCode);
-//
-//
+
+
+    ///برای ورود و فرستادن sms
+
+    @POST("CustomersRegistrations/send_activation_code")
+    Call<Void> Request_resetPass(@Body RequestSendActivation requestSendActivation);
+
+
+    //برای فرستادن کد تایید
+    @POST("CustomersRegistrations/send_activation_code")
+    Call<Void> send_activation_code(@Body RequestsendActivationCode requestsendActivationCode);
+
+
 //
 //    //محاسبه قیمت زمان های انتخاب شده
 //    @POST("pelato/Reservations/CalculteTimingsPrice")

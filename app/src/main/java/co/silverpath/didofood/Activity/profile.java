@@ -2,17 +2,33 @@ package co.silverpath.didofood.Activity;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
+import android.widget.TextView;
 
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.engine.DiskCacheStrategy;
+import com.bumptech.glide.request.RequestOptions;
+import com.bumptech.glide.request.target.SimpleTarget;
+import com.bumptech.glide.request.transition.Transition;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import co.silverpath.didofood.R;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,12 +49,15 @@ import retrofit2.Call;
 import retrofit2.Response;
 import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper;
 
-public class profile extends AppCompatActivity  implements View.OnClickListener{
+public class profile extends AppCompatActivity implements View.OnClickListener {
     List<Providers> BestProviders = new ArrayList<>();
     RecyclerView best_resturan_recy;
     Best_pelatos_in_main_Adapter best_pelatos_in_main_adapter;
-    RelativeLayout editUserAcount,idbuttenGetRezerve,reletiveTheAddress,bookmarkResturan,settingButten;
-    ImageView creaditPage;
+    RelativeLayout editUserAcount, idbuttenGetRezerve, reletiveTheAddress, bookmarkResturan, settingButten;
+    ImageView creaditPage, pictureOfProfile;
+
+    TextView profileName, creaditNow;
+
     @Override
     protected void attachBaseContext(Context newBase) {
         super.attachBaseContext(CalligraphyContextWrapper.wrap(newBase));
@@ -49,9 +68,9 @@ public class profile extends AppCompatActivity  implements View.OnClickListener{
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        if(true){
+        if (true) {
             setContentView(R.layout.activity_profile);
-        }else {
+        } else {
             setContentView(R.layout.en_activity_profile);
         }
 
@@ -63,9 +82,29 @@ public class profile extends AppCompatActivity  implements View.OnClickListener{
         GetBestProviders();
         getProfileData();
 
-        update_customer_profile();
     }
 
+    public static Bitmap getCircularBitmapFrom(Bitmap bitmap) {
+        if (bitmap == null || bitmap.isRecycled()) {
+            return null;
+        }
+        float radius = bitmap.getWidth() > bitmap.getHeight() ? ((float) bitmap
+                .getHeight()) / 2f : ((float) bitmap.getWidth()) / 2f;
+        Bitmap canvasBitmap = Bitmap.createBitmap(bitmap.getWidth(),
+                bitmap.getHeight(), Bitmap.Config.ARGB_8888);
+        BitmapShader shader = new BitmapShader(bitmap, Shader.TileMode.CLAMP,
+                Shader.TileMode.CLAMP);
+        Paint paint = new Paint();
+        paint.setAntiAlias(true);
+        paint.setShader(shader);
+
+        Canvas canvas = new Canvas(canvasBitmap);
+
+        canvas.drawCircle(bitmap.getWidth() / 2, bitmap.getHeight() / 2,
+                radius, paint);
+
+        return canvasBitmap;
+    }
 
     //متدی جهت گرفتن اطلاعات پروفایل
     private void getProfileData() {
@@ -81,6 +120,26 @@ public class profile extends AppCompatActivity  implements View.OnClickListener{
                     Log.i("getDocsCategoriesList", "yes");
                     GetCustomerProfileInfoResult getDocsCategoriesList = response.body();
 
+                    creaditNow.setText( getDocsCategoriesList.getCredit().toString()+" تومان" );
+                    profileName.setText(getDocsCategoriesList.getFirstName().toString() + " " + getDocsCategoriesList.getLastName().toString());
+
+                    Glide.with(profile.this)
+                            .asBitmap()
+                            .load(getDocsCategoriesList.getAvatarUrl())
+                            .apply(new RequestOptions()
+//                                .placeholder(R.drawable.pelato_dark)
+//                                .error(R.drawable.pelato_dark)
+                                    .diskCacheStrategy(DiskCacheStrategy.ALL))
+                            .into(new SimpleTarget<Bitmap>() {
+                                @Override
+                                public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
+
+
+                                    Bitmap bitmapAsli = getCircularBitmapFrom(resource);
+
+                                    pictureOfProfile.setImageBitmap(bitmapAsli);
+                                }
+                            });
 
                 } else {
                     Log.i("getDocsCategoriesList", "no1");
@@ -103,49 +162,12 @@ public class profile extends AppCompatActivity  implements View.OnClickListener{
         });
     }
 
-
-
-    //    متدی آپدیت پروفایل
-    private void update_customer_profile() {
-//        spLoader();
-        UpdateCustomerProfileRequest updateCustomerProfileRequest = null;
-        new didofoodCustomersService(this).update_customer_profile(updateCustomerProfileRequest,new IApiResult<String>() {
-            @Override
-            public void onResponse(Call<String> call, Response<String> response, boolean Successfull) {
-                if (Successfull) {
-//                    spLoader.dismiss();
-
-
-                    Log.i("getDocsCategoriesList", "yes");
-                    String getDocsCategoriesList = response.body();
-
-
-                } else {
-                    Log.i("getDocsCategoriesList", "no1");
-//                    spLoader.dismiss();
-                }
-
-            }
-
-            @Override
-            public void onFailure() {
-//                spLoader.dismiss();
-                Log.i("getDocsCategoriesList", "no2");
-            }
-
-            @Override
-            public void unableToConnection() {
-//                spLoader.dismiss();
-                Log.i("getDocsCategoriesList", "no3");
-            }
-        });
-    }
 
     //    متدی اضافه کردن آدرس
     private void add_customer_address() {
 //        spLoader();
         AddCustomerAddressRequest addCustomerAddressRequest = null;
-        new didofoodCustomersService(this).add_customer_address(addCustomerAddressRequest,new IApiResult<String>() {
+        new didofoodCustomersService(this).add_customer_address(addCustomerAddressRequest, new IApiResult<String>() {
             @Override
             public void onResponse(Call<String> call, Response<String> response, boolean Successfull) {
                 if (Successfull) {
@@ -188,7 +210,7 @@ public class profile extends AppCompatActivity  implements View.OnClickListener{
 
 
                     Log.i("getDocsCategoriesList", "yes");
-                    GetCustomerAddressesResult getDocsCategoriesList = response.body();
+                    GetCustomerAddressesResult body = response.body();
 
 
                 } else {
@@ -213,12 +235,11 @@ public class profile extends AppCompatActivity  implements View.OnClickListener{
     }
 
 
-
     //اپدیت آدرس ها
     private void update_customer_address() {
 //        spLoader();
-        UpdateCustomerAddressRequest updateCustomerAddressRequest=null;
-        new didofoodCustomersService(this).update_customer_address( updateCustomerAddressRequest, new IApiResult<String>() {
+        UpdateCustomerAddressRequest updateCustomerAddressRequest = null;
+        new didofoodCustomersService(this).update_customer_address(updateCustomerAddressRequest, new IApiResult<String>() {
             @Override
             public void onResponse(Call<String> call, Response<String> response, boolean Successfull) {
                 if (Successfull) {
@@ -251,19 +272,16 @@ public class profile extends AppCompatActivity  implements View.OnClickListener{
     }
 
 
-
-
-
-
-
-
-    public void init(){
+    public void init() {
         editUserAcount = findViewById(R.id.editUserAcount);
         idbuttenGetRezerve = findViewById(R.id.idbuttenGetRezerve);
         reletiveTheAddress = findViewById(R.id.reletiveTheAddress);
         bookmarkResturan = findViewById(R.id.bookmarkResturan);
         settingButten = findViewById(R.id.settingButten);
         creaditPage = findViewById(R.id.creaditPage);
+        pictureOfProfile = findViewById(R.id.pictureOfProfile);
+        profileName = findViewById(R.id.profileName);
+        creaditNow = findViewById(R.id.creaditNow);
 
         editUserAcount.setOnClickListener(this);
         idbuttenGetRezerve.setOnClickListener(this);
@@ -334,10 +352,6 @@ public class profile extends AppCompatActivity  implements View.OnClickListener{
     @Override
     public void onClick(View view) {
         switch (view.getId()) {
-
-
-
-
 
 
             case R.id.creaditPage:

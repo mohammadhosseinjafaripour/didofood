@@ -68,14 +68,19 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
 
-                <ImageView
-                    android:layout_centerVertical="true"
-                    android:id="@+id/pictureOfProfile"
-                    android:layout_marginRight="20dp"
-                    android:background="#fff"
-                    android:layout_alignParentRight="true"
-                    android:layout_width="45dp"
-                    android:layout_height="45dp" />
+
+
+
+                    <ImageView
+                        android:layout_marginLeft="10dp"
+                        android:layout_centerVertical="true"
+                        android:layout_marginRight="20dp"
+                        android:layout_alignParentRight="true"
+                        android:layout_width="70dp"
+                        android:layout_height="70dp"
+                        android:id="@+id/pictureOfProfile" />
+
+
 
                 <ImageView
                     android:id="@+id/creaditPage"
@@ -98,7 +103,7 @@
                     <TextView
                         android:textAppearance="@style/TextAppearance.Heavy"
                         android:layout_alignParentRight="true"
-                        android:id="@+id/creditNow"
+                        android:id="@+id/profileName"
                         android:textSize="22dp"
                         android:textColor="#FFFFFF"
                         android:text="محمد رضا علی دوست"
@@ -110,7 +115,8 @@
                         android:textAppearance="@style/TextAppearance.Bold"
                         android:layout_marginTop="6dp"
                         android:layout_alignParentRight="true"
-                        android:layout_below="@+id/creditNow"
+                        android:layout_below="@+id/profileName"
+                        android:id="@+id/creaditNow"
                         android:textSize="16dp"
                         android:textColor="#ffbc41"
                         android:text=" 15,000  تومان"
