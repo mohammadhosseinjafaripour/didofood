@@ -39,6 +39,8 @@ public class SceneLoader implements LoaderTask.Callback {
 
     private boolean drawWireframe = false;
 
+    String texture;
+
     private boolean drawingPoints = false;
 
     private boolean drawBoundingBox = false;
@@ -73,6 +75,11 @@ public class SceneLoader implements LoaderTask.Callback {
 
     public SceneLoader(MainActivity main) {
         this.parent = main;
+    }
+
+    public void setTexture(String texture)
+    {
+        this.texture = texture;
     }
 
     public void init() {
@@ -300,7 +307,7 @@ public class SceneLoader implements LoaderTask.Callback {
         final String elapsed = (SystemClock.uptimeMillis() - startTime) / 1000 + " secs";
         makeToastText("Build complete (" + elapsed + ")", Toast.LENGTH_LONG);
         try {
-            loadTexture(getSelectedObject(),Uri.fromFile(new File(Environment.getExternalStorageDirectory().getPath() + "/test/" + /*getFile_path()*/"BMW X5 4.jpeg")));
+            loadTexture(getSelectedObject(), Uri.fromFile(new File(Environment.getExternalStorageDirectory().getPath() + "/didofood/" + texture)));
         } catch (IOException e) {
             Toast.makeText(parent, "texture error", Toast.LENGTH_SHORT).show();
             e.printStackTrace();

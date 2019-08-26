@@ -1,5 +1,6 @@
 package co.silverpath.didofood;
 
+import android.app.ProgressDialog;
 import android.content.Context;
 import android.os.AsyncTask;
 import android.os.Environment;
@@ -31,26 +32,31 @@ public class DownloadFileAsync extends AsyncTask<String, String, String> {
     private FileDescriptor fd;
     private File file;
     private String downloadLocation;
-    private ProgressBar progressBar;
+    private ProgressDialog progressBar;
     DatabaseHelper db;
 
-    public DownloadFileAsync(String store_id, Context context, PostDownload callback, ProgressBar progressBar) {
+    public DownloadFileAsync(String store_id, Context context, PostDownload callback) {
+        progressBar = new ProgressDialog(context);
+        progressBar.setMax(100);
+        progressBar.setProgress(0);
         this.context = context;
         this.callback = callback;
         db = new DatabaseHelper(context);
         File folder = new File(Environment.getExternalStorageDirectory().toString() + "/didofood/");
-        folder.mkdirs();
+        if (!folder.exists())
+            folder.mkdirs();
         UUID uuid = UUID.randomUUID();
         String folderPath = uuid.toString();
         File second_folder = new File(Environment.getExternalStorageDirectory().toString() + "/didofood/" + folderPath);
+        second_folder.mkdirs();
         String extStorageDirectory = folder.toString() + "content.zip";
         db.insertArFile(new ArModel("false", "false", folderPath, store_id));
         this.downloadLocation = extStorageDirectory;
-        this.progressBar = progressBar;
     }
 
     @Override
     protected void onPreExecute() {
+        progressBar.show();
         super.onPreExecute();
     }
 
@@ -105,6 +111,7 @@ public class DownloadFileAsync extends AsyncTask<String, String, String> {
 
     @Override
     protected void onPostExecute(String unused) {
+        progressBar.dismiss();
         if (callback != null) callback.downloadDone(file);
     }
 

@@ -6,6 +6,8 @@ public class ArModel {
     String ar_guid;
     String store_id;
 
+    public ArModel() {
+    }
 
     public ArModel(String download_Status, String ar_exist, String ar_guid, String store_id) {
         this.download_Status = download_Status;

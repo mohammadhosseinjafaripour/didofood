@@ -1,19 +1,4 @@
 package co.silverpath.didofood.Activity;
-/*
-Copyright 2018 Google LLC
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    https://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
-*/
 
 import android.Manifest;
 import android.annotation.SuppressLint;
@@ -31,13 +16,22 @@ import android.view.SurfaceHolder;
 import android.view.SurfaceView;
 import android.view.View;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 
+import co.silverpath.didofood.Config;
+import co.silverpath.didofood.Database.DatabaseHelper;
+import co.silverpath.didofood.Decompress;
+import co.silverpath.didofood.DownloadFileAsync;
+import co.silverpath.didofood.FileModel;
 import co.silverpath.didofood.R;
+
 import com.google.ar.core.Anchor;
 import com.google.ar.core.Frame;
 import com.google.ar.core.HitResult;
@@ -55,6 +49,7 @@ import com.google.ar.sceneform.ux.TransformableNode;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
@@ -87,6 +82,8 @@ public class MainActivity extends AppCompatActivity {
     Utils utils = new Utils();
     Boolean is_loaded = false;
     LinearLayout linearLayout = null;
+    String store_id = "1";
+    String url = "";
 
 
     /*cam*/
@@ -104,17 +101,21 @@ public class MainActivity extends AppCompatActivity {
 
     private Handler handlers = new Handler();
 
-    Boolean firstTimeRender=false;
+    Boolean firstTimeRender = false;
+
+    DatabaseHelper db;
 
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        db = new DatabaseHelper(MainActivity.this);
+
+        checkPermission();
 
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             setContentView(R.layout.activity_main);
-
 
 
             fragment = (ArFragment)
@@ -130,15 +131,6 @@ public class MainActivity extends AppCompatActivity {
                 fragment.getPlaneDiscoveryController().setInstructionView(null);
                 fragment.getArSceneView().getPlaneRenderer().setEnabled(false);
             }
-
-//            floatingActionButton = findViewById(R.id.floatingActionButton);
-//            floatingActionButton.setOnClickListener(new View.OnClickListener() {
-//                @Override
-//                public void onClick(View view) {
-//                    onClear();
-//                    addObject(Uri.parse("sample.obj"));
-//                }
-//            });
 
 
         } else {
@@ -193,6 +185,23 @@ public class MainActivity extends AppCompatActivity {
 
     }
 
+    private void checkPermission() {
+
+        if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_DENIED
+                && ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                == PackageManager.PERMISSION_DENIED) {
+            ActivityCompat.requestPermissions(MainActivity.this, new String[]{Manifest.permission.CAMERA, Manifest.permission.WRITE_EXTERNAL_STORAGE}, 15);
+        } else {
+            if (db.arExist(store_id).length() != 0) {
+
+            } else {
+                downloadAndUnzipContent(url, store_id);
+            }
+        }
+
+
+    }
+
     private Runnable runnable = new Runnable() {
         @Override
         public void run() {
@@ -236,13 +245,7 @@ public class MainActivity extends AppCompatActivity {
     //     Simple function to show/hide our FAB
     @SuppressLint("RestrictedApi")
     private void showFab(Boolean enabled) {
-        if (enabled) {
-//            floatingActionButton.setVisibility(View.VISIBLE);
-//            floatingActionButton.setEnabled(true);
-        } else {
-//            floatingActionButton.setEnabled(false);
-//            floatingActionButton.setVisibility(View.GONE);
-        }
+
     }
 
 
@@ -255,10 +258,10 @@ public class MainActivity extends AppCompatActivity {
             boolean hitTestChanged = updateHitTest();
             if (hitTestChanged) {
 
-                if(!firstTimeRender){
+                if (!firstTimeRender) {
                     onClear();
                     addObject(Uri.parse("SpriteBottle.obj.sfb"));
-                    firstTimeRender=true;
+                    firstTimeRender = true;
                 }
 
 
@@ -492,10 +495,10 @@ public class MainActivity extends AppCompatActivity {
                 | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_LOW_PROFILE);
     }
 
-    public void Load3DModel(LinearLayout view) {
+    public void Load3DModel(LinearLayout view, String texture, String obj) {
         //Bundle bundle = getIntent().getExtras();
         //file_path = bundle.getString("file_name");
-        Uri uri = Uri.fromFile(new File(Environment.getExternalStorageDirectory().getPath() + "/test/" + /*getFile_path()*/"BMW X5 4.obj"));
+        Uri uri = Uri.fromFile(new File(Environment.getExternalStorageDirectory().getPath() + "/didofood/" + obj));
 
         this.paramUri = uri;
         this.paramType = 0;
@@ -513,6 +516,7 @@ public class MainActivity extends AppCompatActivity {
 
         handler = new Handler(getMainLooper());
         scene = new SceneLoader(this);
+        scene.setTexture(texture);
         scene.init();
         gLView = new ModelSurfaceView(this);
         view.addView(gLView);
@@ -555,7 +559,7 @@ public class MainActivity extends AppCompatActivity {
                                            int[] grantResults) {
         switch (requestCode) {
             case 110: {
-                if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED && grantResults[1] == PackageManager.PERMISSION_GRANTED) {
                     Load3DModel(view3d);
                 } else {
                     showPermissionError();
@@ -563,6 +567,48 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
         }
+    }
+
+
+    private void downloadAndUnzipContent(String file_url, String store_id) {
+        String url = file_url;
+        DownloadFileAsync download = new DownloadFileAsync(store_id, this, file -> {
+            Log.i("dl", "file download completed");
+
+
+            db.updateArValue(Config.KEY_AR_DOWNLOAD_STATUS, "true", store_id);
+            db.updateArValue(Config.KEY_AR_EXIST, "true", store_id);
+            Decompress unzip = new Decompress(MainActivity.this, file);
+            unzip.unzip();
+
+
+
+            Log.i("dl", "file unzip completed");
+            file.delete();
+            Toast.makeText(MainActivity.this, "unzip", Toast.LENGTH_SHORT).show();
+
+
+        });
+        download.execute(url);
+    }
+
+
+    private FileModel ReadSDCard(String store_id) {
+        File f = new File("sdcard/didofood/" + db.getUuid(store_id).getStore_id());
+
+        FileModel fileModels = new FileModel();
+        File[] files = f.listFiles();
+
+        for (int i = 0; i < files.length; i++) {
+            File file = files[i];
+            String filePath = file.getPath();
+            if (filePath.endsWith(".jpg") || filePath.endsWith(".png")) {
+                fileModels.setPng(file.getName());
+            } else if (filePath.endsWith(".obj")) {
+                fileModels.setObj(file.getName());
+            }
+        }
+        return fileModels;
     }
 
 }
