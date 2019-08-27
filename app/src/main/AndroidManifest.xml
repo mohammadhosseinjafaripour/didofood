@@ -76,9 +76,6 @@
             android:theme="@style/AppTheme.NoActionBar"
             android:windowSoftInputMode="adjustResize">
 
-
-<<<<<<< HEAD
-=======
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -87,7 +84,7 @@
 
 
 
->>>>>>> master
+
         </activity>
 
         <receiver
