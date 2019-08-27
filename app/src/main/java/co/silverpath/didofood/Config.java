@@ -12,4 +12,11 @@ public class Config {
 
     public static final String KEY_AR_DOWNLOAD_STATUS = "ar_download_status";
     public static final String KEY_AR_EXIST = "ar_exist";
+
+    public static String img_url = null;
+    public static String username = null;
+    public static String lastname = null;
+    public static String telephone = null;
+
+
 }

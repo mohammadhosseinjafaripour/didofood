@@ -12,7 +12,9 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.Spinner;
+import android.widget.Switch;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.core.content.ContextCompat;
 
@@ -27,8 +29,16 @@ import java.util.List;
 
 import co.silverpath.didofood.amir.adapter.SpinnerAdapter;
 import co.silverpath.didofood.amir.model_fake.FoodCategoryModel;
+import co.silverpath.didofood.api.models.request.RequestSendActivation;
+import co.silverpath.didofood.api.models.request.RequestsendActivationCode;
+import co.silverpath.didofood.api.models.result.GetCustomerProfileInfoResult;
+import co.silverpath.didofood.api.services.IApiResult;
+import co.silverpath.didofood.api.services.didofoodCustomerRegisteration;
+import co.silverpath.didofood.api.services.didofoodCustomersService;
 import io.github.inflationx.viewpump.ViewPumpContextWrapper;
 import pl.rjuszczyk.panorama.viewer.PanoramaGLSurfaceView;
+import retrofit2.Call;
+import retrofit2.Response;
 
 public class loginPage extends Activity implements View.OnClickListener {
 
@@ -48,9 +58,10 @@ public class loginPage extends Activity implements View.OnClickListener {
     EditText phoneNumber;
     LinearLayout LinearEnterPhone;
     LinearLayout verifyCode;
-    RelativeLayout LinearLayoutMain;
+    LinearLayout LinearLayoutMain;
     ImageView backButten;
     int state = 0;
+    TextView codeCounrtyTextView;
 
 
     String comlateverification = null;
@@ -66,6 +77,9 @@ public class loginPage extends Activity implements View.OnClickListener {
     int time = 50;
     final int sdk = android.os.Build.VERSION.SDK_INT;
 
+
+    int codeCountry=1;
+    int codeCodeCountry = 98;
     @Override
     protected void attachBaseContext(Context newBase) {
         super.attachBaseContext(ViewPumpContextWrapper.wrap(newBase));
@@ -77,7 +91,7 @@ public class loginPage extends Activity implements View.OnClickListener {
         setContentView(R.layout.activity_login_page);
 
         nextLevelContue = findViewById(R.id.nextLevelContue);
-        pictureOflogin = findViewById(R.id.pictureOflogin);
+
         titleAplication = findViewById(R.id.titleAplication);
         decriptionAplication = findViewById(R.id.decriptionAplication);
         phoneNumber = findViewById(R.id.phoneNumber);
@@ -95,6 +109,9 @@ public class loginPage extends Activity implements View.OnClickListener {
         panoramaGLSurfaceView = findViewById(R.id.panorama);
         panoramaGLSurfaceView.onResume();
         backButten = findViewById(R.id.backButten);
+
+        codeCounrtyTextView = findViewById(R.id.codeCounrtyTextView);
+
         nextLevelContue.setOnClickListener(this);
         sendCodeTimer.setOnClickListener(this);
         sendAgainCode.setOnClickListener(this);
@@ -132,6 +149,7 @@ public class loginPage extends Activity implements View.OnClickListener {
                     if (sdk < android.os.Build.VERSION_CODES.JELLY_BEAN) {
                         nextLevelContue.setBackgroundDrawable(ContextCompat.getDrawable(loginPage.this, R.drawable.btn_with_corner_shadow));
                     } else {
+
                         nextLevelContue.setBackground(ContextCompat.getDrawable(loginPage.this, R.drawable.btn_with_corner_shadow));
                     }
                 }
@@ -156,15 +174,21 @@ public class loginPage extends Activity implements View.OnClickListener {
     }
 
     public void StartTimer() {
-
-        new CountDownTimer(50000, 1000) {
+        time=50;
+        CountDownTimer countDownTimer ;
+         countDownTimer =new CountDownTimer(50000, 1000) {
 
             public void onTick(long millisUntilFinished) {
                 sendCodeTimer.setText("0:" + checkDigit(time));
                 time--;
+                if(time==0){
+                    return;
+                }
+
             }
 
             public void onFinish() {
+
                 sendCodeTimer.setText("");
                 sendAgainCode.setVisibility(View.VISIBLE);
             }
@@ -181,7 +205,7 @@ public class loginPage extends Activity implements View.OnClickListener {
 
     private void setSpinner() {
         foodCategoryModelList.add(new FoodCategoryModel(R.drawable.ir, ""));
-        foodCategoryModelList.add(new FoodCategoryModel(R.drawable.is, ""));
+        foodCategoryModelList.add(new FoodCategoryModel(R.drawable.tr, ""));
 
 
         spinner.setAdapter(spinnerAdapter);
@@ -189,7 +213,16 @@ public class loginPage extends Activity implements View.OnClickListener {
         spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-// recyclerViewAdapter.setFoodTypeForFiltering(foodCategoryModelList.get(i).getFoodType());
+
+                if(i==0){
+                    codeCountry = 1;
+                    codeCodeCountry = 98;
+                    codeCounrtyTextView.setText("+98");
+                }else {
+                    codeCountry = 2;
+                    codeCodeCountry = 90;
+                    codeCounrtyTextView.setText("+90");
+                }
             }
 
             @Override
@@ -209,9 +242,110 @@ public class loginPage extends Activity implements View.OnClickListener {
         }
     }
 
+
+
+    //متدی فرستادن شماره موبایل به سرور
+    private void getProfileData() {
+//        spLoader();
+        Log.i("codeCountry"," "+codeCountry);
+        RequestSendActivation requestSendActivation = new RequestSendActivation();
+        requestSendActivation.setCountryId(codeCountry);
+        requestSendActivation.setMobile(phoneNumber.getText().toString());
+
+        new didofoodCustomerRegisteration(this).Request_resetPass(requestSendActivation,new IApiResult<Void>() {
+            @Override
+            public void onResponse(Call<Void> call, Response<Void> response, boolean Successfull) {
+                if (Successfull) {
+//                    spLoader.dismiss();
+
+                    state = 1;
+                    StartTimer();
+
+                    titleAplication.setVisibility(View.GONE);
+                    decriptionAplication.setVisibility(View.GONE);
+                    countryPicker.setVisibility(View.GONE);
+                    LinearEnterPhone.setVisibility(View.GONE);
+                    sentCode.setVisibility(View.VISIBLE);
+                    sendCodeTimer.setVisibility(View.VISIBLE);
+                    titleEnterPhone.setVisibility(View.VISIBLE);
+                    showPhoneForVarify.setVisibility(View.VISIBLE);
+                    verifyCode.setVisibility(View.VISIBLE);
+
+
+//                             nextLevelContue.setBackground(getResources().getDrawable(R.id.b));
+
+//                             timerforShowTime.setVisibility(View.VISIBLE);
+
+
+                    if (sdk < android.os.Build.VERSION_CODES.JELLY_BEAN) {
+                        nextLevelContue.setBackgroundDrawable(ContextCompat.getDrawable(loginPage.this, R.drawable.btn_with_corner_shadow));
+                        LinearLayoutMain.setBackgroundDrawable(ContextCompat.getDrawable(loginPage.this, R.color.white));
+                    } else {
+                        nextLevelContue.setBackground(ContextCompat.getDrawable(loginPage.this, R.drawable.btn_with_corner_shadow));
+                        LinearLayoutMain.setBackground(ContextCompat.getDrawable(loginPage.this, R.color.white));
+                    }
+
+
+
+
+                } else {
+//                    spLoader.dismiss();
+                }
+
+            }
+
+            @Override
+            public void onFailure() {
+//                spLoader.dismiss();
+
+            }
+
+            @Override
+            public void unableToConnection() {
+//                spLoader.dismiss();
+
+            }
+        });
+    }
+
+
+    private void send_activation_code() {
+//        spLoader();
+        RequestsendActivationCode requestsendActivationCode = new RequestsendActivationCode();
+        requestsendActivationCode.setCode(comlateverification);
+        requestsendActivationCode.setMobile(phoneNumber.getText().toString());
+
+        new didofoodCustomerRegisteration(this).send_activation_code(requestsendActivationCode,new IApiResult<Void>() {
+            @Override
+            public void onResponse(Call<Void> call, Response<Void> response, boolean Successfull) {
+                if (Successfull) {
+//                    spLoader.dismiss();
+
+                } else {
+//                    spLoader.dismiss();
+                }
+
+            }
+
+            @Override
+            public void onFailure() {
+//                spLoader.dismiss();
+
+            }
+
+            @Override
+            public void unableToConnection() {
+//                spLoader.dismiss();
+
+            }
+        });
+    }
+
+
+
+
     public void backPage() {
         state = 0;
-        pictureOflogin.setVisibility(View.VISIBLE);
         titleAplication.setVisibility(View.VISIBLE);
         decriptionAplication.setVisibility(View.VISIBLE);
         countryPicker.setVisibility(View.VISIBLE);
@@ -227,12 +361,12 @@ public class loginPage extends Activity implements View.OnClickListener {
 
         if (sdk < android.os.Build.VERSION_CODES.JELLY_BEAN) {
             nextLevelContue.setBackgroundDrawable(ContextCompat.getDrawable(loginPage.this, R.drawable.btn_with_corner));
-            LinearLayoutMain.setBackgroundDrawable(ContextCompat.getDrawable(this, R.color.yellowLight));
+//            LinearLayoutMain.setBackgroundDrawable(ContextCompat.getDrawable(this, R.color.yellowLight));
 
 
         } else {
             nextLevelContue.setBackground(ContextCompat.getDrawable(loginPage.this, R.drawable.btn_with_corner));
-            LinearLayoutMain.setBackground(ContextCompat.getDrawable(this, R.color.yellowLight));
+//            LinearLayoutMain.setBackground(ContextCompat.getDrawable(this, R.color.yellowLight));
 
         }
     }
@@ -251,55 +385,32 @@ public class loginPage extends Activity implements View.OnClickListener {
                 StartTimer();
                 sendCodeTimer.setVisibility(View.VISIBLE);
                 sendAgainCode.setVisibility(View.GONE);
-
+                send_activation_code();
                 break;
-            case R.id.nextLevelContue:
+            case R.id.nextLevelContue: {
+
+
 
 //                Editable phoneNumberUser = phoneNumber.getText().get;
 
                 switch (state) {
-                    case 0:
-                        if (!phoneNumber.getText().equals("") && phoneNumber.length() == 10) {
+                    case 0: {
 
-
-                            state = 1;
-                            StartTimer();
-
-                            pictureOflogin.setVisibility(View.GONE);
-                            titleAplication.setVisibility(View.GONE);
-                            decriptionAplication.setVisibility(View.GONE);
-                            countryPicker.setVisibility(View.GONE);
-                            LinearEnterPhone.setVisibility(View.GONE);
-                            sentCode.setVisibility(View.VISIBLE);
-                            sendCodeTimer.setVisibility(View.VISIBLE);
-                            titleEnterPhone.setVisibility(View.VISIBLE);
-                            showPhoneForVarify.setVisibility(View.VISIBLE);
-                            verifyCode.setVisibility(View.VISIBLE);
-
-
-//                             nextLevelContue.setBackground(getResources().getDrawable(R.id.b));
-
-//                             timerforShowTime.setVisibility(View.VISIBLE);
-
-
-                            if (sdk < android.os.Build.VERSION_CODES.JELLY_BEAN) {
-                                nextLevelContue.setBackgroundDrawable(ContextCompat.getDrawable(this, R.drawable.btn_with_corner_shadow));
-                                LinearLayoutMain.setBackgroundDrawable(ContextCompat.getDrawable(this, R.color.white));
-                            } else {
-                                nextLevelContue.setBackground(ContextCompat.getDrawable(this, R.drawable.btn_with_corner_shadow));
-                                LinearLayoutMain.setBackground(ContextCompat.getDrawable(this, R.color.white));
-                            }
+                        if (!phoneNumber.getText().toString().equals("") && phoneNumber.length() == 10) {
+                            getProfileData();
 
 
                         }
-                        break;
+                    }
+                    break;
 
                     case 1:
 
                         if (comlateverification.length() != 5) {
                             notValidCode.setVisibility(View.VISIBLE);
-                        } else {
 
+                        } else {
+                            send_activation_code();
 
                         }
 
@@ -309,7 +420,7 @@ public class loginPage extends Activity implements View.OnClickListener {
 
 
                 break;
-
+            }
 
             default:
                 return;

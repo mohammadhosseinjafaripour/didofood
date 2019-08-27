@@ -452,7 +452,7 @@ public class profilePage extends AppCompatActivity implements View.OnClickListen
         name = findViewById(R.id.name);
         lastName = findViewById(R.id.lastName);
         nextLevelContue = findViewById(R.id.nextLevelContue);
-
+        iniGoogleSignIn();
     }
 
     public void initGender() {
@@ -511,6 +511,11 @@ public class profilePage extends AppCompatActivity implements View.OnClickListen
             account.getIdToken();
             account.getPhotoUrl();
             Log.w("tags", "sucesss");
+
+            Intent intentCustomerProfile = new Intent(profilePage.this, MainActivity.class);
+            startActivity(intentCustomerProfile);
+
+
             //updateUI(account);
         } catch (ApiException e) {
             Log.w("tags", "signInResult:failed code=" + e.getStatusCode());
@@ -549,6 +554,10 @@ public class profilePage extends AppCompatActivity implements View.OnClickListen
 
                     Log.i("getDocsCategoriesList", "yes");
                     String getDocsCategoriesList = response.body();
+
+                    Intent intentCustomerProfile = new Intent(profilePage.this, MainActivity.class);
+                    startActivity(intentCustomerProfile);
+
 
 
                 } else {

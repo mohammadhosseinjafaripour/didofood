@@ -34,8 +34,7 @@
                 android:layout_height="0dp"
                 android:layout_gravity="center"
                 android:layout_weight="5"
-                android:gravity="center"
-                android:visibility="gone">
+                android:gravity="center">
 
                 <RelativeLayout
                     android:layout_width="wrap_content"
@@ -126,14 +125,6 @@
                 </LinearLayout>
 
 
-                <RelativeLayout
-                    android:id="@+id/pictureOflogin"
-                    android:layout_width="320dp"
-                    android:layout_height="260dp"
-                    android:layout_centerInParent="true"
-                    android:background="@drawable/pic_of_login"
-                    android:gravity="center"></RelativeLayout>
-
 
             </RelativeLayout>
 
@@ -189,14 +180,13 @@
                         android:background="@drawable/btn_with_corner_white">
 
                         <Spinner
+                            android:layout_marginLeft="10dp"
+                            android:layout_marginRight="-14dp"
                             android:id="@+id/spinner"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:layout_marginLeft="8dp"
-                            android:layout_marginTop="8dp"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent"></Spinner>
+                            android:layout_centerInParent="true"
+                            android:layout_marginTop="8dp"></Spinner>
                     </RelativeLayout>
 
 
@@ -210,6 +200,7 @@
 
 
                         <TextView
+                            android:id="@+id/codeCounrtyTextView"
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
                             android:layout_weight="2"

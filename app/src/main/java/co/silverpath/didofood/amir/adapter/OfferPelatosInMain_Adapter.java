@@ -14,6 +14,7 @@ import co.silverpath.didofood.R;
 import java.util.List;
 
 import co.silverpath.didofood.amir.model_fake.Providers;
+import co.silverpath.didofood.api.models.result.Store;
 
 //import silverpath.ir.splibrary.spGraphic.SpAnimationUtils;
 
@@ -24,12 +25,12 @@ import co.silverpath.didofood.amir.model_fake.Providers;
 
 public class OfferPelatosInMain_Adapter extends RecyclerView.Adapter<OfferPelatosInMain_Adapter.ViewHolder> {
 
-    private List<Providers> items;
+    private  List<Store>  items;
     private Context context;
 //    SpAnimationUtils spAnimationUtils;
 
 
-    public OfferPelatosInMain_Adapter(List<Providers> items, Context context) {
+    public OfferPelatosInMain_Adapter( List<Store>  items, Context context) {
         this.items = items;
         this.context = context;
 //        spAnimationUtils=new SpAnimationUtils(context);
@@ -48,8 +49,8 @@ public class OfferPelatosInMain_Adapter extends RecyclerView.Adapter<OfferPelato
         try {
 //            spAnimationUtils.ScaleViewSmall(holder.itemView, 500);
             holder.title.setText(items.get(i).getTitle());
-            holder.sub_title.setText(items.get(i).getAddress());
-            holder.discount.setText("% "+items.get(i).getDiscount().toString());
+            holder.sub_title.setText(items.get(i).getTitle());
+            holder.discount.setText("% "+items.get(i).getRate().toString());
 //            if (items.get(i).getRate()!=null){
 //                holder.rating.setRating(items.get(i).getRate());
 //            }

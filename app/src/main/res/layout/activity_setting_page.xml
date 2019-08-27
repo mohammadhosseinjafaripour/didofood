@@ -338,6 +338,7 @@
         android:layout_height="wrap_content">
 
         <androidx.cardview.widget.CardView
+            android:visibility="gone"
             android:id="@+id/sendComents"
             android:layout_marginLeft="27dp"
             android:layout_marginRight="27dp"

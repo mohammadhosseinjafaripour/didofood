@@ -16,12 +16,15 @@ import com.bumptech.glide.request.RequestOptions;
 import java.util.List;
 
 import androidx.appcompat.app.AppCompatActivity;
+import co.silverpath.didofood.Config;
 import co.silverpath.didofood.R;
 import co.silverpath.didofood.api.models.UpdateCustomerProfileRequest;
 import co.silverpath.didofood.api.models.result.FavoriteStoresResult;
 import co.silverpath.didofood.api.models.result.GetCustomerProfileInfoResult;
 import co.silverpath.didofood.api.services.IApiResult;
 import co.silverpath.didofood.api.services.didofoodCustomersService;
+import co.silverpath.didofood.zaryad_sync.GStack;
+import co.silverpath.didofood.zaryad_sync.sync_props.ISyncPropLoad;
 import retrofit2.Call;
 import retrofit2.Response;
 import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper;
@@ -29,9 +32,10 @@ import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper;
 public class editProfile extends AppCompatActivity implements View.OnClickListener {
 
 
-    ImageView backButten,pictureOfProfile;
-    RelativeLayout selectPic,acceptChange;
-    TextView name,lastName,phoneNumber;
+    ImageView backButten, pictureOfProfile;
+    RelativeLayout selectPic, acceptChange;
+    TextView name, lastName, phoneNumber;
+    GetCustomerProfileInfoResult GetCustomerProfileInfoResult;
 
     @Override
     protected void attachBaseContext(Context newBase) {
@@ -51,8 +55,6 @@ public class editProfile extends AppCompatActivity implements View.OnClickListen
     }
 
 
-
-
     //متدی جهت گرفتن اطلاعات پروفایل
     private void getProfileData() {
 //        spLoader();
@@ -65,11 +67,11 @@ public class editProfile extends AppCompatActivity implements View.OnClickListen
 
 
                     Log.i("getDocsCategoriesList", "yes");
-                    GetCustomerProfileInfoResult GetCustomerProfileInfoResult = response.body();
+                    GetCustomerProfileInfoResult = response.body();
 
-                    name.setText(""+GetCustomerProfileInfoResult.getFirstName());
-                    lastName.setText(""+GetCustomerProfileInfoResult.getLastName());
-                    phoneNumber.setText("0"+GetCustomerProfileInfoResult.getUserName());
+                    name.setText("" + GetCustomerProfileInfoResult.getFirstName());
+                    lastName.setText("" + GetCustomerProfileInfoResult.getLastName());
+                    phoneNumber.setText("0" + GetCustomerProfileInfoResult.getUserName());
 
 
                     Glide.with(editProfile.this)
@@ -103,9 +105,7 @@ public class editProfile extends AppCompatActivity implements View.OnClickListen
     }
 
 
-
-
-    public void init(){
+    public void init() {
         backButten = findViewById(R.id.backButten);
         selectPic = findViewById(R.id.selectPic);
         acceptChange = findViewById(R.id.acceptChange);
@@ -123,23 +123,20 @@ public class editProfile extends AppCompatActivity implements View.OnClickListen
     @Override
     public void onClick(View v) {
         switch (v.getId()) {
-            case R.id.backButten :
+            case R.id.backButten:
                 finish();
                 break;
-            case R.id.selectPic :
+            case R.id.selectPic:
 
 
                 break;
-            case R.id.acceptChange :
+            case R.id.acceptChange:
                 update_customer_profile();
 
                 break;
 
         }
     }
-
-
-
 
 
     //    متدی آپدیت پروفایل
@@ -149,6 +146,8 @@ public class editProfile extends AppCompatActivity implements View.OnClickListen
         updateCustomerProfileRequest.setFirstName(name.getText().toString());
         updateCustomerProfileRequest.setLastName(lastName.getText().toString());
         updateCustomerProfileRequest.setGender(1);
+
+
         new didofoodCustomersService(this).update_customer_profile(updateCustomerProfileRequest, new IApiResult<String>() {
             @Override
             public void onResponse(Call<String> call, Response<String> response, boolean Successfull) {
@@ -159,6 +158,10 @@ public class editProfile extends AppCompatActivity implements View.OnClickListen
                     Log.i("getDocsCategoriesList", "yes");
                     String getDocsCategoriesList = response.body();
 
+//                    Config.img_url =
+                    Config.username = name.getText().toString();
+                    Config.lastname = lastName.getText().toString();
+//                    Config.telephone = "";
 
                 } else {
                     Log.i("getDocsCategoriesList", "no1");

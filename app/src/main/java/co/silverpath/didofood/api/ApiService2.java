@@ -9,10 +9,12 @@ import co.silverpath.didofood.api.models.request.AddFavoriteStoreRequest;
 import co.silverpath.didofood.api.models.request.IncreaseCustomerCreditRequest;
 import co.silverpath.didofood.api.models.request.InsertUserAvatarRequest;
 import co.silverpath.didofood.api.models.request.RemoveFavoriteStoreRequest;
+import co.silverpath.didofood.api.models.request.RequestGetStoreList;
 import co.silverpath.didofood.api.models.request.UpdateCustomerAddressRequest;
 import co.silverpath.didofood.api.models.result.FavoriteStoresResult;
 import co.silverpath.didofood.api.models.result.GetCustomerAddressesResult;
 import co.silverpath.didofood.api.models.result.GetCustomerProfileInfoResult;
+import co.silverpath.didofood.api.models.result.GetStoreListResult;
 import co.silverpath.didofood.api.models.result.IncreaseCustomerCreditResult;
 import retrofit2.Call;
 import retrofit2.http.Body;
@@ -76,5 +78,10 @@ public interface ApiService2 {
     // حذف عکس
     @DELETE("Users/delete_user_avatar")
     Call<String> delete_user_avatar();
+
+
+    // برای گرفتن لیست  ها
+    @POST("Stores/get_store_list")
+    Call<GetStoreListResult> get_store_list(@Body RequestGetStoreList requestGetStoreList);
 
 }
