@@ -858,6 +858,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         }
     }
 
+
     /*important for paronamr*/
     @Override
     public void onConfigurationChanged(Configuration newConfig) {
