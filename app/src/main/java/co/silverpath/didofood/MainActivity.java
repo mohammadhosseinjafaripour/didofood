@@ -80,7 +80,7 @@ import retrofit2.Call;
 import retrofit2.Response;
 import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper;
 
-public class MainActivity extends AppCompatActivity implements View.OnClickListener, ConnectivityReceiver.ConnectivityReceiverListener,BaseSliderView.OnSliderClickListener, ViewPagerEx.OnPageChangeListener {
+public class MainActivity extends AppCompatActivity implements View.OnClickListener, ConnectivityReceiver.ConnectivityReceiverListener, BaseSliderView.OnSliderClickListener, ViewPagerEx.OnPageChangeListener {
 
 
     LinearLayout shaking;
@@ -138,13 +138,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     CardView close_btn;
 
 
-
-
-
-
-
-
-
     ////tarnsfer to mainPage
 
     RelativeLayout menuBtn, btn_search;
@@ -154,7 +147,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     ImageView image_slider, logo;
     HashMap<Integer, String> url_images;
     List<Slider> SliderModel = new ArrayList<>();
-    RecyclerView best_resturan_recy, offer_pelato_recy,new_resturan_recy,kind_food_resturan_recy;
+    RecyclerView best_resturan_recy, offer_pelato_recy, new_resturan_recy, kind_food_resturan_recy;
     Best_pelatos_in_main_Adapter best_pelatos_in_main_adapter;
     ProgressBar best_pelato_progress, offer_pelato_progress;
     OfferPelatosInMain_Adapter offerPelatosInMain_adapter;
@@ -171,11 +164,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     CarouselView carouselView;
 
 
-
     ///
-
-
-
 
 
     String[] sampleImages = {"http://cdn3.nflximg.net/images/3093/2043093.jpg"
@@ -185,15 +174,10 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             , "http://cdn3.nflximg.net/images/3093/2043093.jpg"};
 
 
-
-
-
     @Override
     protected void attachBaseContext(Context newBase) {
         super.attachBaseContext(CalligraphyContextWrapper.wrap(newBase));
     }
-
-
 
 
     @Override
@@ -396,7 +380,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     public void loadMenu() {
         //make special sephere
-        customView1 = findViewById(R.id.);
+        customView1 = findViewById(R.id.customBottomBar);
 
         RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 150);
         params.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
@@ -404,7 +388,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         customView1.inflateMenu(R.menu.menu);
         customView1.setSelectedItemId(R.id.action_schedules);
 
-        _root.addView(customView1);
+        //_root.addView(customView1);
 
         menu.setOnClickListener(v -> {
             startAnimation(menu);
@@ -412,7 +396,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             LayoutInflater inflator = getLayoutInflater();
             View view = inflator.inflate(R.layout.page_main, null, false);
             view.startAnimation(AnimationUtils.loadAnimation(this, R.anim.up));
-             secendLAyout = view;
+            secendLAyout = view;
             view.findViewById(R.id.scrollable).setOnTouchListener(new OnSwipeTouchListener(MainActivity.this) {
                 public void onSwipeBottom() {
                     // view.findViewById(R.id.scrollable).bringToFront();
@@ -827,7 +811,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
         // TODO: 8/26/2019
 
-        if(secendLAyout!=null) {
+        if (secendLAyout != null) {
             final IntentFilter intentFilter = new IntentFilter();
             intentFilter.addAction(ConnectivityManager.CONNECTIVITY_ACTION);
 //            ConnectivityReceiver connectivityReceiver = new ConnectivityReceiver();
@@ -847,7 +831,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     @Override
     protected void onPause() {
         super.onPause();
-        if(mVRLibrary!=null){
+        if (mVRLibrary != null) {
             mVRLibrary.onPause(this);
         }
     }
@@ -856,7 +840,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        if(mVRLibrary!=null) {
+        if (mVRLibrary != null) {
             mVRLibrary.onDestroy();
         }
     }
@@ -906,9 +890,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     }
 
 
-
-
-    private void GetKindOfResturan(){
+    private void GetKindOfResturan() {
 
         ServiceGenerator serviceGenerator = new ServiceGenerator();
         ApiService apiService = serviceGenerator.createService(ApiService.class);
@@ -932,10 +914,10 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 //                    if (response.body().getResultCode() == 0) {
 //
 //                        DiscountProviders = response.body().getProviders();
-        KindOfFoodList.add(new ProvidersKindOfFood("5","پیتزا"));
-        KindOfFoodList.add(new ProvidersKindOfFood("5","سلامت"));
-        KindOfFoodList.add(new ProvidersKindOfFood("5","رژیمی"));
-        KindOfFoodList.add(new ProvidersKindOfFood("5","سلامت"));
+        KindOfFoodList.add(new ProvidersKindOfFood("5", "پیتزا"));
+        KindOfFoodList.add(new ProvidersKindOfFood("5", "سلامت"));
+        KindOfFoodList.add(new ProvidersKindOfFood("5", "رژیمی"));
+        KindOfFoodList.add(new ProvidersKindOfFood("5", "سلامت"));
 //                        offer_pelato_progress.setVisibility(View.GONE);
 //                        layout_empty_discout.setVisibility(View.GONE);
 //                        offer_pelato_recy.setVisibility(View.VISIBLE);
@@ -970,7 +952,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     }
 
     private void newRestaurant() {
-
 
 
         ServiceGenerator serviceGenerator = new ServiceGenerator();
@@ -1025,7 +1006,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 //
 //                }
 //            });
-
 
 
     }
@@ -1133,9 +1113,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     }
 
 
-
-
-
     //متدی جهت گرفتن لیست تمامی رستوران های منتخب
     void GetBestProviders() {
 
@@ -1144,38 +1121,38 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         requestGetStoreList.setPageSize(10);
         requestGetStoreList.setPageNumber(1);
 
-            new didofoodStore(this).get_store_list(requestGetStoreList,new IApiResult<GetStoreListResult>() {
-                @Override
-                public void onResponse(Call<GetStoreListResult> call, Response<GetStoreListResult> response, boolean Successfull) {
-                    if (Successfull) {
+        new didofoodStore(this).get_store_list(requestGetStoreList, new IApiResult<GetStoreListResult>() {
+            @Override
+            public void onResponse(Call<GetStoreListResult> call, Response<GetStoreListResult> response, boolean Successfull) {
+                if (Successfull) {
 
-                        GetStoreListResult body = response.body();
-                        List<Store> stores =body.getStores();
+                    GetStoreListResult body = response.body();
+                    List<Store> stores = body.getStores();
 
-                        best_resturan_recy.setVisibility(View.VISIBLE);
-                        best_resturan_recy.setAdapter(best_pelatos_in_main_adapter = new Best_pelatos_in_main_Adapter(stores, MainActivity.this));
-                        best_resturan_recy.scrollToPosition(BestProviders.size() - 1);
+                    best_resturan_recy.setVisibility(View.VISIBLE);
+                    best_resturan_recy.setAdapter(best_pelatos_in_main_adapter = new Best_pelatos_in_main_Adapter(stores, MainActivity.this));
+                    best_resturan_recy.scrollToPosition(BestProviders.size() - 1);
 
-                    } else {
-                        Log.i("delete_user_avatar", "no1");
-                    }
-
+                } else {
+                    Log.i("delete_user_avatar", "no1");
                 }
 
-                @Override
-                public void onFailure() {
+            }
+
+            @Override
+            public void onFailure() {
 //                spLoader.dismiss();
 
-                    Log.i("delete_user_avatar", "no2");
-                }
+                Log.i("delete_user_avatar", "no2");
+            }
 
-                @Override
-                public void unableToConnection() {
+            @Override
+            public void unableToConnection() {
 //                spLoader.dismiss();
 
-                    Log.i("delete_user_avatar", "no3");
-                }
-            });
+                Log.i("delete_user_avatar", "no3");
+            }
+        });
 
     }
 
@@ -1187,13 +1164,13 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         requestGetStoreList.setPageSize(10);
         requestGetStoreList.setPageNumber(1);
 
-        new didofoodStore(this).get_store_list(requestGetStoreList,new IApiResult<GetStoreListResult>() {
+        new didofoodStore(this).get_store_list(requestGetStoreList, new IApiResult<GetStoreListResult>() {
             @Override
             public void onResponse(Call<GetStoreListResult> call, Response<GetStoreListResult> response, boolean Successfull) {
                 if (Successfull) {
 
                     GetStoreListResult body = response.body();
-                    List<Store> stores =body.getStores();
+                    List<Store> stores = body.getStores();
 
                     offer_pelato_recy.setAdapter(offerPelatosInMain_adapter = new OfferPelatosInMain_Adapter(stores, MainActivity.this));
                     offer_pelato_recy.scrollToPosition(DiscountProviders.size() - 1);
@@ -1225,13 +1202,13 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     private void setImageSlider() {
 
-        HashMap<String,String> url_maps = new HashMap<String, String>();
+        HashMap<String, String> url_maps = new HashMap<String, String>();
         url_maps.put("Hannibal", "http://cdn3.nflximg.net/images/3093/2043093.jpg");
         url_maps.put("Big Bang Theory", "http://cdn3.nflximg.net/images/3093/2043093.jpg");
         url_maps.put("House of Cards", "http://cdn3.nflximg.net/images/3093/2043093.jpg");
         url_maps.put("Game of Thrones", "http://cdn3.nflximg.net/images/3093/2043093.jpg");
 
-        for(String name : url_maps.keySet()){
+        for (String name : url_maps.keySet()) {
 
             DefaultSliderView defaultSliderView = new DefaultSliderView(this);
 
@@ -1762,10 +1739,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     public void onNetworkConnectionChanged(boolean isConnected) {
 //            dialog_internet_connection(isConnected);
     }
-
-
-
-
 
 
     @Override
