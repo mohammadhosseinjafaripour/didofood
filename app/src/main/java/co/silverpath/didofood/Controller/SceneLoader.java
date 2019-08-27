@@ -2,6 +2,7 @@ package co.silverpath.didofood.Controller;
 
 import android.net.Uri;
 import android.os.Environment;
+import android.os.Looper;
 import android.os.SystemClock;
 import android.util.Log;
 import android.widget.Toast;
@@ -40,6 +41,7 @@ public class SceneLoader implements LoaderTask.Callback {
     private boolean drawWireframe = false;
 
     String texture;
+    String guid;
 
     private boolean drawingPoints = false;
 
@@ -77,9 +79,12 @@ public class SceneLoader implements LoaderTask.Callback {
         this.parent = main;
     }
 
-    public void setTexture(String texture)
-    {
+    public void setTexture(String texture) {
         this.texture = texture;
+    }
+
+    public void setGuid(String guid) {
+        this.guid = guid;
     }
 
     public void init() {
@@ -307,7 +312,8 @@ public class SceneLoader implements LoaderTask.Callback {
         final String elapsed = (SystemClock.uptimeMillis() - startTime) / 1000 + " secs";
         makeToastText("Build complete (" + elapsed + ")", Toast.LENGTH_LONG);
         try {
-            loadTexture(getSelectedObject(), Uri.fromFile(new File(Environment.getExternalStorageDirectory().getPath() + "/didofood/" + texture)));
+            Log.d("onLoadComplete:", Uri.fromFile(new File(Environment.getExternalStorageDirectory().getPath() + "/didofood/" + guid + "/" + texture)).toString());
+            loadTexture(getSelectedObject(), Uri.fromFile(new File(Environment.getExternalStorageDirectory().getPath() + "/didofood/" + guid + "/" + texture)));
         } catch (IOException e) {
             Toast.makeText(parent, "texture error", Toast.LENGTH_SHORT).show();
             e.printStackTrace();

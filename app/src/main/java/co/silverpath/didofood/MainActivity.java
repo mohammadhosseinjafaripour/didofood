@@ -87,7 +87,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     private MDVRLibrary mVRLibrary;
     MediaPlayerWrapper mMediaPlayerWrapper = new MediaPlayerWrapper();
     LinearLayout gl;
-    TransparentCircle customView1;
+    CurvedBottomNavigationView customView1;
 
     int once = 0;
 
@@ -396,10 +396,13 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     public void loadMenu() {
         //make special sephere
-        customView1 = new TransparentCircle(getApplicationContext());
+        customView1 = findViewById(R.id.);
+
         RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 150);
         params.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
         customView1.setLayoutParams(params);
+        customView1.inflateMenu(R.menu.menu);
+        customView1.setSelectedItemId(R.id.action_schedules);
 
         _root.addView(customView1);
 

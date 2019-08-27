@@ -47,18 +47,18 @@
 
 
             <Button
-                android:id="@+id/information"
+                android:id="@+id/order"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:layout_weight="0.5"
                 android:background="@drawable/circle_btn_reserve_gray"
                 android:text="سفارش"
                 android:textColor="#80000000" />
 
             <Button
-                android:id="@+id/tables"
+                android:id="@+id/reserve"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:layout_weight="0.5"
                 android:background="@drawable/circle_btn_reserve"
                 android:gravity="center"
@@ -68,47 +68,38 @@
 
         </LinearLayout>
 
-
-
-       <!-- <RelativeLayout
+        <LinearLayout
+            android:id="@+id/order_item"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:layout_alignParentBottom="true"
+            android:layout_height="wrap_content"
             android:layout_marginLeft="20dp"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="20dp"
             android:layout_marginRight="20dp"
-            android:layout_marginBottom="30dp"
-            android:background="@drawable/circle_btn_reserve"
-            android:gravity="right"
-            android:orientation="horizontal">
-
+            android:layout_marginBottom="20dp"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            android:weightSum="1">
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="30dp"
-                android:layout_alignParentRight="true"
-                android:layout_marginTop="10.5dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginBottom="10.5dp"
-                android:text="پیش سفارش غذا"
-                android:textColor="#ffc75f"
-                android:textSize="17sp"
-                android:textStyle="bold" />
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.5"
+                android:gravity="left"
+                android:text="افزودن سفارش "
+                android:textColor="#ffb95f"
+                android:textSize="16dp" />
 
+            <TextView
+                android:id="@+id/restuarnt_name"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.5"
+                android:text="رستوران ملک"
 
-            <ImageView
-                android:id="@+id/icon_group"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_alignParentLeft="true"
-                android:layout_centerInParent="true"
-                android:layout_marginLeft="0dp"
-                android:paddingTop="10dp"
-                android:paddingBottom="10dp"
-                android:src="@drawable/ic_arrow_dark" />
+                android:textColor="@android:color/black"
+                android:textSize="20dp" />
 
-
-        </RelativeLayout>-->
+        </LinearLayout>
 
 
     </LinearLayout>

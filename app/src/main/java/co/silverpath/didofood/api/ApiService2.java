@@ -16,6 +16,7 @@ import co.silverpath.didofood.api.models.result.GetCustomerAddressesResult;
 import co.silverpath.didofood.api.models.result.GetCustomerProfileInfoResult;
 import co.silverpath.didofood.api.models.result.GetStoreListResult;
 import co.silverpath.didofood.api.models.result.IncreaseCustomerCreditResult;
+import co.silverpath.didofood.api.models.result.KindOfFood;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.DELETE;
@@ -30,6 +31,9 @@ public interface ApiService2 {
     //    //گرفتن اطلاعات کاربر
     @GET("Customers/get_customer_profile_info")
     Call<GetCustomerProfileInfoResult> get_customer_profile_info();
+
+    @GET("ServicesCategories/get_services_categories")
+    Call<List<KindOfFood>> get_kindOfFood();
 
 
     //    آپدیت اطلاعات کاربر
