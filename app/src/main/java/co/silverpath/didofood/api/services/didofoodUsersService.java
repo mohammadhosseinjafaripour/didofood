@@ -13,7 +13,7 @@ import retrofit2.Response;
 public class didofoodUsersService {
 
     private Context context;
-    String token = "Bearer CfDJ8PTZdhlYwgJCmisHk61WZI1J9If6BlfOshaKPt2l_jyhtGNriTR0Y1PAE1PZL-UDUf3PSyid9SkPlCSy3_DXJgwmhIs3-A5WhPoHjSj1yyQ9QyRy1gqAprxmUfVO-qYfswTTR8s0evtcvNorZKjWomnknxC0SOq_Hap6SmRypgvynlwVegeq8M2pL5RkCIeSDrbc9SRsyoVhlHW9H0Eq-_sGT46DgsAQlHPamfj-Ys4Um-i9U7jGeDTnGy_U2FzhNKBM2fKHtSPwEuQTNANja9MRhxMESMOvKhl6ggKmeztlttsYzI-QQt4NE7H4NvzjMgEw6GPGN8AcSNdUyi6Pn8AiTnGzmGPQsonW38yQTKIPQ-ble-OTFjOUgyNFwKW9owpPbPakDWOoJVBxq7eau_lOrohHIWGa8WiUD8lKk4s_5-JEGTAIsKyf5kU6PBrupt3RUE5d8WlC_g4CGpTH1N6w-FZK5yqEaezqRR732z2iZZQZy5ijMhhaZEOlu2xR5ORkvkM-eSXsHYtCvDFLi9zfL_R-FJ6lcsB63acGUFcs8ltoYLSKWEq8MKUXymgeFPQzZktHrJYZg727BrQ3Qt6L28cFWK5OcBrOm59TVLp9gHiKcg_DEzSZZaIx6oP3bo2J1O7CpItdF8_4GPbTfmj8WkLuYpkBGp1t-bNGm86U5rD5IGmzIQzWUXdH6X3KUg";
+    String token="Bearer CfDJ8MWL9gQ-MMJIoXa0uVC6jXLtLkdYJz1nzI6vhBCV7z2QLCqyCAp7dztEIRN7nwe5Ig57N-jvtalHr-mQNgsBbz7-bZCZ0hswdN6Pxcz7MzadSmrFRFsU9NSWbPNRdhJC5Tg4Kl-Ed_V2dK4EFaeYVZmFR0H7TcWB9zakb5NDGM8oFqbQ9mNfjjwjDbBTNYWxbbJIYy63xV6LHSLZOO7tuaftjew1mv6vX5HlnJ1yvD4LAlZxzP4id7GuyYmIOcBBVyZMZ8jvQHYhpMzKI2Ulna-GvVNbWw0ubLCfvEL0UQxwSEtUIAQu3RMv2JXAIvDnZJdVPmY2lX2gDYZqJChtEMy1wK0-uXEQONhJB9IzjsGUCBMUiG16sxjbXh0jrhMwE-yVfOPVPrBvVYGuWsSp39PXAh5YcgcaGr9wejyKf6FefmzAKipik4kWTV7Sbb5sD-fEePaHsIX43q0U04NEmJ-x8tBlY8f2AtFptZ_x8NcwczbLuYYB0HZ53IsbfUb5VwLNGI7ghcvPqsw5pcTctuoO2deJTQg8ZiJQ2JlLoBJhIlXc876JIfkpbFoNhjWTr6QLeHaBwGXANr2nLbLoTYEHzz9a7ATnIxxnzTEkq1Sepma_9O-WYRK5t-XMyR_1CLhk64OG1z1GiPDQ7NAxU4s3TeS6BP6kXCW-0sc3DUkY6d1hk09jozhDlux7RwUWuw";
 
 
     public didofoodUsersService(Context context) {
@@ -24,17 +24,17 @@ public class didofoodUsersService {
 
 
 
-    public void insert_user_avatar(InsertUserAvatarRequest insertUserAvatarRequest, final IApiResult<String> result) {
+    public void insert_user_avatar(InsertUserAvatarRequest insertUserAvatarRequest, final IApiResult<Void> result) {
         if (SpUtils.isNetworkAvailable(context)) {
             ServiceGenerator2 serviceGenerator2=new ServiceGenerator2();
 //            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer "+ SharedPreference.getInstance().getAccessToken());
             ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,token);
 
 
-            Call<String> call = apiService2.insert_user_avatar(insertUserAvatarRequest);
-            call.enqueue(new Callback<String>() {
+            Call<Void> call = apiService2.insert_user_avatar(insertUserAvatarRequest);
+            call.enqueue(new Callback<Void>() {
                 @Override
-                public void onResponse(Call<String> call, Response<String> response) {
+                public void onResponse(Call<Void> call, Response<Void> response) {
 
                     if (!response.isSuccessful()){
                         /*spToast.show("خطا در برقراری ارتباط");*/
@@ -52,7 +52,7 @@ public class didofoodUsersService {
                 }
 
                 @Override
-                public void onFailure(Call<String> call, Throwable t) {
+                public void onFailure(Call<Void> call, Throwable t) {
                     result.onFailure();
                     //spCustomToast.whiteToast("خطا در ارتباط با سرور");
                 }

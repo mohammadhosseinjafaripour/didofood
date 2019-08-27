@@ -76,6 +76,7 @@
                 android:background="@drawable/circle_btn_gray">
 
                 <ImageView
+                    android:id="@+id/pictureOfProfile"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:layout_centerInParent="true"
@@ -209,7 +210,7 @@
 
 
                     <EditText
-                        android:id="@+id/lastName"
+                        android:id="@+id/phoneNumber"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_marginRight="12dp"

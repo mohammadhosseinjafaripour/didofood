@@ -179,6 +179,7 @@ public class MainActivity extends AppCompatActivity {
             start_camera();
 
 
+<<<<<<< HEAD
             if (utils.checkBuildVersionPermission()) {
                 if (!utils.checkIfAlreadyhavePermission(MainActivity.this, Manifest.permission.WRITE_EXTERNAL_STORAGE) || !utils.checkIfAlreadyhavePermission(MainActivity.this, Manifest.permission.CAMERA)) {
                     utils.requestForSpecificPermission(MainActivity.this, new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.CAMERA});
@@ -199,6 +200,17 @@ public class MainActivity extends AppCompatActivity {
                     downloadAndUnzipContent(url, store_id);
                 }
             }
+=======
+//            if (utils.checkBuildVersionPermission()) {
+//                if (!utils.checkIfAlreadyhavePermission(MainActivity.this, Manifest.permission.WRITE_EXTERNAL_STORAGE) || !utils.checkIfAlreadyhavePermission(MainActivity.this, Manifest.permission.CAMERA)) {
+//                    utils.requestForSpecificPermission(MainActivity.this, new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.CAMERA});
+//                } else {
+//                    Load3DModel(view3d);
+//                }
+//            } else {
+//                Load3DModel(view3d);
+//            }
+>>>>>>> master
 
 
             Handler handler = new Handler();
@@ -289,6 +301,7 @@ public class MainActivity extends AppCompatActivity {
                         find_once = true;
                     }
                     linearLayout.setVisibility(View.VISIBLE);
+<<<<<<< HEAD
                     if (db.arExist(store_id).length() != 0) {
                         FileModel fileModel = ReadSDCard(store_id);
                         if (!is_loaded) {
@@ -299,6 +312,13 @@ public class MainActivity extends AppCompatActivity {
                         }
                         gl_linearLayout = linearLayout;
                         show_3d = true;
+=======
+                    if (!is_loaded) {
+//                        Load3DModel(linearLayout);
+                        is_loaded = true;
+                    } else {
+                        gLView.setVisibility(View.VISIBLE);
+>>>>>>> master
                     }
                 }
             }
@@ -569,6 +589,7 @@ public class MainActivity extends AppCompatActivity {
         switch (requestCode) {
             case 110: {
                 if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED && grantResults[1] == PackageManager.PERMISSION_GRANTED) {
+<<<<<<< HEAD
                     if (db.arExist(store_id).length() != 0) {
                         FileModel fileModel = ReadSDCard(store_id);
                         if (view3d != null)
@@ -578,6 +599,9 @@ public class MainActivity extends AppCompatActivity {
                     } else {
                         downloadAndUnzipContent(url, store_id);
                     }
+=======
+//                    Load3DModel(view3d);
+>>>>>>> master
                 } else {
                     showPermissionError();
                 }

@@ -73,10 +73,6 @@ public class MainPage extends Activity implements View.OnClickListener, Connecti
     List<ProvidersKindOfFood> KindOfFoodList = new ArrayList<>();
     LinearLayout layout_empty_best, layout_empty_discout;
 
-    @Override
-    protected void attachBaseContext(Context newBase) {
-        super.attachBaseContext(CalligraphyContextWrapper.wrap(newBase));
-    }
 
 
     @Override
@@ -211,7 +207,7 @@ public class MainPage extends Activity implements View.OnClickListener, Connecti
 //                        offer_pelato_progress.setVisibility(View.GONE);
 //                        layout_empty_discout.setVisibility(View.GONE);
 //                        offer_pelato_recy.setVisibility(View.VISIBLE);
-        new_resturan_recy.setAdapter(offerPelatosInMain_adapter = new OfferPelatosInMain_Adapter(DiscountProviders, this));
+//        new_resturan_recy.setAdapter(offerPelatosInMain_adapter = new OfferPelatosInMain_Adapter(DiscountProviders, this));
 
         new_resturan_recy.scrollToPosition(DiscountProviders.size() - 1);
 //
@@ -245,7 +241,7 @@ public class MainPage extends Activity implements View.OnClickListener, Connecti
 
     //Cast All View
     void SetUpView() {
-        mDemoSlider = findViewById(R.id.slider);
+
         best_resturan_recy = findViewById(R.id.best_pelato_recy);
         best_resturan_recy.setNestedScrollingEnabled(false);
 
@@ -363,7 +359,7 @@ public class MainPage extends Activity implements View.OnClickListener, Connecti
 //                        best_pelato_progress.setVisibility(View.GONE);
 //                        layout_empty_best.setVisibility(View.GONE);
         best_resturan_recy.setVisibility(View.VISIBLE);
-        best_resturan_recy.setAdapter(best_pelatos_in_main_adapter = new Best_pelatos_in_main_Adapter(BestProviders, this));
+//        best_resturan_recy.setAdapter(best_pelatos_in_main_adapter = new Best_pelatos_in_main_Adapter(BestProviders, this));
         best_resturan_recy.scrollToPosition(BestProviders.size() - 1);
 //
 //
@@ -419,7 +415,7 @@ public class MainPage extends Activity implements View.OnClickListener, Connecti
 //                        offer_pelato_progress.setVisibility(View.GONE);
 //                        layout_empty_discout.setVisibility(View.GONE);
 //                        offer_pelato_recy.setVisibility(View.VISIBLE);
-        offer_pelato_recy.setAdapter(offerPelatosInMain_adapter = new OfferPelatosInMain_Adapter(DiscountProviders, this));
+//        offer_pelato_recy.setAdapter(offerPelatosInMain_adapter = new OfferPelatosInMain_Adapter(DiscountProviders, this));
 
         offer_pelato_recy.scrollToPosition(DiscountProviders.size() - 1);
 //

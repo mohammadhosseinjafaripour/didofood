@@ -13,6 +13,9 @@ import co.silverpath.didofood.R;
 import java.util.List;
 
 import co.silverpath.didofood.amir.model_fake.Providers;
+import co.silverpath.didofood.api.models.result.GetStoreListResult;
+import co.silverpath.didofood.api.models.result.Store;
+import co.silverpath.didofood.api.services.IApiResult;
 
 
 /**
@@ -21,17 +24,19 @@ import co.silverpath.didofood.amir.model_fake.Providers;
 
 public class Best_pelatos_in_main_Adapter extends RecyclerView.Adapter<Best_pelatos_in_main_Adapter.ViewHolder> {
 
-    private List<Providers> items;
+    private List<Store> items;
     private Context context;
 
 
 
 
-    public Best_pelatos_in_main_Adapter(List<Providers> items, Context context) {
+    public Best_pelatos_in_main_Adapter(List<Store> items, Context context) {
         this.items = items;
         this.context = context;
 
     }
+
+
 
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
@@ -48,8 +53,8 @@ public class Best_pelatos_in_main_Adapter extends RecyclerView.Adapter<Best_pela
         try {
 //            spAnimationUtils.ScaleViewSmall(holder.itemView, 500);
             holder.title.setText(items.get(i).getTitle());
-            holder.sub_title.setText(items.get(i).getAddress());
-            holder.discount.setText("% "+items.get(i).getDiscount().toString());
+            holder.sub_title.setText(items.get(i).getTypeDescription());
+            holder.discount.setText(items.get(i).getTitle().toString());
 
 //            if (items.get(i).getLogoImage()!=null){
 //                Glide.with(context)
