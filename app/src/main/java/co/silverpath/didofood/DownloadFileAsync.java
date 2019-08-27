@@ -38,6 +38,7 @@ public class DownloadFileAsync extends AsyncTask<String, String, String> {
     public DownloadFileAsync(String store_id, Context context, PostDownload callback) {
         progressBar = new ProgressDialog(context);
         progressBar.setMax(100);
+        progressBar.setTitle("لطفا کمی صبر کنید...");
         progressBar.setProgress(0);
         this.context = context;
         this.callback = callback;
