@@ -386,7 +386,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         params.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
         customView1.setLayoutParams(params);
         customView1.inflateMenu(R.menu.menu);
-        customView1.setSelectedItemId(R.id.action_schedules);
 
         //_root.addView(customView1);
 

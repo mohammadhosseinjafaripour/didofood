@@ -40,7 +40,6 @@ public class TestGoogleLoginActivity extends AppCompatActivity {
 
         CurvedBottomNavigationView mView = findViewById(R.id.customBottomBar);
         mView.inflateMenu(R.menu.menu);
-        mView.setSelectedItemId(R.id.action_schedules);
 
 
     }
