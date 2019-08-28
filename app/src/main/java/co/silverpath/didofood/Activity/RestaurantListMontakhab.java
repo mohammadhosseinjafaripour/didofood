@@ -25,6 +25,7 @@ import co.silverpath.didofood.amir.adapter.AdapterListRestaurantMontakhab;
 import co.silverpath.didofood.api.models.request.AddFavoriteStoreRequest;
 import co.silverpath.didofood.api.models.request.RemoveFavoriteStoreRequest;
 import co.silverpath.didofood.api.models.result.FavoriteStoresResult;
+import co.silverpath.didofood.api.models.result.StoreList;
 import co.silverpath.didofood.api.services.IApiResult;
 import co.silverpath.didofood.api.services.didofoodCustomersService;
 import io.github.inflationx.viewpump.ViewPumpContextWrapper;
@@ -47,8 +48,8 @@ public class RestaurantListMontakhab extends AppCompatActivity implements View.O
   ImageView buttenBack;
   int posion = 1;
   AdapterListRestaurantMontakhab adapter;
-  List<FavoriteStoresResult> favoriteStoresResults;
-  List<FavoriteStoresResult> favoriteStoresResults2;
+  List<StoreList> favoriteStoresResults;
+  List<StoreList> favoriteStoresResults2;
 
   @Override
   protected void attachBaseContext(Context newBase) {
@@ -64,7 +65,6 @@ public class RestaurantListMontakhab extends AppCompatActivity implements View.O
 
 //    this.items = createItems();
     get_favorite_stores(1);
-    remove_favorite_store();
     setSupportActionBar(toolbar);
   }
 
@@ -73,15 +73,15 @@ public class RestaurantListMontakhab extends AppCompatActivity implements View.O
   private void get_favorite_stores(int po) {
 //        spLoader();
 
-    new didofoodCustomersService(this).get_favorite_stores(po, 10, new IApiResult<List<FavoriteStoresResult>>() {
+    new didofoodCustomersService(this).get_favorite_stores(po, 10, new IApiResult<FavoriteStoresResult>() {
       @Override
-      public void onResponse(Call<List<FavoriteStoresResult>> call, Response<List<FavoriteStoresResult>> response, boolean Successfull) {
+      public void onResponse(Call<FavoriteStoresResult> call, Response<FavoriteStoresResult> response, boolean Successfull) {
         if (Successfull) {
 //                    spLoader.dismiss();
 
-
+          FavoriteStoresResult favoriteStoresResultFake  = response.body();
 //          Log.i("getDocsCategoriesList", "yes");
-          favoriteStoresResults = response.body();
+          favoriteStoresResults = favoriteStoresResultFake.getStoreList();
 //          items =response.body();
           initRecyclerView();
 
@@ -107,17 +107,17 @@ public class RestaurantListMontakhab extends AppCompatActivity implements View.O
   }
 
 
-  private List<FavoriteStoresResult> get_favorite_stores2(int po) {
+  private List<StoreList> get_favorite_stores2(int po) {
 //        spLoader();
 
-    new didofoodCustomersService(this).get_favorite_stores(po, 10, new IApiResult<List<FavoriteStoresResult>>() {
+    new didofoodCustomersService(this).get_favorite_stores(po, 10, new IApiResult<FavoriteStoresResult>() {
       @Override
-      public void onResponse(Call<List<FavoriteStoresResult>> call, Response<List<FavoriteStoresResult>> response, boolean Successfull) {
+      public void onResponse(Call<FavoriteStoresResult> call, Response<FavoriteStoresResult> response, boolean Successfull) {
         if (Successfull) {
 //                    spLoader.dismiss();
 
-
-          favoriteStoresResults2= response.body();
+          FavoriteStoresResult favoriteStoresResultFake  = response.body();
+          favoriteStoresResults2 = favoriteStoresResultFake.getStoreList();
 
 
         } else {
@@ -142,79 +142,10 @@ public class RestaurantListMontakhab extends AppCompatActivity implements View.O
     return favoriteStoresResults2;
   }
 
-  //متدی اضافه گردن به لیست علاقه مندی ها
-  private void add_favorite_store() {
-//        spLoader();
-    AddFavoriteStoreRequest addFavoriteStoreRequest = null;
-    new didofoodCustomersService(this).add_favorite_store(addFavoriteStoreRequest, new IApiResult<String>() {
-      @Override
-      public void onResponse(Call<String> call, Response<String> response, boolean Successfull) {
-        if (Successfull) {
-//                    spLoader.dismiss();
-
-
-          Log.i("getDocsCategoriesList", "yes");
-          String getDocsCategoriesList = response.body();
-
-
-        } else {
-          Log.i("getDocsCategoriesList", "no1");
-//                    spLoader.dismiss();
-        }
-
-      }
-
-      @Override
-      public void onFailure() {
-//                spLoader.dismiss();
-        Log.i("getDocsCategoriesList", "no2");
-      }
-
-      @Override
-      public void unableToConnection() {
-//                spLoader.dismiss();
-        Log.i("getDocsCategoriesList", "no3");
-      }
-    });
-  }
 
 
 
-  //متدی حذف کردن از لیست علاقه مندی ها
-  private void remove_favorite_store() {
-//        spLoader();
-    RemoveFavoriteStoreRequest removeFavoriteStoreRequest = new RemoveFavoriteStoreRequest();
-    removeFavoriteStoreRequest.setStoreId("1");
-    new didofoodCustomersService(this).remove_favorite_store(removeFavoriteStoreRequest, new IApiResult<Void>() {
-      @Override
-      public void onResponse(Call<Void> call, Response<Void> response, boolean Successfull) {
-        if (Successfull) {
-//                    spLoader.dismiss();
 
-
-          Log.i("getDocsCategoriesList", "yes");
-
-
-        } else {
-          Log.i("getDocsCategoriesList", "no1");
-//                    spLoader.dismiss();
-        }
-
-      }
-
-      @Override
-      public void onFailure() {
-//                spLoader.dismiss();
-        Log.i("getDocsCategoriesList", "no2");
-      }
-
-      @Override
-      public void unableToConnection() {
-//                spLoader.dismiss();
-        Log.i("getDocsCategoriesList", "no3");
-      }
-    });
-  }
 
 
 
@@ -264,7 +195,7 @@ public class RestaurantListMontakhab extends AppCompatActivity implements View.O
 
           posion++;
 
-          List<FavoriteStoresResult> data =  get_favorite_stores2 (posion);
+          List<StoreList> data =  get_favorite_stores2 (posion);
           for (int i = 0; i <data.size() ; i++) {
             adapter.addItem(data.get(i));
           }

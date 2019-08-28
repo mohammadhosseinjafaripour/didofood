@@ -46,7 +46,7 @@
             android:textAppearance="@style/TextAppearance.Bold"
             android:layout_centerInParent="true"
             android:textSize="20dp"
-            android:text="اعلانات"
+            android:text="لیست علاقه مندی ها"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content" />
 

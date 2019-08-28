@@ -45,6 +45,7 @@
             android:layout_height="62dp">
 
           <ImageView
+              android:id="@+id/favorateButten"
               android:layout_marginTop="8dp"
               android:layout_marginLeft="20dp"
               android:layout_alignParentLeft="true"

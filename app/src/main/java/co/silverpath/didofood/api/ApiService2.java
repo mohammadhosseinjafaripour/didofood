@@ -10,6 +10,7 @@ import co.silverpath.didofood.api.models.request.IncreaseCustomerCreditRequest;
 import co.silverpath.didofood.api.models.request.InsertUserAvatarRequest;
 import co.silverpath.didofood.api.models.request.RemoveFavoriteStoreRequest;
 import co.silverpath.didofood.api.models.request.RequestGetStoreList;
+import co.silverpath.didofood.api.models.request.StateFavoriteStoreRequest;
 import co.silverpath.didofood.api.models.request.UpdateCustomerAddressRequest;
 import co.silverpath.didofood.api.models.result.FavoriteStoresResult;
 import co.silverpath.didofood.api.models.result.GetCustomerAddressesResult;
@@ -61,10 +62,15 @@ public interface ApiService2 {
     Call<Void> remove_favorite_store(@Body RemoveFavoriteStoreRequest removeFavoriteStoreRequest);
 
 
+    // وضعیت از علاقه مندی
+    @GET("Customers/check_favorite_stores/{store_id}")
+    Call<String> check_favorite_stores(@Path("store_id") String store_id);
+
+
     //*//////
     //گرفتن علاقه مندی ها
     @GET("Customers/get_favorite_stores/{page_number}/{page_size}")
-    Call<List<FavoriteStoresResult>> get_favorite_stores(@Path("page_number") int page_number, @Path("page_size") int page_size);
+    Call<FavoriteStoresResult> get_favorite_stores(@Path("page_number") int page_number, @Path("page_size") int page_size);
 
 
 

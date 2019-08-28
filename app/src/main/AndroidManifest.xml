@@ -138,6 +138,16 @@
             android:windowSoftInputMode="adjustResize">
 
 
+<<<<<<< Updated upstream
+=======
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+
+>>>>>>> Stashed changes
         </activity>
         <activity
             android:name=".Activity.additionCredit"

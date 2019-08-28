@@ -25,8 +25,7 @@ import retrofit2.Response;
 
 public class didofoodCustomersService {
 
-    String token="Bearer " + "CfDJ8CwmABuyw7xPvItSPdFQDkj0fWJy45-yfUld3sfTYuH76WfvXDqwMN6cPjwKiP07IU98iLwK5RxJEe2l6cP-yEK0RmEK5FWRQFPZyTMDE443hP9nq6wzNCIgH8__ceHh_QVN4eLef7FIF3MQTXIjtWvc8hWXfSwB8JcIB3h7oqiinhrme2ut-sUyJkdSqb1PtyeAvKic5yN7GtpPJUoPg10a0vSubUGSY0663hikpCzBwgwoKUPJ32MZO0Gel_sFPlLIyTWiOUVWkfJMwNhj9J__9Vs7Cw1u5iRehBcppsn6ATHTCJpsgUtkC0qdC9OgDzbPRHYz7q1AnV27RJawQmsArzpZ2YD-LPT4-9HyqEFlfxGoV0L0ah-vDP5SrqjeCk_1nRVrKngUqc1w0_5VXKAKYfvPzRXrneUihNvsoOTlFBRqEUH1Y9HKBAtGdsQCs5j4N1ppqdbWmC1LmyePYABZU49InfGOM975zDSgM5kzCvpIkB640khYeurccsWaleWaobb_KyEnTR-PtGu2GbHqe99ujK-zT77E6YrQ2VlRbWrDJvM39ox_QLo8u4Lowq9-0q5XfvyOnxnw_e9PfmoXYrwqCoFHiCHO-ZaQCowc4_fHYTbcF5jXWaWpURaC2bLN7jXajNpwFUuruKY2lIw3XzCp1HFCctlxM0UGt3Vq7hNE6CcWe-POqfNMV1YWSg";
-
+    String token="Bearer " + "CfDJ8F4zdirI9nRPnqMpRpe_okiTHTNaVwE6M1Uld1qRzbblK9pS4UjwYPUCwRa17EB140sN6g4wXMjEyGxKsM5JE0l6TuUtntVsGDjFxQIfyFlL7Z2BLj3nUVCOof2dXU18mT0KAu_rRa5gMJ5JmY9x4uPVIjprpqrMn_uHGXqvpElMwUeNlw6jqlr52SfMFrmvn7IMeePlaVaVtwCsBwPDdtmq4yem4pZuV8QHio08S4oHtfiZnqTgzqAKPez9hSZBAkSHfvEUObK1Nu6AUgIsyxpkODuNRpoQxmSV-dNHQpPMq12P_ad2g_1m2xhOZRwd_qplhWza1Sue-tDTXs1OQDEHRx1mzty9kv-PWMLc4gFKTcQajrdtWQY4O1U5ljbgNHwaQJ5Q6swGLHAMqAF4ZksFXoFMSmxIHcrMnnHzxZb86q16hUVx1ZDEoVtwuiF1xVacrO0-nTNMSf706Ravfs-u6NTXODGXCaslp2v_L9Y4MqDWBejgzo-QI_YiF-3akP3XhmmwYQWoGZjL7E8ad3KjKhDsRvzwRUcOmjriPuoqQpuTJctyMlPqc_7RBGFfVo08yQ_KNgUsasRKLQBX_8BcnIkYL06cuy4DEfZ5sMw2RlzmZdI1lEupO_LDqUHeCrUTNR24eBdMpQ0chswI-SxA3vMBargD6XNS-yz6bDj3sSq4H2ymo1zUS5re58pKYw";
     private Context context;
 
 
@@ -207,7 +206,7 @@ public class didofoodCustomersService {
 
 
 
-    public void get_favorite_stores(int page_number,int page_size ,final IApiResult<List<FavoriteStoresResult>> result) {
+    public void get_favorite_stores(int page_number,int page_size ,final IApiResult<FavoriteStoresResult> result) {
         try {
             if (SpUtils.isNetworkAvailable(context)) {
                 ServiceGenerator2 serviceGenerator2 = new ServiceGenerator2();
@@ -215,10 +214,10 @@ public class didofoodCustomersService {
                 ApiService2 apiService2 = serviceGenerator2.createService(ApiService2.class, token);
 
 
-                Call<List<FavoriteStoresResult>> call = apiService2.get_favorite_stores(page_number, page_size);
-                call.enqueue(new Callback<List<FavoriteStoresResult>>() {
+                Call<FavoriteStoresResult> call = apiService2.get_favorite_stores(page_number, page_size);
+                call.enqueue(new Callback<FavoriteStoresResult>() {
                     @Override
-                    public void onResponse(Call<List<FavoriteStoresResult>> call, Response<List<FavoriteStoresResult>> response) {
+                    public void onResponse(Call<FavoriteStoresResult> call, Response<FavoriteStoresResult> response) {
 
                         if (!response.isSuccessful()) {
                             /*spToast.show("خطا در برقراری ارتباط");*/
@@ -236,7 +235,7 @@ public class didofoodCustomersService {
                     }
 
                     @Override
-                    public void onFailure(Call<List<FavoriteStoresResult>> call, Throwable t) {
+                    public void onFailure(Call<FavoriteStoresResult> call, Throwable t) {
                         result.onFailure();
                         //spCustomToast.whiteToast("خطا در ارتباط با سرور");
                     }
@@ -344,6 +343,55 @@ public class didofoodCustomersService {
 
 
     ////
+    public void state_favorite_store(String store_id, final IApiResult<String> result) {
+
+        try {
+            if (SpUtils.isNetworkAvailable(context)) {
+                ServiceGenerator2 serviceGenerator2=new ServiceGenerator2();
+//            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer "+ SharedPreference.getInstance().getAccessToken());
+                ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,token);
+
+
+                Call<String> call = apiService2.check_favorite_stores(store_id);
+                call.enqueue(new Callback<String>() {
+                    @Override
+                    public void onResponse(Call<String> call, Response<String> response) {
+
+                        if (!response.isSuccessful()){
+                            /*spToast.show("خطا در برقراری ارتباط");*/
+                            result.unableToConnection();
+                            return;
+                        }
+
+                        if (response.code()==200) {
+                            result.onResponse(call,response,true);
+                        }else {
+                            result.onResponse(call,response,false);
+//                        spToast.show(response.body().getMessage());
+                        }
+
+                    }
+
+                    @Override
+                    public void onFailure(Call<String> call, Throwable t) {
+                        result.onFailure();
+                        //spCustomToast.whiteToast("خطا در ارتباط با سرور");
+                    }
+                });
+            } else {
+                result.unableToConnection();
+                //spCustomToast.whiteToast("به اینترنت متصل نمی باشید");
+            }
+        }catch (Exception e)
+
+        {
+            Log.e("tg",e.toString());
+        }
+
+    }
+
+
+
 
 
     public void get_customer_addresses( final IApiResult<GetCustomerAddressesResult> result) {

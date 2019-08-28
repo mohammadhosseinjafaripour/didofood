@@ -1,86 +1,32 @@
 package co.silverpath.didofood.api.models.result;
 
+import java.util.List;
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
 public class FavoriteStoresResult {
 
-    @SerializedName("store_id")
+    @SerializedName("count_all")
     @Expose
-    private String storeId;
-    @SerializedName("store_title")
+    private Integer countAll;
+    @SerializedName("store_list")
     @Expose
-    private String storeTitle;
-    @SerializedName("store_title_en")
-    @Expose
-    private String storeTitleEn;
-    @SerializedName("type")
-    @Expose
-    private String type;
-    @SerializedName("status")
-    @Expose
-    private String status;
-    @SerializedName("address")
-    @Expose
-    private String address;
-    @SerializedName("address_en")
-    @Expose
-    private String addressEn;
+    private List<StoreList> storeList = null;
 
-    public String getStoreId() {
-        return storeId;
+    public Integer getCountAll() {
+        return countAll;
     }
 
-    public void setStoreId(String storeId) {
-        this.storeId = storeId;
+    public void setCountAll(Integer countAll) {
+        this.countAll = countAll;
     }
 
-    public String getStoreTitle() {
-        return storeTitle;
+    public List<StoreList> getStoreList() {
+        return storeList;
     }
 
-    public void setStoreTitle(String storeTitle) {
-        this.storeTitle = storeTitle;
-    }
-
-    public String getStoreTitleEn() {
-        return storeTitleEn;
-    }
-
-    public void setStoreTitleEn(String storeTitleEn) {
-        this.storeTitleEn = storeTitleEn;
-    }
-
-    public String getType() {
-        return type;
-    }
-
-    public void setType(String type) {
-        this.type = type;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
-    }
-
-    public String getAddress() {
-        return address;
-    }
-
-    public void setAddress(String address) {
-        this.address = address;
-    }
-
-    public String getAddressEn() {
-        return addressEn;
-    }
-
-    public void setAddressEn(String addressEn) {
-        this.addressEn = addressEn;
+    public void setStoreList(List<StoreList> storeList) {
+        this.storeList = storeList;
     }
 
 }
