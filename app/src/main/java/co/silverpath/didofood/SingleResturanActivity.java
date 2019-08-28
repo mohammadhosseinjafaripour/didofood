@@ -1,26 +1,38 @@
 package co.silverpath.didofood;
 
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.widget.ImageViewCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.LinearSmoothScroller;
+import androidx.recyclerview.widget.RecyclerView;
+
 import android.content.res.ColorStateList;
 import android.os.Bundle;
+import android.os.Handler;
+import android.util.Log;
+import android.view.View;
+import android.view.ViewTreeObserver;
 import android.widget.AbsListView;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.widget.ImageViewCompat;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
+
+import co.silverpath.didofood.sideModel;
 
 public class SingleResturanActivity extends AppCompatActivity {
 
     private int draggingView = -1;
     RecyclerView side;
     ListView main;
+    TextView position;
     HashMap<Integer, Integer> positions = new HashMap<>();
     HashMap<Integer, String> hash = new HashMap<>();
     List<sideModel> sideModels;
@@ -30,10 +42,6 @@ public class SingleResturanActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_single_resturan);
-<<<<<<< HEAD
-=======
-//        position = findViewById(R.id.position);
->>>>>>> master
         preparesideRecyclerView();
         prepareMainRecyclerView();
 

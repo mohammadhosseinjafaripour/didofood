@@ -23,8 +23,6 @@ import co.silverpath.didofood.api.models.result.FavoriteStoresResult;
 import co.silverpath.didofood.api.models.result.GetCustomerProfileInfoResult;
 import co.silverpath.didofood.api.services.IApiResult;
 import co.silverpath.didofood.api.services.didofoodCustomersService;
-import co.silverpath.didofood.zaryad_sync.GStack;
-import co.silverpath.didofood.zaryad_sync.sync_props.ISyncPropLoad;
 import retrofit2.Call;
 import retrofit2.Response;
 import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper;

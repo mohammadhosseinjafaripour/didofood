@@ -47,7 +47,7 @@ public class NotificationList extends AppCompatActivity implements View.OnClickL
 
   @Override protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    setContentView(R.layout.activity_main_restoran_montakhab);
+    setContentView(R.layout.activity_notification);
     this.items = createItems();
     initViews();
     initRecyclerView();
@@ -65,8 +65,8 @@ public class NotificationList extends AppCompatActivity implements View.OnClickL
 
   private void initViews() {
 
-    recyclerView = (RecyclerView) findViewById(R.id.recycler_view);
-    progressBar = (ProgressBar) findViewById(R.id.progress_bar);
+    recyclerView = findViewById(R.id.recycler_view);
+    progressBar = findViewById(R.id.progress_bar);
     buttenBack =  findViewById(R.id.buttenBackMontkhab);
     buttenBack.setOnClickListener(this);
   }
