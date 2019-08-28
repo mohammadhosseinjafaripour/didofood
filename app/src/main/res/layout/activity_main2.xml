@@ -5,7 +5,7 @@
     android:id="@+id/linear"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#700505"
+    android:background="#ffffff"
     tools:context=".MainActivity">
 
 
@@ -61,7 +61,7 @@
             android:innerRadius="0dp"
             android:shape="ring"
             android:thicknessRatio="1.9"
-            app:cardBackgroundColor="@android:color/white"
+            app:cardBackgroundColor="#ffffff"
             app:cardCornerRadius="40dp">
 
 
@@ -76,10 +76,11 @@
                     android:layout_height="35dp"
                     android:layout_centerInParent="true"
                     android:layout_gravity="center"
-                    android:padding="5dp"
+                    android:padding="6dp"
                     android:src="@drawable/ic_bell_dark" />
 
                 <TextView
+                    android:id="@+id/notification_count"
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:layout_marginLeft="8dp"
@@ -147,6 +148,7 @@
 
 
     <LinearLayout
+        android:elevation="10dp"
         android:id="@+id/shaking"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -156,6 +158,7 @@
 
 
         <ImageView
+            android:id="@+id/phone"
             android:layout_width="84dp"
             android:layout_height="84dp"
             android:layout_gravity="center"
@@ -168,6 +171,7 @@
             android:layout_gravity="center"
             android:layout_marginTop="16dp"
             android:text="برای دیدن محیط گوشی خود را حرکت دهید"
+            android:textAppearance="@style/Bold"
             android:textColor="#ffffff" />
 
     </LinearLayout>
@@ -237,7 +241,7 @@
         android:innerRadius="0dp"
         android:shape="ring"
         android:thicknessRatio="1.9"
-        app:cardBackgroundColor="#ffc75f"
+        app:cardBackgroundColor="@color/yellow"
         app:cardCornerRadius="60dp"
         app:cardElevation="0dp">
 

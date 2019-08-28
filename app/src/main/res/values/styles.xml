@@ -12,6 +12,20 @@
     </style>
 
 
+    <style name="Heavy" parent="android:TextAppearance">
+        <!-- Custom Attr-->
+        <item name="fontPath">font/Heavy.ttf</item>
+    </style>
+
+    <style name="Bold" parent="android:TextAppearance">
+        <!-- Custom Attr-->
+        <item name="fontPath">font/Heavy.ttf</item>
+    </style>
+
+
+
+
+
     <style name="TextAppearance.Bold" parent="android:TextAppearance">
         <!-- Custom Attr-->
         <item name="fontPath">font/Bold.ttf</item>

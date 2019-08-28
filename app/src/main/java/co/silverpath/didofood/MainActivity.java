@@ -95,8 +95,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     MediaPlayerWrapper mMediaPlayerWrapper = new MediaPlayerWrapper();
     LinearLayout gl;
     CurvedBottomNavigationView customView1;
-
-    int once = 0;
+    ImageView phone;
 
     CardView shop_cart;
 
@@ -113,8 +112,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     View sliding_view;
     CardView menu_card;
 
-
-    Boolean menu_state = false;
     ViewPager vpPager;
 
     View secendLAyout;
@@ -131,12 +128,10 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     private HashMap<String, List<ExpandableChildModel>> listDataChild;
 
-    int last_pos = -1;
     //should be more if you add more item to menu
     TextView[] tv = null;
     ImageView[] img = null;
     Integer[] foundView = null;
-    int current_position = -1;
 
     /*end of second menu*/
 
@@ -181,6 +176,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             , "http://cdn3.nflximg.net/images/3093/2043093.jpg"
             , "http://cdn3.nflximg.net/images/3093/2043093.jpg"
             , "http://cdn3.nflximg.net/images/3093/2043093.jpg"};
+    private Boolean run_once = false;
 
 
     @Override
@@ -234,7 +230,20 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         vpPager.setOnPageChangeListener(new ViewPager.OnPageChangeListener() {
             @Override
             public void onPageScrolled(int i, float v, int i1) {
+                if (!run_once) {
+                    GLSurfaceView glSurfaceView = new GLSurfaceView(MainActivity.this);
+                    glSurfaceView.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
+                    gl.removeAllViews();
+                    gl.addView(glSurfaceView);
+                    mMediaPlayerWrapper = null;
+                    mVRLibrary = null;
+                    mMediaPlayerWrapper = new MediaPlayerWrapper();
+                    Uri uri = Uri.fromFile(new File(Environment.getExternalStorageDirectory().getPath() + "/test/" + /*getFile_path()*/"demo_video" + i + ".mp4"));
+                    initVRLibrary(uri, glSurfaceView);
+                    mMediaPlayerWrapper.init();
+                    run_once = true;
+                }
 
             }
 
@@ -260,19 +269,14 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             }
         });
 
-        Handler handler = new Handler();
-        handler.postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                vpPager.setCurrentItem(0);
-            }
-        }, 5000);
     }
 
 
     public void find() {
         shaking = findViewById(R.id.shaking);
         gl = findViewById(R.id.gl);
+
+        phone = findViewById(R.id.phone);
 
 
 

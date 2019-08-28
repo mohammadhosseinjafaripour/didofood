@@ -17,6 +17,7 @@ import co.silverpath.didofood.api.models.result.GetCustomerProfileInfoResult;
 import co.silverpath.didofood.api.models.result.GetStoreListResult;
 import co.silverpath.didofood.api.models.result.IncreaseCustomerCreditResult;
 import co.silverpath.didofood.api.models.result.KindOfFood;
+import co.silverpath.didofood.api.models.result.NotificationList;
 import co.silverpath.didofood.api.models.result.KindOfFoodResult;
 import retrofit2.Call;
 import retrofit2.http.Body;
@@ -36,6 +37,10 @@ public interface ApiService2 {
     //گرفتن انواع دسته بندی
     @GET("ServicesCategories/get_services_categories")
     Call<List<KindOfFood>> get_kindOfFood();
+
+
+    @GET("Notification/get_user_notification/{page_number}/{page_size}")
+    Call<NotificationList> getNotification(@Path("page_number") int page_number, @Path("page_size") int page_size);
 
 
     //    آپدیت اطلاعات کاربر
