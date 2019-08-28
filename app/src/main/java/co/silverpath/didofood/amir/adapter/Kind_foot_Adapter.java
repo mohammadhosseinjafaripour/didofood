@@ -1,11 +1,16 @@
 package co.silverpath.didofood.amir.adapter;
 
 import android.content.Context;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
+
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.engine.DiskCacheStrategy;
+import com.bumptech.glide.request.RequestOptions;
 
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -13,6 +18,7 @@ import co.silverpath.didofood.R;
 import java.util.List;
 
 import co.silverpath.didofood.amir.model_fake.ProvidersKindOfFood;
+import co.silverpath.didofood.amir.model_fake.ProvidersKindOfFoodMainPage;
 
 //import silverpath.ir.splibrary.spGraphic.SpAnimationUtils;
 
@@ -24,12 +30,12 @@ import co.silverpath.didofood.amir.model_fake.ProvidersKindOfFood;
 public class Kind_foot_Adapter extends RecyclerView.Adapter<Kind_foot_Adapter.ViewHolder> {
 
 
-    private List<ProvidersKindOfFood> itemsKindFood;
+    private List<ProvidersKindOfFoodMainPage> itemsKindFood;
     private Context context;
 //    SpAnimationUtils spAnimationUtils;
 
 
-    public Kind_foot_Adapter(List<ProvidersKindOfFood> items, Context context) {
+    public Kind_foot_Adapter(List<ProvidersKindOfFoodMainPage> items, Context context) {
         this.itemsKindFood = items;
         this.context = context;
 //        spAnimationUtils=new SpAnimationUtils(context);
@@ -51,18 +57,20 @@ public class Kind_foot_Adapter extends RecyclerView.Adapter<Kind_foot_Adapter.Vi
 
 
 
-//            if (items.get(i).getLogoImage()!=null){
-//                Glide.with(context)
-//                        .load(items.get(i).getLogoImage().getUrl())
-//                        .apply(new RequestOptions()
+            if (itemsKindFood.get(i).getUrl()!=null){
+                Glide.with(context)
+                        .load(itemsKindFood.get(i).getUrl())
+                        .apply(new RequestOptions()
 //                                .placeholder(R.drawable.pelato_dark)
 //                                .error(R.drawable.pelato_dark)
-//                                .diskCacheStrategy(DiskCacheStrategy.ALL))
-//                        .into(holder.pelato_image);
-//            }else {
+                                .diskCacheStrategy(DiskCacheStrategy.ALL))
+                        .into(holder.kind_foot_image);
+            }else {
 //                holder.pelato_image.setImageResource(R.drawable.pelato_dark);
-//            }
-        }catch (Exception e){}
+            }
+        }catch (Exception e){
+            Log.i("getMessage",e.getMessage());
+        }
 
     }
 

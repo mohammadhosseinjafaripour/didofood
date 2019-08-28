@@ -3,9 +3,7 @@ package co.silverpath.didofood.amir.model_fake;
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
-/**
- * Created by mojtaba on 3/27/2018.
- */
+
 
 public class ProvidersKindOfFood {
 

@@ -58,18 +58,25 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+import co.silverpath.didofood.Activity.Grid_view_kind_foot;
+import co.silverpath.didofood.Activity.List_kind_foot;
 import co.silverpath.didofood.amir.adapter.Best_pelatos_in_main_Adapter;
 import co.silverpath.didofood.amir.adapter.Kind_foot_Adapter;
+import co.silverpath.didofood.amir.adapter.Kind_foot_resturan_Adapter;
 import co.silverpath.didofood.amir.adapter.OfferPelatosInMain_Adapter;
 import co.silverpath.didofood.amir.model_fake.Providers;
 import co.silverpath.didofood.amir.model_fake.ProvidersKindOfFood;
+import co.silverpath.didofood.amir.model_fake.ProvidersKindOfFoodMainPage;
 import co.silverpath.didofood.amir.model_fake.Slider;
 import co.silverpath.didofood.api.ApiService;
 import co.silverpath.didofood.api.ServiceGenerator;
 import co.silverpath.didofood.api.models.request.RequestGetStoreList;
 import co.silverpath.didofood.api.models.result.GetStoreListResult;
+import co.silverpath.didofood.api.models.result.KindOfFood;
+import co.silverpath.didofood.api.models.result.KindOfFoodResult;
 import co.silverpath.didofood.api.models.result.Store;
 import co.silverpath.didofood.api.services.IApiResult;
+import co.silverpath.didofood.api.services.didofoodCategoryService;
 import co.silverpath.didofood.api.services.didofoodStore;
 import co.silverpath.didofood.preference.SharedPreference;
 import co.silverpath.didofood.utils.ConnectivityReceiver;
@@ -147,10 +154,12 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     ImageView image_slider, logo;
     HashMap<Integer, String> url_images;
     List<Slider> SliderModel = new ArrayList<>();
-    RecyclerView best_resturan_recy, offer_pelato_recy, new_resturan_recy, kind_food_resturan_recy;
-    Best_pelatos_in_main_Adapter best_pelatos_in_main_adapter;
+    RecyclerView best_resturan_recy, Segustion_resturan_recy, new_resturan_recy, kind_food_resturan_recy,kind_resuran_resturan_recy;
+    Best_pelatos_in_main_Adapter best_Providers_in_main_adapter;
+    Best_pelatos_in_main_Adapter new_pelatos_in_main_adapter;
+    Kind_foot_resturan_Adapter kind_foot_resturan_Adapter;
     ProgressBar best_pelato_progress, offer_pelato_progress;
-    OfferPelatosInMain_Adapter offerPelatosInMain_adapter;
+    Best_pelatos_in_main_Adapter Segustion_adapter;
     Kind_foot_Adapter kind_foot_adapter;
     boolean exit = false;
     //        MyToast myToast;
@@ -158,7 +167,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     Typeface typeface;
     List<Providers> BestProviders = new ArrayList<>();
     List<Providers> DiscountProviders = new ArrayList<>();
-    List<ProvidersKindOfFood> KindOfFoodList = new ArrayList<>();
+    List<ProvidersKindOfFoodMainPage> KindOfFoodList = new ArrayList<>();
     LinearLayout layout_empty_best, layout_empty_discout;
 
     CarouselView carouselView;
@@ -540,11 +549,13 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 //                }
 
             GetImagesSlider();
+            GetKindOfStore();
             GetKindOfResturan();
-            GetBestProviders();
-            newRestaurant();
-            getfavorateProviders();
 
+
+            GetBestProviders();
+            getSegustionProviders();
+            newRestaurant();
 
         } else {
             CheckBroadcastConnection();
@@ -888,12 +899,111 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     }
 
+    private void GetKindOfStore() {
+
+//        spLoader();
+        new didofoodCategoryService(this).getkindoffood(new IApiResult<List<KindOfFood>>() {
+            @Override
+            public void onResponse(Call<List<KindOfFood>> call, Response<List<KindOfFood>> response, boolean Successfull) {
+                if (Successfull) {
+//                    spLoader.dismiss();
+
+
+                    Log.i("getDocsCategoriesList", "yes");
+                    List<KindOfFood> kindOfFoods = response.body();
+                    // prepared arraylist and passed it to the Adapter class
+                    ArrayList<String> title = new ArrayList<>();
+                    ArrayList<String> url = new ArrayList<>();
+                    for (int i = 0; i < kindOfFoods.size(); i++) {
+                        if (kindOfFoods.get(i).getIconUrl().length() != 0) {
+                            title.add(kindOfFoods.get(i).getTitle());
+                            url.add(kindOfFoods.get(i).getIconUrl());
+                        }
+                    }
+
+                    for(int i=0;i<title.size();i++) {
+                        KindOfFoodList.add(new ProvidersKindOfFoodMainPage(""+i, ""+title.get(i),url.get(i)));
+                    }
+
+//
+                    kind_food_resturan_recy.setAdapter(kind_foot_adapter = new Kind_foot_Adapter(KindOfFoodList, MainActivity.this));
+
+                    kind_food_resturan_recy.scrollToPosition(DiscountProviders.size() - 1);
+
+
+                } else {
+                    Log.i("getDocsCategoriesList", "no1");
+//                    spLoader.dismiss();
+                }
+            }
+
+            @Override
+            public void onFailure() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no2");
+            }
+
+            @Override
+            public void unableToConnection() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no3");
+            }
+        });
+    }
 
     private void GetKindOfResturan() {
 
-        ServiceGenerator serviceGenerator = new ServiceGenerator();
-        ApiService apiService = serviceGenerator.createService(ApiService.class);
+//        spLoader();
+        new didofoodStore(this).get_store_types(new IApiResult<List<KindOfFoodResult>>() {
+            @Override
+            public void onResponse(Call<List<KindOfFoodResult>> call, Response<List<KindOfFoodResult>> response, boolean Successfull) {
+                if (Successfull) {
+//                    spLoader.dismiss();
 
+
+
+
+                    Log.i("getDocsCategoriesList", "yes");
+                    List<KindOfFoodResult> kindOfFoods = response.body();
+                    // prepared arraylist and passed it to the Adapter class
+                    ArrayList<String> title = new ArrayList<>();
+                    ArrayList<String> url = new ArrayList<>();
+//                    for (int i = 0; i < kindOfFoods.size(); i++) {
+//                        if (kindOfFoods.get(i).getIconUrl().length() != 0) {
+//                            title.add(kindOfFoods.get(i).getTitle());
+//                            url.add(kindOfFoods.get(i).getIconUrl());
+//                        }
+//                    }
+//
+//                    for(int i=0;i<title.size();i++) {
+//                        KindOfFoodList.add(new ProvidersKindOfFoodMainPage(""+i, ""+title.get(i),url.get(i)));
+//                    }
+
+//
+                    kind_resuran_resturan_recy.setAdapter(kind_foot_resturan_Adapter = new Kind_foot_resturan_Adapter(KindOfFoodList, MainActivity.this));
+
+                    kind_resuran_resturan_recy.scrollToPosition(DiscountProviders.size() - 1);
+
+
+                } else {
+                    Log.i("getDocsCategoriesList", "no1");
+//                    spLoader.dismiss();
+                }
+            }
+
+            @Override
+            public void onFailure() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no2");
+            }
+
+            @Override
+            public void unableToConnection() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no3");
+            }
+        });
+    }
 
 //            Request_Providers data = new Request_Providers();
 //            data.setProviderGroup(2);
@@ -913,17 +1023,17 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 //                    if (response.body().getResultCode() == 0) {
 //
 //                        DiscountProviders = response.body().getProviders();
-        KindOfFoodList.add(new ProvidersKindOfFood("5", "پیتزا"));
-        KindOfFoodList.add(new ProvidersKindOfFood("5", "سلامت"));
-        KindOfFoodList.add(new ProvidersKindOfFood("5", "رژیمی"));
-        KindOfFoodList.add(new ProvidersKindOfFood("5", "سلامت"));
-//                        offer_pelato_progress.setVisibility(View.GONE);
-//                        layout_empty_discout.setVisibility(View.GONE);
-//                        offer_pelato_recy.setVisibility(View.VISIBLE);
-        kind_food_resturan_recy.setAdapter(kind_foot_adapter = new Kind_foot_Adapter(KindOfFoodList, this));
-
-        kind_food_resturan_recy.scrollToPosition(DiscountProviders.size() - 1);
+//        KindOfFoodList.add(new ProvidersKindOfFood("5", "پیتزا"));
+//        KindOfFoodList.add(new ProvidersKindOfFood("5", "سلامت"));
+//        KindOfFoodList.add(new ProvidersKindOfFood("5", "رژیمی"));
+//        KindOfFoodList.add(new ProvidersKindOfFood("5", "سلامت"));
+////                        offer_pelato_progress.setVisibility(View.GONE);
+////                        layout_empty_discout.setVisibility(View.GONE);
+////                        Segustion_resturan_recy.setVisibility(View.VISIBLE);
+//        kind_food_resturan_recy.setAdapter(kind_foot_adapter = new Kind_foot_Adapter(KindOfFoodList, this));
 //
+//        kind_food_resturan_recy.scrollToPosition(DiscountProviders.size() - 1);
+////
 //
 //                        if (DiscountProviders == null || DiscountProviders.size() == 0) {
 //                            offer_pelato_progress.setVisibility(View.GONE);
@@ -948,14 +1058,48 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 //            });
 
 
-    }
+//    }
 
     private void newRestaurant() {
 
 
-        ServiceGenerator serviceGenerator = new ServiceGenerator();
-        ApiService apiService = serviceGenerator.createService(ApiService.class);
+        RequestGetStoreList requestGetStoreList = new RequestGetStoreList();
+        requestGetStoreList.setGroupCode("newest");
+        requestGetStoreList.setPageSize(10);
+        requestGetStoreList.setPageNumber(1);
 
+        new didofoodStore(this).get_store_list(requestGetStoreList, new IApiResult<GetStoreListResult>() {
+            @Override
+            public void onResponse(Call<GetStoreListResult> call, Response<GetStoreListResult> response, boolean Successfull) {
+                if (Successfull) {
+
+                    GetStoreListResult body = response.body();
+                    List<Store> stores = body.getStores();
+
+                    new_resturan_recy.setVisibility(View.VISIBLE);
+                    new_resturan_recy.setAdapter(new_pelatos_in_main_adapter = new Best_pelatos_in_main_Adapter(stores, MainActivity.this));
+                    new_resturan_recy.scrollToPosition(stores.size() - 1);
+
+                } else {
+                    Log.i("delete_user_avatar", "no1");
+                }
+
+            }
+
+            @Override
+            public void onFailure() {
+//                spLoader.dismiss();
+
+                Log.i("delete_user_avatar", "no2");
+            }
+
+            @Override
+            public void unableToConnection() {
+//                spLoader.dismiss();
+
+                Log.i("delete_user_avatar", "no3");
+            }
+        });
 
 //            Request_Providers data = new Request_Providers();
 //            data.setProviderGroup(2);
@@ -975,36 +1119,14 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 //                    if (response.body().getResultCode() == 0) {
 //
 //                        DiscountProviders = response.body().getProviders();
-        DiscountProviders.add(new Providers("ddd", "فست فود دلیشز", "ddd", "فست فود", "dss", "ddd", 44, true, true));
+//        DiscountProviders.add(new Providers("ddd", "فست فود دلیشز", "ddd", "فست فود", "dss", "ddd", 44, true, true));
 //                        offer_pelato_progress.setVisibility(View.GONE);
 //                        layout_empty_discout.setVisibility(View.GONE);
-//                        offer_pelato_recy.setVisibility(View.VISIBLE);
-//        new_resturan_recy.setAdapter(offerPelatosInMain_adapter = new OfferPelatosInMain_Adapter(DiscountProviders, this));
+//                        Segustion_resturan_recy.setVisibility(View.VISIBLE);
+//        new_resturan_recy.setAdapter(Segustion_adapter = new OfferPelatosInMain_Adapter(DiscountProviders, this));
 
-        new_resturan_recy.scrollToPosition(DiscountProviders.size() - 1);
+//        new_resturan_recy.scrollToPosition(DiscountProviders.size() - 1);
 //
-//
-//                        if (DiscountProviders == null || DiscountProviders.size() == 0) {
-//                            offer_pelato_progress.setVisibility(View.GONE);
-//                            layout_empty_discout.setVisibility(View.VISIBLE);
-//                        }
-//
-//                    } else {
-//                        myToast.show(response.body().getMessage());
-//                        offer_pelato_progress.setVisibility(View.GONE);
-//                        layout_empty_discout.setVisibility(View.VISIBLE);
-//                    }
-//
-//                }
-//
-//                @Override
-//                public void onFailure(Call<Result_Providers> call, Throwable t) {
-//                    offer_pelato_progress.setVisibility(View.GONE);
-//                    layout_empty_discout.setVisibility(View.VISIBLE);
-//                    myToast.show("خطا در اتصال به سرور");
-//
-//                }
-//            });
 
 
     }
@@ -1016,18 +1138,21 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         best_resturan_recy = findViewById(R.id.best_pelato_recy);
         best_resturan_recy.setNestedScrollingEnabled(false);
 
-        offer_pelato_recy = findViewById(R.id.offer_pelato_recy);
+        Segustion_resturan_recy = findViewById(R.id.offer_pelato_recy);
         new_resturan_recy = findViewById(R.id.new_resturan_recy);
         kind_food_resturan_recy = findViewById(R.id.kind_foot_recy);
+        kind_resuran_resturan_recy= findViewById(R.id.kind_store_recy);
 
         best_resturan_recy.setLayoutManager(new LinearLayoutManager(MainActivity.this, LinearLayoutManager.HORIZONTAL, false));
-        offer_pelato_recy.setLayoutManager(new LinearLayoutManager(MainActivity.this, LinearLayoutManager.HORIZONTAL, false));
+        Segustion_resturan_recy.setLayoutManager(new LinearLayoutManager(MainActivity.this, LinearLayoutManager.HORIZONTAL, false));
         new_resturan_recy.setLayoutManager(new LinearLayoutManager(MainActivity.this, LinearLayoutManager.HORIZONTAL, false));
         kind_food_resturan_recy.setLayoutManager(new LinearLayoutManager(MainActivity.this, LinearLayoutManager.HORIZONTAL, false));
+        kind_resuran_resturan_recy.setLayoutManager(new LinearLayoutManager(MainActivity.this, LinearLayoutManager.HORIZONTAL, false));
         best_resturan_recy.addOnItemTouchListener(new SpOnItemTouchListener());
-        offer_pelato_recy.addOnItemTouchListener(new SpOnItemTouchListener());
+        Segustion_resturan_recy.addOnItemTouchListener(new SpOnItemTouchListener());
         new_resturan_recy.addOnItemTouchListener(new SpOnItemTouchListener());
         kind_food_resturan_recy.addOnItemTouchListener(new SpOnItemTouchListener());
+        kind_resuran_resturan_recy.addOnItemTouchListener(new SpOnItemTouchListener());
 //
 //            myToast = new MyToast(MainActivity.this, 2600, Gravity.BOTTOM);
 //            typeface = Typeface.createFromAsset(getAssets(), "yekanRegular.ttf");
@@ -1129,8 +1254,8 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                     List<Store> stores = body.getStores();
 
                     best_resturan_recy.setVisibility(View.VISIBLE);
-                    best_resturan_recy.setAdapter(best_pelatos_in_main_adapter = new Best_pelatos_in_main_Adapter(stores, MainActivity.this));
-                    best_resturan_recy.scrollToPosition(BestProviders.size() - 1);
+                    best_resturan_recy.setAdapter(best_Providers_in_main_adapter = new Best_pelatos_in_main_Adapter(stores, MainActivity.this));
+                    best_resturan_recy.scrollToPosition(stores.size() - 1);
 
                 } else {
                     Log.i("delete_user_avatar", "no1");
@@ -1156,7 +1281,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     }
 
 
-    void getfavorateProviders() {
+    void getSegustionProviders() {
 
         RequestGetStoreList requestGetStoreList = new RequestGetStoreList();
         requestGetStoreList.setGroupCode("popular");
@@ -1171,8 +1296,8 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                     GetStoreListResult body = response.body();
                     List<Store> stores = body.getStores();
 
-                    offer_pelato_recy.setAdapter(offerPelatosInMain_adapter = new OfferPelatosInMain_Adapter(stores, MainActivity.this));
-                    offer_pelato_recy.scrollToPosition(DiscountProviders.size() - 1);
+                    Segustion_resturan_recy.setAdapter(Segustion_adapter = new Best_pelatos_in_main_Adapter(stores, MainActivity.this));
+                    Segustion_resturan_recy.scrollToPosition(stores.size() - 1);
 //
                 } else {
                     Log.i("delete_user_avatar", "no1");
@@ -1656,7 +1781,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 //                    }
 //
 //                    if (DiscountProviders == null || DiscountProviders.size() == 0) {
-//                        getfavorateProviders();
+//                        getSegustionProviders();
 //                    }
 //
 //                    if (SliderModel == null || SliderModel.size() == 0) {

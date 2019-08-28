@@ -17,6 +17,7 @@ import co.silverpath.didofood.api.models.result.GetCustomerProfileInfoResult;
 import co.silverpath.didofood.api.models.result.GetStoreListResult;
 import co.silverpath.didofood.api.models.result.IncreaseCustomerCreditResult;
 import co.silverpath.didofood.api.models.result.KindOfFood;
+import co.silverpath.didofood.api.models.result.KindOfFoodResult;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.DELETE;
@@ -32,6 +33,7 @@ public interface ApiService2 {
     @GET("Customers/get_customer_profile_info")
     Call<GetCustomerProfileInfoResult> get_customer_profile_info();
 
+    //گرفتن انواع دسته بندی
     @GET("ServicesCategories/get_services_categories")
     Call<List<KindOfFood>> get_kindOfFood();
 
@@ -88,4 +90,8 @@ public interface ApiService2 {
     @POST("Stores/get_store_list")
     Call<GetStoreListResult> get_store_list(@Body RequestGetStoreList requestGetStoreList);
 
+
+    //گرفتن انواع دسته بندی
+    @GET("Stores/get_store_types")
+    Call<List<KindOfFoodResult>> get_store_types();
 }

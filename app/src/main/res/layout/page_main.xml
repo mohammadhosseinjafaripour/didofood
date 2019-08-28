@@ -84,6 +84,7 @@
                         </LinearLayout>
 
 
+
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="160dp"
@@ -93,134 +94,19 @@
                             android:layout_marginRight="19dp">
 
 
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="match_parent"
-                                android:layout_gravity="bottom"
-                                android:layout_weight="1"
-                                android:gravity="center_horizontal"
-                                android:orientation="vertical">
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/kind_store_recy"
+                                android:layout_width="match_parent"
+                                android:layout_height="140dp"
+                                android:layout_alignParentRight="true"
+                                android:layout_marginTop="30dp">
+
+                            </androidx.recyclerview.widget.RecyclerView>
 
 
-                                <androidx.cardview.widget.CardView xmlns:card_view="http://schemas.android.com/apk/res-auto"
-                                    android:layout_width="113dp"
-                                    android:layout_height="113dp"
-                                    android:clipChildren="false"
-                                    android:clipToPadding="false"
-                                    android:divider="@android:color/transparent"
-                                    android:dividerHeight="0.0px"
-                                    android:elevation="8dp"
-                                    card_view:cardBackgroundColor="#ffffff"
-                                    card_view:cardCornerRadius="48dp"
-                                    card_view:cardElevation="2dp"
-                                    card_view:cardPreventCornerOverlap="false">
 
 
-                                    <ImageView
-                                        android:layout_width="45dp"
-                                        android:layout_height="45dp"
-                                        android:layout_gravity="center"
-                                        android:src="@drawable/ic_coffee" />
-
-                                </androidx.cardview.widget.CardView>
-
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="12dp"
-                                    android:text="کافه و نوشیدنی"
-                                    android:textAppearance="@style/TextAppearance.Bold"
-                                    android:textColor="#000000"
-                                    android:textSize="17dp" />
-
-                            </LinearLayout>
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="match_parent"
-                                android:layout_gravity="bottom"
-                                android:layout_weight="1"
-                                android:gravity="center_horizontal"
-                                android:orientation="vertical">
-
-
-                                <androidx.cardview.widget.CardView xmlns:card_view="http://schemas.android.com/apk/res-auto"
-                                    android:layout_width="113dp"
-                                    android:layout_height="113dp"
-                                    android:clipChildren="false"
-                                    android:clipToPadding="false"
-                                    android:divider="@android:color/transparent"
-                                    android:dividerHeight="0.0px"
-                                    android:elevation="8dp"
-                                    android:textColor="#000000"
-                                    card_view:cardCornerRadius="48dp"
-                                    card_view:cardElevation="2dp"
-                                    card_view:cardPreventCornerOverlap="false">
-
-                                    <ImageView
-                                        android:layout_width="45dp"
-                                        android:layout_height="45dp"
-                                        android:layout_gravity="center"
-                                        android:src="@drawable/ic_cutlery" />
-
-                                </androidx.cardview.widget.CardView>
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="12dp"
-                                    android:text="رستوران"
-                                    android:textAppearance="@style/TextAppearance.Bold"
-                                    android:textColor="#000000"
-                                    android:textSize="17dp" />
-
-
-                            </LinearLayout>
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="match_parent"
-                                android:layout_gravity="bottom"
-                                android:layout_weight="1"
-                                android:gravity="center_horizontal"
-                                android:orientation="vertical">
-
-
-                                <androidx.cardview.widget.CardView xmlns:card_view="http://schemas.android.com/apk/res-auto"
-                                    android:layout_width="113dp"
-                                    android:layout_height="113dp"
-                                    android:clipChildren="false"
-                                    android:clipToPadding="false"
-                                    android:divider="@android:color/transparent"
-                                    android:dividerHeight="0.0px"
-                                    android:elevation="8dp"
-                                    android:textColor="#000000"
-                                    card_view:cardCornerRadius="48dp"
-                                    card_view:cardElevation="2dp"
-                                    card_view:cardPreventCornerOverlap="false">
-
-
-                                    <ImageView
-                                        android:layout_width="45dp"
-                                        android:layout_height="45dp"
-                                        android:layout_gravity="center"
-                                        android:src="@drawable/ic_donut" />
-
-
-                                </androidx.cardview.widget.CardView>
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="12dp"
-                                    android:text="قنادی"
-                                    android:textAppearance="@style/TextAppearance.Bold"
-                                    android:textColor="#000000"
-                                    android:textSize="17dp" />
-
-
-                            </LinearLayout>
 
 
                         </LinearLayout>

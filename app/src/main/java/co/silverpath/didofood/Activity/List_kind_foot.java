@@ -61,7 +61,7 @@ public class List_kind_foot extends Activity {
 
     }
 
-    //متدی جهت گرفتن اطلاعات پروفایل
+
     private void getProfileData() {
 //        spLoader();
         new didofoodCategoryService(this).getkindoffood(new IApiResult<List<KindOfFood>>() {

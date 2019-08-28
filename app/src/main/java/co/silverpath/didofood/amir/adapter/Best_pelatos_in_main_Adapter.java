@@ -5,7 +5,12 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.RatingBar;
 import android.widget.TextView;
+
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.engine.DiskCacheStrategy;
+import com.bumptech.glide.request.RequestOptions;
 
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -54,19 +59,21 @@ public class Best_pelatos_in_main_Adapter extends RecyclerView.Adapter<Best_pela
 //            spAnimationUtils.ScaleViewSmall(holder.itemView, 500);
             holder.title.setText(items.get(i).getTitle());
             holder.sub_title.setText(items.get(i).getTypeDescription());
-            holder.discount.setText(items.get(i).getTitle().toString());
+            holder.rating.setText(items.get(i).getRate().toString());
 
-//            if (items.get(i).getLogoImage()!=null){
-//                Glide.with(context)
-//                        .load(items.get(i).getLogoImage().getUrl())
-//                        .apply(new RequestOptions()
+            holder.ratingBar.setRating(items.get(i).getRate().floatValue());
+
+            if (items.get(i).getLogoUrl()!=null){
+                Glide.with(context)
+                        .load(items.get(i).getLogoUrl())
+                        .apply(new RequestOptions()
 //                                .placeholder(R.drawable.pelato_dark)
 //                                .error(R.drawable.pelato_dark)
-//                                .diskCacheStrategy(DiskCacheStrategy.ALL))
-//                        .into(holder.pelato_image);
-//            }else {
+                                .diskCacheStrategy(DiskCacheStrategy.ALL))
+                        .into(holder.img_url);
+            }else {
 //                holder.pelato_image.setImageResource(R.drawable.pelato_dark);
-//            }
+            }
 
         } catch (Exception e) {
         }
@@ -85,6 +92,7 @@ public class Best_pelatos_in_main_Adapter extends RecyclerView.Adapter<Best_pela
         TextView rating;
         ImageView img_url;
         TextView title,sub_title,discount;
+        RatingBar ratingBar;
 
 
         public ViewHolder(View itemView) {
@@ -95,6 +103,7 @@ public class Best_pelatos_in_main_Adapter extends RecyclerView.Adapter<Best_pela
             title=itemView.findViewById(R.id.title);
             sub_title=itemView.findViewById(R.id.sub_title);
             discount=itemView.findViewById(R.id.discount);
+            ratingBar=itemView.findViewById(R.id.rating);
 
 
             itemView.setOnClickListener(new View.OnClickListener() {
