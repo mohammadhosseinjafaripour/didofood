@@ -68,8 +68,6 @@ public class didofoodStore {
     }
 
 
-
-
     public void get_store_types( final IApiResult<List<KindOfFoodResult>> result) {
         if (SpUtils.isNetworkAvailable(context)) {
             ServiceGenerator2 serviceGenerator2 = new ServiceGenerator2();

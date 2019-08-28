@@ -37,7 +37,6 @@
         </activity>
 
         <activity android:name=".MainActivity">
-
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -49,6 +48,7 @@
 
 
         <activity android:name=".Activity.MainActivity">
+
 
         </activity>
 
@@ -80,9 +80,6 @@
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar"
             android:windowSoftInputMode="adjustResize">
-
-
-
 
 
         </activity>
@@ -131,11 +128,7 @@
         </activity>
 
         <activity android:name=".ShopCartActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
 
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
         </activity>
 
 
@@ -143,9 +136,6 @@
             android:name=".Activity.RestaurantListMontakhab"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize">
-
-
-
 
 
         </activity>
@@ -184,7 +174,7 @@
         </activity>
 
 
-        <activity android:name=".Activity.NotificationList">
+        <activity android:name=".Activity.NotificationListActivity">
 
 
         </activity>
@@ -219,6 +209,10 @@
 
 
         </activity>
+
+
+
+
     </application>
 
 </manifest>

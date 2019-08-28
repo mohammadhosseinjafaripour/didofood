@@ -66,5 +66,46 @@ public class didfoodNotificationService {
         }
     }
 
+    public void getNotificationCount(final IApiResult<String> result) {
+        if (SpUtils.isNetworkAvailable(context)) {
+            ServiceGenerator2 serviceGenerator2 = new ServiceGenerator2();
+//            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer "+ SharedPreference.getInstance().getAccessToken());
+            ApiService2 apiService2 = serviceGenerator2.createService(ApiService2.class, token);
+
+
+            Call<String> call = apiService2.getNotificationCount();
+            call.enqueue(new Callback<String>() {
+                @Override
+                public void onResponse(Call<String> call, Response<String> response) {
+
+
+                    if (!response.isSuccessful()) {
+                        /*spToast.show("خطا در برقراری ارتباط");*/
+                        result.unableToConnection();
+                        return;
+                    }
+
+                    if (response.code() == 200) {
+                        result.onResponse(call, response, true);
+                    } else {
+                        result.onResponse(call, response, false);
+//                        spToast.show(response.body().getMessage());
+                    }
+                }
+
+                @Override
+                public void onFailure(Call<String> call, Throwable t) {
+                    Log.e("faile","fasss");
+                }
+            });
+
+
+        } else {
+            result.unableToConnection();
+            //spCustomToast.whiteToast("به اینترنت متصل نمی باشید");
+        }
+    }
+
+
 
 }

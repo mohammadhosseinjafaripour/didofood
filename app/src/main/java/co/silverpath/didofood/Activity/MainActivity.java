@@ -108,6 +108,7 @@ public class MainActivity extends AppCompatActivity {
         db = new DatabaseHelper(MainActivity.this);
 
 
+        // TODO: 28/08/2019 get data from intent
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             setContentView(R.layout.activity_main);
 

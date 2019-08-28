@@ -58,14 +58,11 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-import co.silverpath.didofood.Activity.Grid_view_kind_foot;
-import co.silverpath.didofood.Activity.List_kind_foot;
+import co.silverpath.didofood.Activity.NotificationListActivity;
 import co.silverpath.didofood.amir.adapter.Best_pelatos_in_main_Adapter;
 import co.silverpath.didofood.amir.adapter.Kind_foot_Adapter;
 import co.silverpath.didofood.amir.adapter.Kind_foot_resturan_Adapter;
-import co.silverpath.didofood.amir.adapter.OfferPelatosInMain_Adapter;
 import co.silverpath.didofood.amir.model_fake.Providers;
-import co.silverpath.didofood.amir.model_fake.ProvidersKindOfFood;
 import co.silverpath.didofood.amir.model_fake.ProvidersKindOfFoodMainPage;
 import co.silverpath.didofood.amir.model_fake.Slider;
 import co.silverpath.didofood.api.ApiService;
@@ -76,6 +73,7 @@ import co.silverpath.didofood.api.models.result.KindOfFood;
 import co.silverpath.didofood.api.models.result.KindOfFoodResult;
 import co.silverpath.didofood.api.models.result.Store;
 import co.silverpath.didofood.api.services.IApiResult;
+import co.silverpath.didofood.api.services.didfoodNotificationService;
 import co.silverpath.didofood.api.services.didofoodCategoryService;
 import co.silverpath.didofood.api.services.didofoodStore;
 import co.silverpath.didofood.preference.SharedPreference;
@@ -103,6 +101,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     LinearLayout row_1;
 
+    TextView notification_count_tv;
 
     /*menu*/
     RelativeLayout menu;
@@ -115,6 +114,9 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     ViewPager vpPager;
 
     View secendLAyout;
+
+
+    RelativeLayout notification_rv;
     /*end menu*/
 
 
@@ -149,7 +151,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     ImageView image_slider, logo;
     HashMap<Integer, String> url_images;
     List<Slider> SliderModel = new ArrayList<>();
-    RecyclerView best_resturan_recy, Segustion_resturan_recy, new_resturan_recy, kind_food_resturan_recy,kind_resuran_resturan_recy;
+    RecyclerView best_resturan_recy, Segustion_resturan_recy, new_resturan_recy, kind_food_resturan_recy, kind_resuran_resturan_recy;
     Best_pelatos_in_main_Adapter best_Providers_in_main_adapter;
     Best_pelatos_in_main_Adapter new_pelatos_in_main_adapter;
     Kind_foot_resturan_Adapter kind_foot_resturan_Adapter;
@@ -191,40 +193,18 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         setContentView(R.layout.activity_main2);
         //all method should be in this void
         first();
+        GetVrProviders();
 
 
     }
 
     public void viewPagerSetup() {
         vpPager = findViewById(R.id.viewpager_main);
-        List<PagerModel> pagerModels = new ArrayList<>();
-        pagerModels.add(new PagerModel("https://i.ibb.co/TT8ThbJ/burger.png", "فست فود دلیشتز 1", "فست فود", "4.5", "4.5"));
-        pagerModels.add(new PagerModel("https://i.ibb.co/TT8ThbJ/burger.png", "فست فود دلیشتز 1", "فست فود", "4.5", "4.5"));
-        pagerModels.add(new PagerModel("https://i.ibb.co/TT8ThbJ/burger.png", "فست فود دلیشتز 1", "فست فود", "4.5", "4.5"));
-        MyPagerAdapter adapterViewPager = new MyPagerAdapter(getSupportFragmentManager());
-
-        List<Fragment> fragments = new ArrayList<>();
-        //load data for each item of viewpager (content)
-        for (int i = 0; i < pagerModels.size(); i++) {
-            Bundle args = new Bundle();
-            args.putString("img_url", pagerModels.get(i).img_url);
-            args.putString("title", pagerModels.get(i).title);
-            args.putString("sub_title", pagerModels.get(i).sub_title);
-            args.putString("rate", pagerModels.get(i).rate);
-            args.putString("star", pagerModels.get(i).star);
-            fragments.add(0, FoodFragment.newInstance(pagerModels.get(i)));
-
-
-            adapterViewPager.pushData(fragments);
-            adapterViewPager.notifyDataSetChanged();
-        }
 
         int pagerPadding = 80;
         vpPager.setClipToPadding(false);
         vpPager.setPadding(pagerPadding, 0, pagerPadding, 0);
         vpPager.setPageMargin(30);
-        vpPager.setAdapter(adapterViewPager);
-        vpPager.setCurrentItem(adapterViewPager.getCount());
 
 
         vpPager.setOnPageChangeListener(new ViewPager.OnPageChangeListener() {
@@ -291,6 +271,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
 
         menu_icon = findViewById(R.id.menu_icon);
+        notification_count_tv = findViewById(R.id.notification_count);
 
         shop_cart = findViewById(R.id.shop_cart);
 
@@ -302,6 +283,8 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
         close_btn = findViewById(R.id.close_btn);
         row_1 = findViewById(R.id.row_1);
+
+        notification_rv = findViewById(R.id.notification_rv);
 
 
         close_btn.setOnClickListener(v -> {
@@ -317,6 +300,11 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             }
         });
 
+
+        notification_rv.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, NotificationListActivity.class);
+            startActivity(intent);
+        });
 
 
         /*end menu*/
@@ -925,8 +913,8 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                         }
                     }
 
-                    for(int i=0;i<title.size();i++) {
-                        KindOfFoodList.add(new ProvidersKindOfFoodMainPage(""+i, ""+title.get(i),url.get(i)));
+                    for (int i = 0; i < title.size(); i++) {
+                        KindOfFoodList.add(new ProvidersKindOfFoodMainPage("" + i, "" + title.get(i), url.get(i)));
                     }
 
 //
@@ -963,8 +951,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             public void onResponse(Call<List<KindOfFoodResult>> call, Response<List<KindOfFoodResult>> response, boolean Successfull) {
                 if (Successfull) {
 //                    spLoader.dismiss();
-
-
 
 
                     Log.i("getDocsCategoriesList", "yes");
@@ -1145,7 +1131,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         Segustion_resturan_recy = findViewById(R.id.offer_pelato_recy);
         new_resturan_recy = findViewById(R.id.new_resturan_recy);
         kind_food_resturan_recy = findViewById(R.id.kind_foot_recy);
-        kind_resuran_resturan_recy= findViewById(R.id.kind_store_recy);
+        kind_resuran_resturan_recy = findViewById(R.id.kind_store_recy);
 
         best_resturan_recy.setLayoutManager(new LinearLayoutManager(MainActivity.this, LinearLayoutManager.HORIZONTAL, false));
         Segustion_resturan_recy.setLayoutManager(new LinearLayoutManager(MainActivity.this, LinearLayoutManager.HORIZONTAL, false));
@@ -1260,6 +1246,75 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                     best_resturan_recy.setVisibility(View.VISIBLE);
                     best_resturan_recy.setAdapter(best_Providers_in_main_adapter = new Best_pelatos_in_main_Adapter(stores, MainActivity.this));
                     best_resturan_recy.scrollToPosition(stores.size() - 1);
+
+                } else {
+                    Log.i("delete_user_avatar", "no1");
+                }
+
+            }
+
+            @Override
+            public void onFailure() {
+//                spLoader.dismiss();
+
+                Log.i("delete_user_avatar", "no2");
+            }
+
+            @Override
+            public void unableToConnection() {
+//                spLoader.dismiss();
+
+                Log.i("delete_user_avatar", "no3");
+            }
+        });
+
+    }
+
+    void GetVrProviders() {
+
+        RequestGetStoreList requestGetStoreList = new RequestGetStoreList();
+        requestGetStoreList.setGroupCode("vr");
+        requestGetStoreList.setPageSize(10);
+        requestGetStoreList.setPageNumber(1);
+
+        new didofoodStore(this).get_store_list(requestGetStoreList, new IApiResult<GetStoreListResult>() {
+            @Override
+            public void onResponse(Call<GetStoreListResult> call, Response<GetStoreListResult> response, boolean Successfull) {
+                if (Successfull) {
+
+                    GetStoreListResult body = response.body();
+                    List<Store> stores = body.getStores();
+                    List<PagerModel> pagerModels = new ArrayList<>();
+                    for (int i = 0; i < stores.size(); i++) {
+
+                        pagerModels.add(new PagerModel(stores.get(i).getLogoUrl(),
+                                stores.get(i).getTitle(),
+                                stores.get(i).getTypeDescription(),
+                                String.valueOf(stores.get(i).getRate()), String.valueOf(stores.get(i).getRate())));
+
+                    }
+                    MyPagerAdapter adapterViewPager = new MyPagerAdapter(getSupportFragmentManager());
+
+                    List<Fragment> fragments = new ArrayList<>();
+                    //load data for each item of viewpager (content)
+                    for (int i = 0; i < pagerModels.size(); i++) {
+                        Bundle args = new Bundle();
+                        args.putString("img_url", pagerModels.get(i).img_url);
+                        args.putString("title", pagerModels.get(i).title);
+                        args.putString("sub_title", pagerModels.get(i).sub_title);
+                        args.putString("rate", pagerModels.get(i).rate);
+                        args.putString("star", pagerModels.get(i).star);
+                        fragments.add(0, FoodFragment.newInstance(pagerModels.get(i)));
+
+
+                        adapterViewPager.pushData(fragments);
+                        adapterViewPager.notifyDataSetChanged();
+                    }
+                    vpPager.setAdapter(adapterViewPager);
+                    vpPager.setCurrentItem(adapterViewPager.getCount());
+
+
+                    // best_resturan_recy.scrollToPosition(stores.size() - 1);
 
                 } else {
                     Log.i("delete_user_avatar", "no1");
@@ -1765,6 +1820,46 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
         NetworkInfo activeNetworkInfo = connectivityManager.getActiveNetworkInfo();
         return activeNetworkInfo != null && activeNetworkInfo.isConnected();
+    }
+
+
+    private void getNotificationCount() {
+//        spLoader();
+        try {
+
+            new didfoodNotificationService(this).getNotificationCount(new IApiResult<String>() {
+                @Override
+                public void onResponse(Call<String> call, Response<String> response, boolean Successfull) {
+                    if (Successfull) {
+//                    spLoader.dismiss();
+
+
+                        Log.i("getDocsCategoriesList", "yes");
+                        String notification_count = response.body();
+                        notification_count_tv.setText(notification_count + "");
+
+                    } else {
+                        Log.i("getDocsCategoriesList", "no1");
+//                    spLoader.dismiss();
+                    }
+                }
+
+                @Override
+                public void onFailure() {
+//                spLoader.dismiss();
+                    Log.i("getDocsCategoriesList", "no2");
+                }
+
+                @Override
+                public void unableToConnection() {
+//                spLoader.dismiss();
+                    Log.i("getDocsCategoriesList", "no3");
+
+                }
+            });
+        } catch (Exception e) {
+
+        }
     }
 
 

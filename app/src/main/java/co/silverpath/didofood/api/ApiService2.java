@@ -42,6 +42,9 @@ public interface ApiService2 {
     @GET("Notification/get_user_notification/{page_number}/{page_size}")
     Call<NotificationList> getNotification(@Path("page_number") int page_number, @Path("page_size") int page_size);
 
+    @GET("Notification/has_new_notification")
+    Call<String> getNotificationCount();
+
 
     //    آپدیت اطلاعات کاربر
     @PUT("Customers/update_customer_profile")
