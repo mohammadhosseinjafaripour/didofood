@@ -81,6 +81,7 @@
 
 
                 <TextView
+                    android:textAppearance="@style/TextAppearance.Bold"
                     android:id="@+id/price"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -104,6 +105,7 @@
 
 
                 <TextView
+                    android:textAppearance="@style/TextAppearance.Bold"
                     android:id="@+id/title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -112,6 +114,7 @@
                     android:textSize="17dp" />
 
                 <TextView
+                    android:textAppearance="@style/TextAppearance.Medium"
                     android:id="@+id/sub_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

@@ -1,5 +1,6 @@
 package co.silverpath.didofood;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.view.MotionEvent;
 import android.view.View;
@@ -14,6 +15,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 import androidx.core.content.ContextCompat;
+import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper;
 
 import com.psoffritti.slidingpanel.SlidingPanel;
 
@@ -38,7 +40,10 @@ public class MenuActivity extends AppCompatActivity {
     ImageView icon_home, icon_360, icon_category;
     LinearLayout linear_category, linear_home, linear_360;
 
-
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(CalligraphyContextWrapper.wrap(newBase));
+    }
 
     /*list*/
 

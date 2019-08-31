@@ -46,6 +46,7 @@
 
 
             <TextView
+                android:textAppearance="@style/TextAppearance.Heavy"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
@@ -66,6 +67,7 @@
 
 
                 <TextView
+                    android:textAppearance="@style/TextAppearance.Bold"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="top"
@@ -122,6 +124,8 @@
                 android:orientation="horizontal">
 
                 <Button
+                    android:textAppearance="@style/TextAppearance.Bold"
+
                     android:id="@+id/comments"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -131,6 +135,8 @@
                     android:textColor="#80000000" />
 
                 <Button
+                    android:textAppearance="@style/TextAppearance.Bold"
+
                     android:id="@+id/information"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -140,6 +146,7 @@
                     android:textColor="#80000000" />
 
                 <Button
+                    android:textAppearance="@style/TextAppearance.Bold"
                     android:id="@+id/tables"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -204,6 +211,7 @@
 
 
                         <TextView
+                            android:textAppearance="@style/TextAppearance.Medium"
                             android:id="@+id/dayofyear"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
@@ -235,6 +243,8 @@
             </androidx.cardview.widget.CardView>
 
             <TextView
+                android:textAppearance="@style/TextAppearance.Bold"
+
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="right"
@@ -278,6 +288,7 @@
             </androidx.cardview.widget.CardView>
 
             <TextView
+                android:textAppearance="@style/TextAppearance.Bold"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="right"
@@ -334,6 +345,7 @@
             </androidx.cardview.widget.CardView>
 
             <Button
+                android:textAppearance="@style/TextAppearance.Bold"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="20dp"

@@ -62,7 +62,9 @@ import co.silverpath.didofood.Activity.NotificationListActivity;
 import co.silverpath.didofood.amir.adapter.Best_pelatos_in_main_Adapter;
 import co.silverpath.didofood.amir.adapter.Kind_foot_Adapter;
 import co.silverpath.didofood.amir.adapter.Kind_foot_resturan_Adapter;
+import co.silverpath.didofood.amir.adapter.Kind_resturan_Adapter;
 import co.silverpath.didofood.amir.model_fake.Providers;
+import co.silverpath.didofood.amir.model_fake.ProvidersKindOfFood;
 import co.silverpath.didofood.amir.model_fake.ProvidersKindOfFoodMainPage;
 import co.silverpath.didofood.amir.model_fake.Slider;
 import co.silverpath.didofood.api.ApiService;
@@ -169,7 +171,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     CarouselView carouselView;
 
-
+    List<ProvidersKindOfFood> kindOfFoodListResturans= new ArrayList<>();;
     ///
 
 
@@ -541,8 +543,8 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 //                }
 
             GetImagesSlider();
-            GetKindOfStore();
             GetKindOfResturan();
+            GetKindOfStore();
 
 
             GetBestProviders();
@@ -955,24 +957,34 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
                     Log.i("getDocsCategoriesList", "yes");
                     List<KindOfFoodResult> kindOfFoods = response.body();
+
+
                     // prepared arraylist and passed it to the Adapter class
                     ArrayList<String> title = new ArrayList<>();
-                    ArrayList<String> url = new ArrayList<>();
-//                    for (int i = 0; i < kindOfFoods.size(); i++) {
-//                        if (kindOfFoods.get(i).getIconUrl().length() != 0) {
-//                            title.add(kindOfFoods.get(i).getTitle());
-//                            url.add(kindOfFoods.get(i).getIconUrl());
-//                        }
-//                    }
-//
-//                    for(int i=0;i<title.size();i++) {
-//                        KindOfFoodList.add(new ProvidersKindOfFoodMainPage(""+i, ""+title.get(i),url.get(i)));
-//                    }
+                    ArrayList<Integer> id = new ArrayList<>();
+                    ArrayList<Integer> uri = new ArrayList<>();
+                    for (int i = 0; i < kindOfFoods.size(); i++) {
+                        if (kindOfFoods.get(i).getTitle().length() != 0) {
+                            title.add(kindOfFoods.get(i).getTitle());
+                            id.add(kindOfFoods.get(i).getId());
+                            uri.add(R.drawable.ic_cube);
+                        }
+                    }
 
 //
-                    kind_resuran_resturan_recy.setAdapter(kind_foot_resturan_Adapter = new Kind_foot_resturan_Adapter(KindOfFoodList, MainActivity.this));
+                    for (int i = 0; i < title.size(); i++) {
+                        ProvidersKindOfFood providersKindOfFood = new ProvidersKindOfFood("" + i, "" + title.get(i), uri.get(i));
+                        kindOfFoodListResturans.add(providersKindOfFood);
+                    }
+//
+                    kind_resuran_resturan_recy.setAdapter(kind_foot_resturan_Adapter = new Kind_foot_resturan_Adapter(kindOfFoodListResturans, MainActivity.this));
 
                     kind_resuran_resturan_recy.scrollToPosition(DiscountProviders.size() - 1);
+
+
+
+
+
 
 
                 } else {

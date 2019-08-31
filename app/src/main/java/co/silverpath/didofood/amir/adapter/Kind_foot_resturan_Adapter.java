@@ -16,6 +16,7 @@ import java.util.List;
 
 import androidx.recyclerview.widget.RecyclerView;
 import co.silverpath.didofood.R;
+import co.silverpath.didofood.amir.model_fake.ProvidersKindOfFood;
 import co.silverpath.didofood.amir.model_fake.ProvidersKindOfFoodMainPage;
 
 //import silverpath.ir.splibrary.spGraphic.SpAnimationUtils;
@@ -28,12 +29,12 @@ import co.silverpath.didofood.amir.model_fake.ProvidersKindOfFoodMainPage;
 public class Kind_foot_resturan_Adapter extends RecyclerView.Adapter<Kind_foot_resturan_Adapter.ViewHolder> {
 
 
-    private List<ProvidersKindOfFoodMainPage> itemsKindFood;
+    private List<ProvidersKindOfFood> itemsKindFood;
     private Context context;
 //    SpAnimationUtils spAnimationUtils;
 
 
-    public Kind_foot_resturan_Adapter(List<ProvidersKindOfFoodMainPage> items, Context context) {
+    public Kind_foot_resturan_Adapter(List<ProvidersKindOfFood> items, Context context) {
         this.itemsKindFood = items;
         this.context = context;
 //        spAnimationUtils=new SpAnimationUtils(context);

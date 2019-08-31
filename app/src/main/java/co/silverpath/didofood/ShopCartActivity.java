@@ -2,6 +2,7 @@ package co.silverpath.didofood;
 
 import android.animation.Animator;
 import android.animation.ObjectAnimator;
+import android.content.Context;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
@@ -16,12 +17,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 import co.silverpath.didofood.utils.ColorAnimator;
+import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper;
 
 public class ShopCartActivity extends AppCompatActivity {
 
     Button reserve, order;
     Boolean flag_reserve = true, flag_order = false;
     int animation_time = 200;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(CalligraphyContextWrapper.wrap(newBase));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

@@ -2,6 +2,7 @@ package co.silverpath.didofood;
 
 import android.animation.Animator;
 import android.animation.ObjectAnimator;
+import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.os.Bundle;
@@ -29,6 +30,7 @@ import ir.mirrajabi.persiancalendar.PersianCalendarView;
 import ir.mirrajabi.persiancalendar.core.PersianCalendarHandler;
 import ir.mirrajabi.persiancalendar.core.interfaces.OnMonthChangedListener;
 import ir.mirrajabi.persiancalendar.core.models.PersianDate;
+import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper;
 
 
 public class ReserveSingleActivity extends AppCompatActivity {
@@ -44,7 +46,10 @@ public class ReserveSingleActivity extends AppCompatActivity {
     String selected_user = "1";
     Animation anim;
 
-
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(CalligraphyContextWrapper.wrap(newBase));
+    }
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

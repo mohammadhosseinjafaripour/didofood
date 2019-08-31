@@ -28,6 +28,7 @@
                 android:layout_marginTop="18dp"
                 android:layout_marginBottom="15sp"
                 android:text="سفارش غذا"
+                android:textAppearance="@style/TextAppearance.Bold"
                 android:textColor="@android:color/black"
                 android:textSize="17dp" />
 
@@ -35,6 +36,7 @@
         </LinearLayout>
 
         <TextView
+            android:textAppearance="@style/TextAppearance.Bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="right"
@@ -55,6 +57,8 @@
 
 
                 <TextView
+
+                    android:textAppearance="@style/TextAppearance.Bold"
                     android:layout_width="205dp"
                     android:layout_height="40dp"
                     android:layout_alignParentRight="true"
@@ -70,6 +74,7 @@
 
 
                 <TextView
+                    android:textAppearance="@style/TextAppearance.Bold"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentLeft="true"
@@ -98,6 +103,7 @@
 
 
         <Button
+            android:textAppearance="@style/TextAppearance.Bold"
             android:layout_width="match_parent"
             android:layout_height="49dp"
             android:layout_centerInParent="true"
@@ -110,6 +116,7 @@
             android:textColor="#ffc75f" />
 
         <EditText
+            android:textAppearance="@style/TextAppearance.Medium"
             android:layout_width="match_parent"
             android:layout_height="60dp"
             android:layout_marginLeft="20dp"
@@ -126,6 +133,7 @@
 
 
         <TextView
+            android:textAppearance="@style/TextAppearance.Bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="right"
@@ -142,6 +150,7 @@
             android:layout_marginRight="20dp">
 
             <EditText
+                android:textAppearance="@style/TextAppearance.Medium"
                 android:layout_width="match_parent"
                 android:layout_height="45dp"
                 android:background="@drawable/input_border"
@@ -178,6 +187,7 @@
 
 
         <TextView
+            android:textAppearance="@style/TextAppearance.Bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="17sp"
@@ -189,6 +199,7 @@
 
 
         <TextView
+            android:textAppearance="@style/TextAppearance.Bold"
             android:layout_width="wrap_content"
             android:layout_height="30dp"
             android:layout_marginTop="10.5dp"

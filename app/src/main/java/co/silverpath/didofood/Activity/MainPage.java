@@ -140,16 +140,16 @@ public class MainPage extends Activity implements View.OnClickListener, Connecti
 //                    if (response.body().getResultCode() == 0) {
 //
 //                        DiscountProviders = response.body().getProviders();
-        KindOfFoodList.add(new ProvidersKindOfFood("5","پیتزا"));
-        KindOfFoodList.add(new ProvidersKindOfFood("5","سلامت"));
-        KindOfFoodList.add(new ProvidersKindOfFood("5","رژیمی"));
-        KindOfFoodList.add(new ProvidersKindOfFood("5","سلامت"));
+//        KindOfFoodList.add(new ProvidersKindOfFood("5","پیتزا"));
+//        KindOfFoodList.add(new ProvidersKindOfFood("5","سلامت"));
+//        KindOfFoodList.add(new ProvidersKindOfFood("5","رژیمی"));
+//        KindOfFoodList.add(new ProvidersKindOfFood("5","سلامت"));
 //                        offer_pelato_progress.setVisibility(View.GONE);
 //                        layout_empty_discout.setVisibility(View.GONE);
 //                        offer_pelato_recy.setVisibility(View.VISIBLE);
 //        kind_food_resturan_recy.setAdapter(kind_foot_adapter = new Kind_foot_Adapter(KindOfFoodList, this));
 
-        kind_food_resturan_recy.scrollToPosition(DiscountProviders.size() - 1);
+//        kind_food_resturan_recy.scrollToPosition(DiscountProviders.size() - 1);
 //
 //
 //                        if (DiscountProviders == null || DiscountProviders.size() == 0) {

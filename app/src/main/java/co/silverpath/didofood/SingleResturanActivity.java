@@ -7,6 +7,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.LinearSmoothScroller;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.content.Context;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.os.Handler;
@@ -26,6 +27,7 @@ import java.util.HashMap;
 import java.util.List;
 
 import co.silverpath.didofood.sideModel;
+import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper;
 
 public class SingleResturanActivity extends AppCompatActivity {
 
@@ -37,6 +39,10 @@ public class SingleResturanActivity extends AppCompatActivity {
     HashMap<Integer, String> hash = new HashMap<>();
     List<sideModel> sideModels;
 
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(CalligraphyContextWrapper.wrap(newBase));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

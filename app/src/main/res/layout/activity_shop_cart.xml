@@ -22,6 +22,7 @@
             android:orientation="vertical">
 
             <TextView
+                android:textAppearance="@style/TextAppearance.Bold"
                 android:id="@+id/title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -47,6 +48,7 @@
 
 
             <Button
+                android:textAppearance="@style/TextAppearance.Bold"
                 android:id="@+id/order"
                 android:layout_width="wrap_content"
                 android:layout_height="36dp"
@@ -56,6 +58,7 @@
                 android:textColor="#80000000" />
 
             <Button
+                android:textAppearance="@style/TextAppearance.Bold"
                 android:id="@+id/reserve"
                 android:layout_width="wrap_content"
                 android:layout_height="36dp"
@@ -127,6 +130,7 @@
 
 
         <TextView
+            android:textAppearance="@style/TextAppearance.Bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
@@ -138,6 +142,7 @@
 
 
         <TextView
+            android:textAppearance="@style/TextAppearance.Bold"
             android:layout_width="wrap_content"
             android:layout_height="30dp"
             android:layout_alignParentRight="true"

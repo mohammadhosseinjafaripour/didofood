@@ -7,9 +7,13 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.RatingBar;
 import android.widget.TextView;
 
 
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.engine.DiskCacheStrategy;
+import com.bumptech.glide.request.RequestOptions;
 
 import java.util.List;
 
@@ -61,6 +65,22 @@ public class AdapterListRestaurantMontakhab extends RecyclerView.Adapter<Adapter
         holder.description.setText(itemText.getAddress());
 
 
+        holder.rateOfResturan.setText(items.get(position).getRating().toString());
+
+        holder.rating.setRating(items.get(position).getRating().floatValue());
+
+        if (items.get(position).getLogoUrl()!=null){
+            Glide.with(context)
+                    .load(items.get(position).getLogoUrl())
+                    .apply(new RequestOptions()
+//                                .placeholder(R.drawable.pelato_dark)
+//                                .error(R.drawable.pelato_dark)
+                            .diskCacheStrategy(DiskCacheStrategy.ALL))
+                    .into(holder.image);
+        }else {
+//                holder.pelato_image.setImageResource(R.drawable.pelato_dark);
+        }
+
 
 
 
@@ -102,6 +122,8 @@ public class AdapterListRestaurantMontakhab extends RecyclerView.Adapter<Adapter
         protected TextView rateOfResturan;
         protected ImageView picOfrestoran;
         protected ImageView favorateButten;
+        protected ImageView image;
+        protected RatingBar rating;
 
         public ViewHolder(final View itemView) {
             super(itemView);
@@ -109,6 +131,8 @@ public class AdapterListRestaurantMontakhab extends RecyclerView.Adapter<Adapter
             description = (TextView) itemView.findViewById(R.id.description);
             rateOfResturan = (TextView) itemView.findViewById(R.id.rateOfResturan);
             favorateButten =  itemView.findViewById(R.id.favorateButten);
+            image =  itemView.findViewById(R.id.image);
+            rating =  itemView.findViewById(R.id.rating);
 
 
 

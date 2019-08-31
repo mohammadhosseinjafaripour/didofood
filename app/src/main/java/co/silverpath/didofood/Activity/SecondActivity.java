@@ -1,5 +1,6 @@
 package co.silverpath.didofood.Activity;
 
+import android.content.Context;
 import android.content.IntentFilter;
 import android.graphics.Color;
 import android.net.ConnectivityManager;
@@ -12,9 +13,16 @@ import androidx.appcompat.app.AppCompatActivity;
 import co.silverpath.didofood.R;
 import co.silverpath.didofood.App;
 import co.silverpath.didofood.utils.ConnectivityReceiver;
+import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper;
 
 public class SecondActivity extends AppCompatActivity
         implements ConnectivityReceiver.ConnectivityReceiverListener {
+
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(CalligraphyContextWrapper.wrap(newBase));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

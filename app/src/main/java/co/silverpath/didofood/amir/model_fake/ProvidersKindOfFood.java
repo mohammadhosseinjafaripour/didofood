@@ -15,10 +15,23 @@ public class ProvidersKindOfFood {
     @Expose
     private String title;
 
+    @SerializedName("picture")
+    @Expose
+    private Integer picture;
 
-    public ProvidersKindOfFood(String id, String title) {
+    public ProvidersKindOfFood(String id, String title,Integer picture) {
         this.id = id;
         this.title = title;
+        this.picture = picture;
+    }
+
+
+    public Integer getPicture() {
+        return picture;
+    }
+
+    public void setPicture(Integer picture) {
+        this.picture = picture;
     }
 
     public String getId() {

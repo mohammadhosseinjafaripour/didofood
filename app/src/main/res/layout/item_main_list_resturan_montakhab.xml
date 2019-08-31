@@ -105,12 +105,8 @@
               android:layout_height="48dp">
 
 
-            <com.joooonho.SelectableRoundedImageView
-                app:sriv_right_top_corner_radius="8dp"
-                app:sriv_right_bottom_corner_radius="8dp"
-                app:sriv_left_top_corner_radius="8dp"
-                app:sriv_left_bottom_corner_radius="8dp"
-                android:id="@+id/pelato_image"
+            <ImageView
+                android:id="@+id/image"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"/>
 
