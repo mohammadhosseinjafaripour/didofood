@@ -10,7 +10,8 @@ import co.silverpath.didofood.api.models.request.IncreaseCustomerCreditRequest;
 import co.silverpath.didofood.api.models.request.InsertUserAvatarRequest;
 import co.silverpath.didofood.api.models.request.RemoveFavoriteStoreRequest;
 import co.silverpath.didofood.api.models.request.RequestGetStoreList;
-import co.silverpath.didofood.api.models.request.StateFavoriteStoreRequest;
+import co.silverpath.didofood.api.models.request.RequestgetAdsBannersSlider;
+
 import co.silverpath.didofood.api.models.request.UpdateCustomerAddressRequest;
 import co.silverpath.didofood.api.models.result.FavoriteStoresResult;
 import co.silverpath.didofood.api.models.result.GetCustomerAddressesResult;
@@ -20,6 +21,7 @@ import co.silverpath.didofood.api.models.result.IncreaseCustomerCreditResult;
 import co.silverpath.didofood.api.models.result.KindOfFood;
 import co.silverpath.didofood.api.models.result.NotificationList;
 import co.silverpath.didofood.api.models.result.KindOfFoodResult;
+import co.silverpath.didofood.api.models.result.getAdsBannersSliderResult;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.DELETE;
@@ -108,4 +110,9 @@ public interface ApiService2 {
     //گرفتن انواع دسته بندی
     @GET("Stores/get_store_types")
     Call<List<KindOfFoodResult>> get_store_types();
+
+
+    //گرفتن انواع اسلایدر
+    @GET("AdsBanners/get_ads_banners")
+    Call<List<getAdsBannersSliderResult>> get_ads_banners(@Body RequestgetAdsBannersSlider  requestgetAdsBannersSlider);
 }

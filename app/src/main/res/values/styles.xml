@@ -23,9 +23,6 @@
     </style>
 
 
-
-
-
     <style name="TextAppearance.Bold" parent="android:TextAppearance">
         <!-- Custom Attr-->
         <item name="fontPath">font/Bold.ttf</item>
@@ -104,5 +101,9 @@
         <item name="android:windowMinWidthMinor">100%</item>
     </style>
 
+
+    <style name="SplashTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@drawable/background__splash</item>
+    </style>
 
 </resources>

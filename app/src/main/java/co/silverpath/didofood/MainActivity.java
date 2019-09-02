@@ -530,6 +530,10 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         Change_Status_Bar_Color();
         SetupMenu();
 
+///
+        SharedPreference.getInstance().setIsLogin(true);
+        SharedPreference.getInstance().setAccessToken("CfDJ8NAy-byZrwtDq1PynHIUclx70kPkSKxLw3Cjp310pL3baHKeze2bxkvR_8IH3Nlwkw5fospqPgi8SZvpYHunzT7JDxJ5W-efy1yGPq5jqTKo8NpMSRVo8B4zGB8GziNC2_FvbS3Scjsn8DXpZg3bzf6-QbAefc3mTEGvwkQEWEmOcn_XNiVLnA4hAEYIGQtlI8keqgXGdOGDdJz1uIeTMg8uf3aLKtMTZRbHg4njrbuIdjGhvWJej-tA46v7gD7DodotyBjMIv9cO-kiYKpFTa8bBj4stCcqTyNGcUhPXw4C5_ZuPZ1mJ38o7YteLOnhdDEoEEiZcG7ygkWY6HF8YYaRFLvZ4HDnbhnlNe0vW25eRUnMYRQEPuwyrLrlyTCEQeQWNX8giso3Bqrlt5XRcpUzte-ekPS_rJZtdnRt6AQ0yxNU02D7EyBjbvRQ_NlutLt5AQqF0VS_raZobt2hb9AUqguSBbDDrpn85w8dlzkkPaP9WDBPSTj5siGQCHGM6cT1lfM8iYCDvajoGJVnptdDOm2_gS2dKd2DuBOWQ4Bp7STAiWE5eyBO6zEcwjSNOHLOvV00JKxqzmgeaYjd4ik_-KlII7TerUYzDR9GWP3JiY7fT2tR955ArJzSC6RbBRLmoYODafWAT2i23lEw-ZX0AuDKqcrs5HjUMvt2oCk5ryV0PYz8rfipI_zJTVLJuA");
+
 
         if (isNetworkAvailable()) {
 

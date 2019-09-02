@@ -4,7 +4,7 @@ package co.silverpath.didofood.api.models.request;
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
-public class RemoveFavoriteStoreRequest {
+public class  RemoveFavoriteStoreRequest {
 
     @SerializedName("store_id")
     @Expose

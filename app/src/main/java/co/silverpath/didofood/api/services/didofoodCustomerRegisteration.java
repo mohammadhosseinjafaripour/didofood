@@ -8,6 +8,7 @@ import co.silverpath.didofood.api.ServiceGenerator2;
 import co.silverpath.didofood.api.models.request.RequestSendActivation;
 import co.silverpath.didofood.api.models.request.RequestsendActivationCode;
 import co.silverpath.didofood.api.models.result.GetCustomerProfileInfoResult;
+import co.silverpath.didofood.preference.SharedPreference;
 import co.silverpath.didofood.utils.SpUtils;
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -16,8 +17,7 @@ import retrofit2.Response;
 public class didofoodCustomerRegisteration {
 
 
-    String token="Bearer " + "CfDJ8CwmABuyw7xPvItSPdFQDkj0fWJy45-yfUld3sfTYuH76WfvXDqwMN6cPjwKiP07IU98iLwK5RxJEe2l6cP-yEK0RmEK5FWRQFPZyTMDE443hP9nq6wzNCIgH8__ceHh_QVN4eLef7FIF3MQTXIjtWvc8hWXfSwB8JcIB3h7oqiinhrme2ut-sUyJkdSqb1PtyeAvKic5yN7GtpPJUoPg10a0vSubUGSY0663hikpCzBwgwoKUPJ32MZO0Gel_sFPlLIyTWiOUVWkfJMwNhj9J__9Vs7Cw1u5iRehBcppsn6ATHTCJpsgUtkC0qdC9OgDzbPRHYz7q1AnV27RJawQmsArzpZ2YD-LPT4-9HyqEFlfxGoV0L0ah-vDP5SrqjeCk_1nRVrKngUqc1w0_5VXKAKYfvPzRXrneUihNvsoOTlFBRqEUH1Y9HKBAtGdsQCs5j4N1ppqdbWmC1LmyePYABZU49InfGOM975zDSgM5kzCvpIkB640khYeurccsWaleWaobb_KyEnTR-PtGu2GbHqe99ujK-zT77E6YrQ2VlRbWrDJvM39ox_QLo8u4Lowq9-0q5XfvyOnxnw_e9PfmoXYrwqCoFHiCHO-ZaQCowc4_fHYTbcF5jXWaWpURaC2bLN7jXajNpwFUuruKY2lIw3XzCp1HFCctlxM0UGt3Vq7hNE6CcWe-POqfNMV1YWSg";
-
+    String token = "bearer "+ SharedPreference.getInstance().getAccessToken();
     private Context context;
 
 
