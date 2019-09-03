@@ -1,34 +1,1356 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    tools:context=".SingleResturanActivity">
+    android:layout_height="match_parent">
 
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/collapsing_toolbar_appbarlayout"
+        android:layout_width="match_parent"
+        android:layout_height="800dp">
+
+        <!--  app:contentScrim : The Toolbar color when the
+              collapsing toolbar is collapsed. -->
+        <com.google.android.material.appbar.CollapsingToolbarLayout
+            android:id="@+id/collapsing_toolbar_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+            app:contentScrim="@android:color/white"
+            app:layout_scrollFlags="scroll|exitUntilCollapsed">
+
+
+            <RelativeLayout
+                android:id="@+id/lin_fake"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                app:layout_collapseMode="parallax">
+
+                <pl.rjuszczyk.panorama.viewer.PanoramaGLSurfaceView
+                    android:id="@+id/panorama"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    app:gyroscopeEnabled="true" />
+
+
+                <android.opengl.GLSurfaceView
+                    android:id="@+id/glSurfaceView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone" />
+
+
+                <View
+                    android:id="@+id/fake_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_alignParentBottom="true" />
+
+                <RelativeLayout
+                    android:id="@+id/relative_order"
+                    android:layout_width="match_parent"
+                    android:layout_height="300dp"
+                    android:layout_above="@id/fake_view"
+                    android:background="@drawable/card_corner">
+
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/view2"
+                        android:layout_width="91dp"
+                        android:layout_height="91dp"
+                        android:layout_alignParentRight="true"
+                        android:layout_marginTop="15dp"
+                        android:layout_marginRight="20dp"
+                        android:elevation="12dp"
+                        android:innerRadius="0dp"
+                        android:shape="ring"
+                        android:thicknessRatio="1.9"
+                        app:cardCornerRadius="60dp"
+                        app:cardElevation="0dp">
+
+                        <ImageView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_burger" />
+
+                    </androidx.cardview.widget.CardView>
+
+
+                    <TextView
+
+                        android:id="@+id/res_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="30dp"
+                        android:layout_marginRight="20dp"
+                        android:layout_toLeftOf="@id/view2"
+                        android:gravity="center"
+                        android:text="رستوران ملک"
+                        android:textAppearance="@style/TextAppearance.Heavy"
+                        android:textColor="@android:color/black"
+                        android:textSize="25sp"
+                        android:textStyle="bold" />
+
+
+                    <LinearLayout
+                        android:id="@+id/fake_linear"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/res_title"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="top"
+                            android:layout_marginRight="5dp"
+                            android:layout_weight="0.2"
+                            android:gravity="right"
+                            android:text="4.0"
+                            android:textAppearance="@style/TextAppearance.Bold"
+                            android:textColor="@android:color/black" />
+
+                        <RatingBar
+                            android:id="@+id/rating"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:isIndicator="true"
+                            android:max="5"
+                            android:progressBackgroundTint="#33000000"
+                            android:progressTint="#ffbc40"
+                            android:rating="4"
+                            android:scaleX=".4"
+                            android:scaleY=".4"
+                            android:stepSize="0.5"
+                            android:transformPivotX="0dp"
+                            android:transformPivotY="0dp" />
+                    </LinearLayout>
+
+
+                    <TextView
+                        android:id="@+id/content"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/fake_linear"
+                        android:layout_marginLeft="20dp"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginRight="20dp"
+                        android:gravity="right"
+                        android:lineSpacingExtra="5sp"
+                        android:text="مطالعه ی مغز انسان در حالت سکوت روان در مراقبه، از مزایای این رشته در کنترل توجه و احساسات حمایت میکند.
+ این تحقیق توسط دانشگاه لااگاناانجام شده است، در همکاری با دانشگاه  کاستلو، موسسه ماکس "
+                        android:textAppearance="@style/TextAppearance.Regular"
+                        android:textColor="#000000" />
+
+                    <TextView
+                        android:id="@+id/price_to_send"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/content"
+                        android:layout_marginLeft="20dp"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginRight="20dp"
+                        android:gravity="right"
+                        android:text="هزینه ارسال : ۵۰۰۰,۰۰۰,۰۰ تومان"
+                        android:textAppearance="@style/TextAppearance.Regular"
+                        android:textColor="#ffab41"
+                        android:textSize="16dp" />
+
+
+                </RelativeLayout>
+
+            </RelativeLayout>
+
+
+            <androidx.appcompat.widget.Toolbar
+                android:id="@+id/collapsing_toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                android:background="@android:color/transparent"
+                app:layout_collapseMode="pin">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="65dp"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/back"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_alignParentRight="true"
+                        android:layout_centerVertical="true"
+                        android:layout_gravity="right"
+                        android:layout_marginRight="10dp"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_back" />
+
+
+                    <ImageView
+                        android:id="@+id/threedot"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_alignParentLeft="true"
+                        android:layout_centerVertical="true"
+                        android:src="@drawable/ic_threedot"
+                        android:tint="@android:color/black" />
+
+
+                    <ImageView
+                        android:id="@+id/like"
+                        android:layout_width="30dp"
+                        android:layout_height="40dp"
+                        android:layout_alignParentLeft="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginLeft="55dp"
+                        android:layout_toRightOf="@id/threedot"
+                        android:src="@drawable/ic_like" />
+
+                </RelativeLayout>
+
+            </androidx.appcompat.widget.Toolbar>
+
+
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
+
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="-30dp"
+        android:elevation="5dp"
+        android:fillViewport="true"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+
+            <!--reserve-->
+            <LinearLayout
+                android:id="@+id/reserve_linear"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginRight="10dp"
+                    android:orientation="horizontal">
+
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/box"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/comments"
+
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.33"
+                            android:background="@drawable/circle_btn_reserve_gray"
+                            android:text="نظرات"
+                            android:textAppearance="@style/TextAppearance.Bold"
+                            android:textColor="#80000000" />
+
+                        <Button
+                            android:id="@+id/information"
+
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.33"
+                            android:background="@drawable/circle_btn_reserve_gray"
+                            android:text="اطلاعات"
+                            android:textAppearance="@style/TextAppearance.Bold"
+                            android:textColor="#80000000" />
+
+                        <Button
+                            android:id="@+id/tables"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.33"
+                            android:background="@drawable/circle_btn_reserve"
+                            android:gravity="center"
+                            android:text="میزها"
+                            android:textAppearance="@style/TextAppearance.Bold"
+                            android:textColor="@android:color/white" />
+
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!--section tables-->
+
+                <LinearLayout
+                    android:id="@+id/tables_linear"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="visible">
+                    <!--calendar section-->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="300dp"
+                        android:layout_marginLeft="20dp"
+                        android:layout_marginTop="26dp"
+                        android:layout_marginRight="20dp"
+                        app:cardCornerRadius="5dp"
+                        app:cardElevation="0dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="40dp"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:id="@+id/next"
+                                    android:layout_width="40dp"
+                                    android:layout_height="40dp"
+                                    android:layout_alignParentLeft="true"
+                                    android:layout_gravity="center"
+                                    android:padding="10dp"
+                                    android:src="@drawable/ic_arrow_left_white"
+                                    android:tint="@android:color/black" />
+
+
+                                <ImageView
+                                    android:id="@+id/prev"
+                                    android:layout_width="40dp"
+                                    android:layout_height="40dp"
+                                    android:layout_alignParentRight="true"
+                                    android:layout_gravity="center"
+                                    android:padding="10dp"
+                                    android:src="@drawable/ic_arrow_right" />
+
+
+                                <TextView
+                                    android:id="@+id/dayofyear"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:layout_marginLeft="40dp"
+                                    android:layout_marginRight="40dp"
+                                    android:gravity="center"
+                                    android:text="اسفند 98"
+                                    android:textAppearance="@style/TextAppearance.Medium" />
+
+                            </RelativeLayout>
+
+
+                            <ir.mirrajabi.persiancalendar.PersianCalendarView
+                                android:id="@+id/persian_calendar"
+                                android:layout_width="match_parent"
+                                android:layout_height="300dp"
+                                app:pcv_colorBackground="#00FFFFFF"
+                                app:pcv_colorDayName="#000000"
+                                app:pcv_colorHoliday="#e87272"
+                                app:pcv_colorHolidaySelected="#f1f2f3"
+                                app:pcv_colorNormalDay="#000000"
+                                app:pcv_colorNormalDaySelected="#000000"
+                                app:pcv_eventUnderlineColor="#00FFFFFF"
+                                app:pcv_fontSize="20sp"
+                                app:pcv_headersFontSize="14sp"
+                                app:pcv_selectedDayBackground="@drawable/calendar" />
+
+                        </LinearLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="match_parent"
+
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="right"
+                        android:layout_marginLeft="20dp"
+                        android:layout_marginTop="15dp"
+                        android:layout_marginRight="20dp"
+                        android:text="ساعت"
+                        android:textAppearance="@style/TextAppearance.Bold"
+                        android:textColor="@android:color/black"
+                        android:textSize="18sp" />
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="106dp"
+                        android:layout_marginLeft="20dp"
+                        android:layout_marginTop="11dp"
+                        android:layout_marginRight="20dp">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+
+                            <LinearLayout
+
+                                android:layout_width="match_parent"
+                                android:layout_height="40dp"
+                                android:layout_centerVertical="true"
+                                android:background="#ffc75f"></LinearLayout>
+
+
+                            <NumberPicker
+                                android:id="@+id/number"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:theme="@style/DefaultNumberPickerTheme"></NumberPicker>
+
+
+                        </RelativeLayout>
+
+
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="right"
+                        android:layout_marginLeft="20dp"
+                        android:layout_marginTop="15dp"
+                        android:layout_marginRight="20dp"
+                        android:text="نعداد نفرات"
+                        android:textAppearance="@style/TextAppearance.Bold"
+                        android:textColor="@android:color/black"
+                        android:textSize="18sp" />
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="62dp"
+                        android:layout_marginLeft="20dp"
+                        android:layout_marginTop="11dp"
+                        android:layout_marginRight="20dp"
+                        app:cardCornerRadius="5dp">
+
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:id="@+id/decrease"
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:padding="2dp"
+                                android:src="@drawable/ic_min" />
+
+
+                            <TextView
+                                android:id="@+id/reservation_count"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="40dp"
+                                android:layout_marginRight="40dp"
+                                android:gravity="center"
+                                android:text="1 نفر" />
+
+
+                            <ImageView
+                                android:id="@+id/increase"
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:padding="2dp"
+                                android:src="@drawable/ic_add" />
+
+                        </LinearLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+                    <Button
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="20dp"
+                        android:layout_marginTop="15dp"
+                        android:layout_marginRight="20dp"
+                        android:layout_marginBottom="85dp"
+                        android:background="@drawable/circle_btn_reserve"
+                        android:text="رزرو"
+                        android:textAppearance="@style/TextAppearance.Bold"
+                        android:textColor="@android:color/white" />
+
+                </LinearLayout>
+
+                <!--end of tables section-->
+
+                <!--section information-->
+
+                <LinearLayout
+                    android:id="@+id/information_linear"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="right"
+                        android:layout_marginTop="26dp"
+                        android:layout_marginRight="20dp"
+                        android:text="نوع سفارش"
+                        android:textColor="@android:color/black"
+                        android:textSize="15sp" />
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="62dp"
+                        android:layout_marginLeft="20dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginRight="20dp"
+                        app:cardElevation="5dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="right"
+                            android:layout_marginTop="20dp"
+                            android:layout_marginRight="20dp"
+                            android:layout_marginBottom="20dp"
+                            android:text="پیتزا - ساندویچ - برگر  - فست فود مکزیکی "
+                            android:textColor="#292f54"
+                            android:textSize="15sp" />
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="right"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginRight="20dp"
+                        android:text="درباره رستوران"
+                        android:textColor="@android:color/black"
+                        android:textSize="15sp" />
+
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="20dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginRight="20dp"
+                        app:cardElevation="5dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="right"
+                            android:layout_marginLeft="20dp"
+                            android:layout_marginTop="15dp"
+                            android:layout_marginRight="20dp"
+                            android:layout_marginBottom="15dp"
+                            android:gravity="right"
+                            android:lineSpacingExtra="2dp"
+                            android:text="نجانب عباس اکبرپور  مدیر رستوران شاندیز ضمن خوش آمد گویی به شما بزرگواران و هموطنان و با آرزوی سپری کردن لحظاتی خوش در رستوران های ما و صرف غذاهای  شاندیز همراهی می کنم. اینجانب فعالیت حرفه ای خود را در زمینه رستوران داری از دوره نوجوانی و نزد پدر خود در رستوران بزرگ شاندیز آغاز نموده ام"
+                            android:textColor="#292f54"
+                            android:textSize="15sp" />
+
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="20dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginRight="20dp"
+                        app:cardElevation="5dp">
+
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:weightSum="1">
+
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="20dp"
+                                android:layout_marginTop="15dp"
+                                android:layout_marginRight="17dp"
+                                android:layout_marginBottom="15dp"
+                                android:layout_weight="0.97"
+                                android:gravity="right"
+                                android:lineSpacingExtra="2dp"
+                                android:text="سعادت آباد، شهرک غرب، کوی فراز، علامه، سردار جنگل، جنت آباد، شهران، پونک، سیمون بولیوار، ونک، شیخ بهایی، سئول"
+                                android:textColor="#292f54"
+                                android:textSize="15sp" />
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_marginTop="19dp"
+                                android:layout_marginRight="20dp"
+                                android:layout_weight="0.03"
+                                android:src="@drawable/circle_btn" />
+
+                        </LinearLayout>
+
+
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="20dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginRight="20dp"
+                        app:cardElevation="5dp">
+
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:weightSum="1">
+
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="20dp"
+                                android:layout_marginTop="15dp"
+                                android:layout_marginRight="17dp"
+                                android:layout_marginBottom="15dp"
+                                android:layout_weight="0.97"
+                                android:gravity="left"
+                                android:lineSpacingExtra="2dp"
+                                android:text="۰۹۳۹۳۰۸۷۰۴۱"
+                                android:textColor="#292f54"
+                                android:textSize="15sp" />
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_marginTop="19dp"
+                                android:layout_marginRight="20dp"
+                                android:layout_weight="0.03"
+                                android:src="@drawable/circle_btn" />
+
+                        </LinearLayout>
+
+
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="20dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginRight="20dp"
+                        app:cardElevation="5dp">
+
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:weightSum="1">
+
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="20dp"
+                                android:layout_marginTop="15dp"
+                                android:layout_marginRight="17dp"
+                                android:layout_marginBottom="15dp"
+                                android:layout_weight="0.97"
+                                android:gravity="left"
+                                android:lineSpacingExtra="2dp"
+                                android:text="mohmmadalidoost22@live.com"
+                                android:textColor="#292f54"
+                                android:textSize="15sp" />
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_marginTop="19dp"
+                                android:layout_marginRight="20dp"
+                                android:layout_weight="0.03"
+                                android:src="@drawable/circle_btn" />
+
+                        </LinearLayout>
+
+
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="right"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginRight="20dp"
+                        android:text="ساعت کاری"
+                        android:textColor="@android:color/black"
+                        android:textSize="15sp" />
+
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/month_recycler"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="85dp"></androidx.recyclerview.widget.RecyclerView>
+
+
+                </LinearLayout>
+
+                <!--end of information section-->
+
+
+                <!--section opinion-->
+                <LinearLayout
+                    android:id="@+id/opinion_linear"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="94dp"
+                        android:layout_marginLeft="20dp"
+                        android:layout_marginRight="20dp"
+                        app:cardCornerRadius="5dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="horizontal">
+
+
+                            <RelativeLayout
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="0.8"
+                                android:orientation="vertical">
+
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentBottom="true"
+                                    android:layout_marginRight="40dp"
+                                    android:layout_marginBottom="15dp"
+                                    android:text="از مجموع 343 نظر"
+                                    android:textColor="#a4a4a4"></TextView>
+
+
+                                <RatingBar
+                                    android:id="@+id/rating_main"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentRight="true"
+                                    android:layout_centerInParent="true"
+                                    android:layout_gravity="center"
+                                    android:layout_marginRight="-60dp"
+                                    android:isIndicator="true"
+                                    android:max="5"
+                                    android:maxWidth="200dp"
+                                    android:maxHeight="65dp"
+                                    android:minWidth="150dp"
+                                    android:minHeight="10dp"
+                                    android:progressBackgroundTint="#33000000"
+                                    android:progressTint="#ffbc40"
+                                    android:rating="4"
+                                    android:scaleX=".6"
+                                    android:scaleY=".6"
+                                    android:stepSize="0.5"
+                                    android:transformPivotX="0dp"
+                                    android:transformPivotY="0dp" />
+
+
+                            </RelativeLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="0.2"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:layout_marginRight="20dp"
+                                    android:gravity="center"
+                                    android:text="4.2"
+                                    android:textColor="#292f54"
+                                    android:textSize="23sp" />
+
+                            </LinearLayout>
+
+
+                        </LinearLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/opinion_RecyclerView"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="85dp"></androidx.recyclerview.widget.RecyclerView>
+
+
+                </LinearLayout>
+
+                <!--end of section opinion-->
+
+
+            </LinearLayout>
+
+
+            <!--order-->
+            <LinearLayout
+                android:id="@+id/order_linear"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="visible">
+
+                <!--fist-->
+
+
+                <!--tabs-->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/card_on_scroll"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:cardBackgroundColor="@android:color/transparent"
+                        app:cardElevation="0dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="10dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginRight="10dp"
+                            android:layout_marginBottom="10dp"
+                            android:background="@drawable/box"
+                            android:orientation="horizontal">
+
+                            <Button
+                                android:id="@+id/comments2"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="0.33"
+                                android:background="@drawable/circle_btn_reserve_gray"
+                                android:text="نظرات"
+                                android:textAppearance="@style/TextAppearance.Bold"
+                                android:textColor="#80000000" />
+
+                            <Button
+                                android:id="@+id/information2"
+
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="0.33"
+                                android:background="@drawable/circle_btn_reserve_gray"
+                                android:text="اطلاعات"
+                                android:textAppearance="@style/TextAppearance.Bold"
+                                android:textColor="#80000000" />
+
+                            <Button
+                                android:id="@+id/tables2"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="0.33"
+                                android:background="@drawable/circle_btn_reserve"
+                                android:gravity="center"
+                                android:text="منو"
+                                android:textAppearance="@style/TextAppearance.Bold"
+                                android:textColor="@android:color/white" />
+
+
+                        </LinearLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+                </LinearLayout>
+
+                <!--section tables-->
+
+                <LinearLayout
+                    android:id="@+id/menu_linear"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="visible">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal"
+                        app:layout_collapseMode="pin">
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/side"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginBottom="85dp"
+                            android:layout_weight="0.1"
+                            android:visibility="visible"></androidx.recyclerview.widget.RecyclerView>
+
+
+                        <ListView
+                            android:id="@+id/main"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="10dp"
+                            android:layout_marginRight="20dp"
+                            android:layout_marginBottom="85dp"
+                            android:layout_weight="0.8"
+                            android:animateLayoutChanges="false"
+                            android:scrollbars="none"></ListView>
+
+
+                    </LinearLayout>
+
+
+                </LinearLayout>
+
+                <!--end of tables section-->
+
+                <!--section information-->
+
+                <LinearLayout
+                    android:id="@+id/information_linear2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="right"
+                        android:layout_marginTop="26dp"
+                        android:layout_marginRight="20dp"
+                        android:text="نوع سفارش"
+                        android:textColor="@android:color/black"
+                        android:textSize="15sp" />
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="62dp"
+                        android:layout_marginLeft="20dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginRight="20dp"
+                        app:cardElevation="5dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="right"
+                            android:layout_marginTop="20dp"
+                            android:layout_marginRight="20dp"
+                            android:layout_marginBottom="20dp"
+                            android:text="پیتزا - ساندویچ - برگر  - فست فود مکزیکی "
+                            android:textColor="#292f54"
+                            android:textSize="15sp" />
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="right"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginRight="20dp"
+                        android:text="درباره رستوران"
+                        android:textColor="@android:color/black"
+                        android:textSize="15sp" />
+
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="20dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginRight="20dp"
+                        app:cardElevation="5dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="right"
+                            android:layout_marginLeft="20dp"
+                            android:layout_marginTop="15dp"
+                            android:layout_marginRight="20dp"
+                            android:layout_marginBottom="15dp"
+                            android:gravity="right"
+                            android:lineSpacingExtra="2dp"
+                            android:text="نجانب عباس اکبرپور  مدیر رستوران شاندیز ضمن خوش آمد گویی به شما بزرگواران و هموطنان و با آرزوی سپری کردن لحظاتی خوش در رستوران های ما و صرف غذاهای  شاندیز همراهی می کنم. اینجانب فعالیت حرفه ای خود را در زمینه رستوران داری از دوره نوجوانی و نزد پدر خود در رستوران بزرگ شاندیز آغاز نموده ام"
+                            android:textColor="#292f54"
+                            android:textSize="15sp" />
+
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="20dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginRight="20dp"
+                        app:cardElevation="5dp">
+
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:weightSum="1">
+
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="20dp"
+                                android:layout_marginTop="15dp"
+                                android:layout_marginRight="17dp"
+                                android:layout_marginBottom="15dp"
+                                android:layout_weight="0.97"
+                                android:gravity="right"
+                                android:lineSpacingExtra="2dp"
+                                android:text="سعادت آباد، شهرک غرب، کوی فراز، علامه، سردار جنگل، جنت آباد، شهران، پونک، سیمون بولیوار، ونک، شیخ بهایی، سئول"
+                                android:textColor="#292f54"
+                                android:textSize="15sp" />
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_marginTop="19dp"
+                                android:layout_marginRight="20dp"
+                                android:layout_weight="0.03"
+                                android:src="@drawable/circle_btn" />
+
+                        </LinearLayout>
+
+
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="20dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginRight="20dp"
+                        app:cardElevation="5dp">
+
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:weightSum="1">
+
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="20dp"
+                                android:layout_marginTop="15dp"
+                                android:layout_marginRight="17dp"
+                                android:layout_marginBottom="15dp"
+                                android:layout_weight="0.97"
+                                android:gravity="left"
+                                android:lineSpacingExtra="2dp"
+                                android:text="۰۹۳۹۳۰۸۷۰۴۱"
+                                android:textColor="#292f54"
+                                android:textSize="15sp" />
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_marginTop="19dp"
+                                android:layout_marginRight="20dp"
+                                android:layout_weight="0.03"
+                                android:src="@drawable/circle_btn" />
+
+                        </LinearLayout>
+
+
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="20dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginRight="20dp"
+                        app:cardElevation="5dp">
+
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:weightSum="1">
+
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="20dp"
+                                android:layout_marginTop="15dp"
+                                android:layout_marginRight="17dp"
+                                android:layout_marginBottom="15dp"
+                                android:layout_weight="0.97"
+                                android:gravity="left"
+                                android:lineSpacingExtra="2dp"
+                                android:text="mohmmadalidoost22@live.com"
+                                android:textColor="#292f54"
+                                android:textSize="15sp" />
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_marginTop="19dp"
+                                android:layout_marginRight="20dp"
+                                android:layout_weight="0.03"
+                                android:src="@drawable/circle_btn" />
+
+                        </LinearLayout>
+
+
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="right"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginRight="20dp"
+                        android:text="ساعت کاری"
+                        android:textColor="@android:color/black"
+                        android:textSize="15sp" />
+
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/month_recycler2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="85dp"></androidx.recyclerview.widget.RecyclerView>
+
+
+                </LinearLayout>
+
+                <!--end of information section-->
+
+
+                <!--section opinion-->
+                <LinearLayout
+                    android:id="@+id/opinion_linear2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="94dp"
+                        android:layout_marginLeft="20dp"
+                        android:layout_marginRight="20dp"
+                        app:cardCornerRadius="5dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="horizontal">
+
+
+                            <RelativeLayout
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="0.8"
+                                android:orientation="vertical">
+
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentBottom="true"
+                                    android:layout_marginRight="40dp"
+                                    android:layout_marginBottom="15dp"
+                                    android:text="از مجموع 343 نظر"
+                                    android:textColor="#a4a4a4"></TextView>
+
+
+                                <RatingBar
+                                    android:id="@+id/rating_main2"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentRight="true"
+                                    android:layout_centerInParent="true"
+                                    android:layout_gravity="center"
+                                    android:layout_marginRight="-60dp"
+                                    android:isIndicator="true"
+                                    android:max="5"
+                                    android:maxWidth="200dp"
+                                    android:maxHeight="65dp"
+                                    android:minWidth="150dp"
+                                    android:minHeight="10dp"
+                                    android:progressBackgroundTint="#33000000"
+                                    android:progressTint="#ffbc40"
+                                    android:rating="4"
+                                    android:scaleX=".6"
+                                    android:scaleY=".6"
+                                    android:stepSize="0.5"
+                                    android:transformPivotX="0dp"
+                                    android:transformPivotY="0dp" />
+
+
+                            </RelativeLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="0.2"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:layout_marginRight="20dp"
+                                    android:gravity="center"
+                                    android:text="4.2"
+                                    android:textColor="#292f54"
+                                    android:textSize="23sp" />
+
+                            </LinearLayout>
+
+
+                        </LinearLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/opinion_RecyclerView2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="85dp"></androidx.recyclerview.widget.RecyclerView>
+
+
+                </LinearLayout>
+
+                <!--end of section opinion-->
+
+
+                <!--last-->
+
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+
+    </androidx.core.widget.NestedScrollView>
 
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:elevation="15dp"
         android:orientation="horizontal">
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/side"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="0.1"
-            android:visibility="visible"></androidx.recyclerview.widget.RecyclerView>
 
-        <ListView
-            android:id="@+id/main"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="0.8"
-            android:animateLayoutChanges="false"></ListView>
+        <View
+            android:id="@+id/order_line"
+            android:layout_width="match_parent"
+            android:layout_height="1.5dp"
+            android:layout_gravity="right"
+            android:layout_marginRight="50dp"
+            android:layout_weight="0.5"
+            android:background="#292f54"
+            android:visibility="invisible" />
+
+        <View
+            android:id="@+id/reserve_line"
+            android:layout_width="match_parent"
+            android:layout_height="1.5dp"
+            android:layout_marginLeft="50dp"
+            android:layout_weight="0.5"
+            android:background="#292f54" />
+
 
     </LinearLayout>
 
+    <co.silverpath.didofood.CurvedBottomNavigationView
+        android:id="@+id/customBottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_alignParentBottom="true"
+        android:layout_gravity="bottom"
+        android:layout_marginTop="50dp"></co.silverpath.didofood.CurvedBottomNavigationView>
 
-</LinearLayout>
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/shop_cart"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_alignParentBottom="true"
+        android:layout_centerInParent="true"
+        android:layout_gravity="center|bottom"
+        android:layout_marginBottom="35dp"
+        android:elevation="12dp"
+        android:innerRadius="0dp"
+        android:shape="ring"
+        android:thicknessRatio="1.9"
+        app:cardBackgroundColor="@color/yellow"
+        app:cardCornerRadius="60dp"
+        app:cardElevation="6dp">
+
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_cart" />
+
+    </androidx.cardview.widget.CardView>
+
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
+

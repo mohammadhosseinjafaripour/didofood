@@ -9,11 +9,8 @@ import io.github.inflationx.calligraphy3.CalligraphyInterceptor;
 import io.github.inflationx.viewpump.ViewPump;
 
 /**
- * Created by mojtaba on 4/21/2018.
+ * Created by jfp on 4/21/2018.
  */
-
-
-
 
 public class App extends Application {
 

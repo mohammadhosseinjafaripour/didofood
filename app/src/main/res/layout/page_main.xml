@@ -703,6 +703,13 @@
 
     </RelativeLayout>
 
+    <co.silverpath.didofood.CurvedBottomNavigationView
+        android:id="@+id/customBottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginTop="50dp"></co.silverpath.didofood.CurvedBottomNavigationView>
+
 
     <androidx.cardview.widget.CardView
         android:id="@+id/shop_cart"
@@ -711,13 +718,12 @@
         android:layout_alignParentBottom="true"
         android:layout_centerInParent="true"
         android:layout_gravity="center"
-        android:layout_marginBottom="21dp"
+        android:layout_marginBottom="35dp"
         android:elevation="12dp"
         android:innerRadius="0dp"
-
         android:shape="ring"
         android:thicknessRatio="1.9"
-        app:cardBackgroundColor="#ffc75f"
+        app:cardBackgroundColor="@color/yellow"
         app:cardCornerRadius="60dp"
         app:cardElevation="0dp">
 
@@ -738,6 +744,7 @@
         android:layout_alignParentBottom="true"
         android:layout_marginRight="20dp"
         android:layout_marginBottom="5dp"
+        android:elevation="10dp"
         android:orientation="horizontal">
 
         <ImageView
@@ -750,6 +757,7 @@
 
     </RelativeLayout>
 
+
     <ImageView
         android:id="@+id/threedot"
         android:layout_width="25dp"
@@ -758,6 +766,7 @@
         android:layout_alignParentBottom="true"
         android:layout_marginLeft="20dp"
         android:layout_marginBottom="15dp"
+        android:elevation="10dp"
         android:src="@drawable/ic_threedot" />
 
 

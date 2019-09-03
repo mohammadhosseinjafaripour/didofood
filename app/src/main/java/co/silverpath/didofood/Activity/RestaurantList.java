@@ -74,8 +74,8 @@ public class RestaurantList extends AppCompatActivity implements View.OnClickLis
 
   private void initViews() {
 
-    recyclerView = (RecyclerView) findViewById(R.id.recycler_view);
-    progressBar = (ProgressBar) findViewById(R.id.progress_bar);
+    recyclerView = findViewById(R.id.recycler_view);
+    progressBar = findViewById(R.id.progress_bar);
     backButten = findViewById(R.id.backButten);
     searchButten =  findViewById(R.id.searchButten);
     reserverCardView =  findViewById(R.id.reserverCardView);

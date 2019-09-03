@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/order"
+        android:enabled="true"
+        android:title="سفارش"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/reserve"
+        android:enabled="true"
+        android:title="رزور"
+        app:showAsAction="ifRoom" />
+
+</menu>

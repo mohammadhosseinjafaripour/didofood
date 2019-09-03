@@ -448,14 +448,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         /*second activty find and code should came here*/
 
         find2();
-        TransparentCircle customView1 = new TransparentCircle(getApplicationContext());
-
-        RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 150);
-        params.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
-
-        customView1.setLayoutParams(params);
-
-        _root.addView(customView1);
+        CurvedBottomNavigationView customView1 = findViewById(R.id.customBottomBar);
 
         menu.setOnClickListener(v -> {
             slidingPanel.setVisibility(View.VISIBLE);

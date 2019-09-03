@@ -3,7 +3,6 @@
     package="co.silverpath.didofood">
 
     <uses-permission android:name="android.permission.INTERNET" />
-
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
@@ -16,10 +15,8 @@
 
     <uses-feature android:name="android.hardware.camera.ar" />
 
-
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-
 
     <application
         android:name=".App"
@@ -31,31 +28,13 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true">
-        <activity android:name=".TestGoogleLoginActivity">
-
-
-        </activity>
-
-        <activity android:name=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-
-
-        </activity>
-
-
-        <activity android:name=".Activity.MainActivity">
-
-
-        </activity>
-
-
+        <activity android:name=".SplashActivity"></activity>
+        <activity android:name=".TestGoogleLoginActivity"></activity>
+        <activity android:name=".MainActivity"></activity>
+        <activity android:name=".Activity.MainActivity"></activity>
         <activity
             android:name=".Activity.editProfile"
-            android:theme="@style/AppTheme.NoActionBar"></activity>
+            android:theme="@style/AppTheme.NoActionBar" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -73,16 +52,13 @@
         <activity
             android:name=".Activity.settingPage"
             android:label="@string/title_activity_setting_page"
-            android:theme="@style/AppTheme.NoActionBar"></activity>
+            android:theme="@style/AppTheme.NoActionBar" />
         <activity
             android:name=".Activity.profilePage"
             android:label="@string/title_activity_profile_page"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar"
-            android:windowSoftInputMode="adjustResize">
-
-
-        </activity>
+            android:windowSoftInputMode="adjustResize"></activity>
 
         <receiver
             android:name=".utils.ConnectivityReceiver"
@@ -110,11 +86,7 @@
         <activity
             android:name=".Activity.loginPage"
             android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize">
-
-        </activity>
-
-
+            android:windowSoftInputMode="adjustResize"></activity>
         <activity
             android:name=".Activity.List_kind_foot"
             android:screenOrientation="portrait"
@@ -122,46 +94,24 @@
         <activity
             android:name=".Activity.RestaurantList"
             android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize">
-
-
-        </activity>
-
-        <activity android:name=".ShopCartActivity">
-
-        </activity>
-
-
+            android:windowSoftInputMode="adjustResize"></activity>
+        <activity android:name=".ShopCartActivity"></activity>
         <activity
             android:name=".Activity.RestaurantListMontakhab"
             android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize">
-
-
-
-
-        </activity>
+            android:windowSoftInputMode="adjustResize"></activity>
         <activity
             android:name=".Activity.additionCredit"
             android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize">
-
-
-        </activity>
+            android:windowSoftInputMode="adjustResize"></activity>
         <activity
             android:name=".Activity.MainPage"
             android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize">
-
-
-        </activity>
+            android:windowSoftInputMode="adjustResize"></activity>
         <activity
             android:name=".Activity.profile"
             android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize">
-
-
-        </activity>
+            android:windowSoftInputMode="adjustResize"></activity>
 
         <meta-data
             android:name="com.google.android.gms.version"
@@ -172,15 +122,14 @@
 
         <activity android:name=".SingleResturanActivity">
 
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
 
         </activity>
-
-
-        <activity android:name=".Activity.NotificationListActivity">
-
-
-        </activity>
-
+        <activity android:name=".Activity.NotificationListActivity"></activity>
 
         <meta-data
             android:name="com.google.ar.core"
@@ -189,9 +138,7 @@
         <activity
             android:name=".MenuActivity"
             android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize">
-
-        </activity>
+            android:windowSoftInputMode="adjustResize"></activity>
 
         <meta-data
             android:name="com.google.android.gms.version"
@@ -201,20 +148,8 @@
             android:value="AIzaSyAXm9GGAqh-wWjiJJVQCobUcCZjK7rcFhM" />
 
         <activity android:name=".OrderFoodActivity" />
-        <activity android:name=".ReserveSingleActivity">
-
-
-        </activity>
-
-
-        <activity android:name=".Activity.RestaurantListSearch">
-
-
-        </activity>
-
-
-
-
+        <activity android:name=".ReserveSingleActivity"></activity>
+        <activity android:name=".Activity.RestaurantListSearch"></activity>
     </application>
 
 </manifest>
