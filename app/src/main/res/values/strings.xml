@@ -44,6 +44,7 @@
         <item>Juice</item>
         <item>Sparkling Water</item>
     </string-array>
+    <string name="title_activity_list_sefareshat">listSefareshat</string>
 
 
 </resources>

@@ -70,12 +70,15 @@ import co.silverpath.didofood.amir.model_fake.Slider;
 import co.silverpath.didofood.api.ApiService;
 import co.silverpath.didofood.api.ServiceGenerator;
 import co.silverpath.didofood.api.models.request.RequestGetStoreList;
+import co.silverpath.didofood.api.models.request.RequestgetAdsBannersSlider;
+import co.silverpath.didofood.api.models.result.GetAdsBannersSliderResult;
 import co.silverpath.didofood.api.models.result.GetStoreListResult;
 import co.silverpath.didofood.api.models.result.KindOfFood;
 import co.silverpath.didofood.api.models.result.KindOfFoodResult;
 import co.silverpath.didofood.api.models.result.Store;
 import co.silverpath.didofood.api.services.IApiResult;
 import co.silverpath.didofood.api.services.didfoodNotificationService;
+import co.silverpath.didofood.api.services.didoAdsBanners;
 import co.silverpath.didofood.api.services.didofoodCategoryService;
 import co.silverpath.didofood.api.services.didofoodStore;
 import co.silverpath.didofood.preference.SharedPreference;
@@ -169,17 +172,19 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     List<ProvidersKindOfFoodMainPage> KindOfFoodList = new ArrayList<>();
     LinearLayout layout_empty_best, layout_empty_discout;
 
-    CarouselView carouselView;
+    ImageView ads1;
+    ImageView ads2;
+    ImageView ads3;
 
     List<ProvidersKindOfFood> kindOfFoodListResturans= new ArrayList<>();;
     ///
+        String urlAds1="";
+        String urlAds2="";
+        String urlAds3="";
 
-
-    String[] sampleImages = {"http://cdn3.nflximg.net/images/3093/2043093.jpg"
-            , "http://cdn3.nflximg.net/images/3093/2043093.jpg"
-            , "http://cdn3.nflximg.net/images/3093/2043093.jpg"
-            , "http://cdn3.nflximg.net/images/3093/2043093.jpg"
-            , "http://cdn3.nflximg.net/images/3093/2043093.jpg"};
+        List<String> urlAds = new ArrayList<>();
+//    List<String> sampleImages = new ArrayList<>();
+//    String[] sampleImages ;
     private Boolean run_once = false;
 
 
@@ -523,7 +528,9 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         Change_Status_Bar_Color();
         SetupMenu();
 
-
+///
+        SharedPreference.getInstance().setIsLogin(true);
+        SharedPreference.getInstance().setAccessToken("CfDJ8E5pEu-PXUJGvRbjX3r64wEEYupSR0sr4dM26ifTdi5o2slYpnpX3kd4r7A1TGAp-Flcq7tuCeuZzDvs6cLUmI8FFOBp0I1uW9SK9k8uHI7wrAN5QHWPk0WjX5tlzv-tGPy0IPY9UlI2SM-jxpE4VBZmR8clYZFtR10k-zpcIsN316jX6QxpEw8_cAU_TVgF75VclDwF-AYlZzrYcDCptO70sTQZ2mHH3Otyl2WYv2mD3La-ZeKDxqHjWi7Bg9i5fvvPrKZTY6tjJv-XB2pMsGYd5-77YJ_zNdhvmM5RymyjaQ_1eqOkse2tYtwX29uGYCccz2fxVEE06paiZo8b3e2diOS1XGEjGjbfMd1czssZnx0fCHTDO3k3ZD6XzoVlUkhDuPQT6-P_xZSFX-hXLzBnBK6RCgsGQmdEYSxf-KAauJfUkhd_Hg3gUX4zwoCWGpiVsAf354jsBdfEpBIIpvfEfp-EdF_tG1jcKZUZWIEmzS539mxbO0QR3-ReLcJMtBabg9_E17coDdG-AMRslbUlERDDga9vIR99qUgp3zv8ObE1v9Dz7xb3oa-dY0lemapHxzaDBic4Rov_3IH3UohNXUt_nKOALZxGjH3RyjQ9ZRYMOqC2qGSI9gxbZUYa44tSt9aY2f_P8L4WryVeAZ4CR_qbW2bur6ib-9vSPgcJSU8nzXlpuw2mSHCZ0a35Ew");
         if (isNetworkAvailable()) {
 
 //                if (SharedPreference.getInstance().getIsLogin()) {
@@ -1152,10 +1159,15 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 //            myToast = new MyToast(MainActivity.this, 2600, Gravity.BOTTOM);
 //            typeface = Typeface.createFromAsset(getAssets(), "yekanRegular.ttf");
 
-        carouselView = (CarouselView) secendLAyout.findViewById(R.id.carouselView);
-        carouselView.setImageListener(imageListener);
-        carouselView.setPageCount(sampleImages.length);
+        ads1 =  secendLAyout.findViewById(R.id.ads1);
+        ads2 =  secendLAyout.findViewById(R.id.ads2);
+        ads3 =  secendLAyout.findViewById(R.id.ads3);
+//        carouselView.setImageListener(imageListener);
+//        carouselView.setPageCount(sampleImages.size());
 
+
+
+//        Log.i("ddddd"," "+urlAds.get(0));
 
         new Handler().postDelayed(new Runnable() {
             @Override
@@ -1166,12 +1178,13 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         }, 1000);
     }
 
-    ImageListener imageListener = new ImageListener() {
-        @Override
-        public void setImageForPosition(int position, ImageView imageView) {
-            Glide.with(MainActivity.this).asBitmap().load(sampleImages[position]).into(imageView);
-        }
-    };
+//    ImageListener imageListener = new ImageListener() {
+//        @Override
+//        public void setImageForPosition(int position, ImageView imageView) {
+
+
+    //        }
+//    };
 
     private void registerFCMId(String token) {
 
@@ -1533,36 +1546,70 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     //گرفتن عکس های اسلایدر بالای صفحه
     private void GetImagesSlider() {
         //test
-        SliderModel.add(new Slider("1", "ssss", "https://ichef.bbci.co.uk/news/976/cpsprodpb/17E48/production/_108246879_phillotter.jpg"));
+        RequestgetAdsBannersSlider requestgetAdsBannersSlider = new RequestgetAdsBannersSlider();
 
-        ServiceGenerator ServiceGenerator = new ServiceGenerator();
-        ApiService apiService = ServiceGenerator.createService(ApiService.class);
+        List<String> codes = new ArrayList<>();
+        codes.add("ads1");
+        codes.add("ads2");
+        codes.add("ads3");
 
-//            Call<Slider_Model> call = apiService.GetSliders();
-//            call.enqueue(new Callback<Slider_Model>() {
-//                @Override
-//                public void onResponse(Call<Slider_Model> call, Response<Slider_Model> response) {
-//
-//                    if (!response.isSuccessful()) {
-//                        return;
+        requestgetAdsBannersSlider.setCodes(codes);
+
+        new didoAdsBanners(this).get_ads_banners(requestgetAdsBannersSlider,new IApiResult<List<GetAdsBannersSliderResult>>() {
+            @Override
+            public void onResponse(Call<List<GetAdsBannersSliderResult>> call, Response<List<GetAdsBannersSliderResult>> response, boolean Successfull) {
+                if (Successfull) {
+//                    spLoader.dismiss();
+
+
+                    Log.i("getDocsCategoriesList", "yes");
+                    List<GetAdsBannersSliderResult> kindOfFoods = response.body();
+
+//                    for(int i=0;i<kindOfFoods.size();i++){
+//                        urlAds.set(i,kindOfFoods.get(i).getFileUrl());
 //                    }
-//
-//                    if (response.body().getResultCode() == 0) {
-//                        SliderModel = response.body().getSliders();
-//                        if (SliderModel != null && SliderModel.size() != 0) {
-//                            image_slider.setVisibility(View.GONE);
-//                            setImageSlider();
-//                        }
-//
+                    if(kindOfFoods.get(0)!=null){
+                        urlAds1 = kindOfFoods.get(0).getFileUrl();
+                        Glide.with(MainActivity.this).load(urlAds1).into(ads1);
+                    }
+
+                    if(kindOfFoods.get(1)!=null) {
+                        urlAds2 = kindOfFoods.get(1).getFileUrl();
+                        Glide.with(MainActivity.this).load(urlAds2).into(ads2);
+
+                    }
+
+
+//                    Glide.with(MainActivity.this).load(urlAds3).into(ads3);
+//                    if(kindOfFoods.get(2)!=null) {
+//                        urlAds3 = kindOfFoods.get(2).getFileUrl();
 //                    }
-//                }
-//
-//                @Override
-//                public void onFailure(Call<Slider_Model> call, Throwable t) {
-//
-//                    return;
-//                }
-//            });
+
+
+
+
+
+
+
+                } else {
+                    Log.i("getDocsCategoriesList", "no1");
+//                    spLoader.dismiss();
+                }
+            }
+
+            @Override
+            public void onFailure() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no2");
+            }
+
+            @Override
+            public void unableToConnection() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no3");
+            }
+        });
+
 
     }
 

@@ -28,9 +28,28 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true">
-        <activity android:name=".SplashActivity"></activity>
+        <activity
+            android:name=".Activity.listSefareshat"
+            android:label="@string/title_activity_list_sefareshat"
+            android:theme="@style/AppTheme.NoActionBar">
+
+
+        </activity>
+
+
         <activity android:name=".TestGoogleLoginActivity"></activity>
-        <activity android:name=".MainActivity"></activity>
+        <activity android:name=".MainActivity">
+
+
+
+
+        </activity>
+
+
+
+        <activity
+            android:name=".Activity.Splash"
+            android:theme="@style/SplashTheme"></activity>
         <activity android:name=".Activity.MainActivity"></activity>
         <activity
             android:name=".Activity.editProfile"
@@ -52,7 +71,7 @@
         <activity
             android:name=".Activity.settingPage"
             android:label="@string/title_activity_setting_page"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:theme="@style/AppTheme.NoActionBar"></activity>
         <activity
             android:name=".Activity.profilePage"
             android:label="@string/title_activity_profile_page"
@@ -86,7 +105,9 @@
         <activity
             android:name=".Activity.loginPage"
             android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize"></activity>
+            android:windowSoftInputMode="adjustResize">
+
+        </activity>
         <activity
             android:name=".Activity.List_kind_foot"
             android:screenOrientation="portrait"
@@ -120,15 +141,7 @@
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyAXm9GGAqh-wWjiJJVQCobUcCZjK7rcFhM" />
 
-        <activity android:name=".SingleResturanActivity">
-
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-
-        </activity>
+        <activity android:name=".SingleResturanActivity"></activity>
         <activity android:name=".Activity.NotificationListActivity"></activity>
 
         <meta-data
@@ -149,7 +162,20 @@
 
         <activity android:name=".OrderFoodActivity" />
         <activity android:name=".ReserveSingleActivity"></activity>
-        <activity android:name=".Activity.RestaurantListSearch"></activity>
+
+        <activity android:name=".Activity.RestaurantListSearch">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
     </application>
+
+
+
+
 
 </manifest>

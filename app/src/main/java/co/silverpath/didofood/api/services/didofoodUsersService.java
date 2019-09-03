@@ -5,6 +5,7 @@ import android.content.Context;
 import co.silverpath.didofood.api.ApiService2;
 import co.silverpath.didofood.api.ServiceGenerator2;
 import co.silverpath.didofood.api.models.request.InsertUserAvatarRequest;
+import co.silverpath.didofood.preference.SharedPreference;
 import co.silverpath.didofood.utils.SpUtils;
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -13,8 +14,7 @@ import retrofit2.Response;
 public class didofoodUsersService {
 
     private Context context;
-    String token="Bearer CfDJ8MWL9gQ-MMJIoXa0uVC6jXLtLkdYJz1nzI6vhBCV7z2QLCqyCAp7dztEIRN7nwe5Ig57N-jvtalHr-mQNgsBbz7-bZCZ0hswdN6Pxcz7MzadSmrFRFsU9NSWbPNRdhJC5Tg4Kl-Ed_V2dK4EFaeYVZmFR0H7TcWB9zakb5NDGM8oFqbQ9mNfjjwjDbBTNYWxbbJIYy63xV6LHSLZOO7tuaftjew1mv6vX5HlnJ1yvD4LAlZxzP4id7GuyYmIOcBBVyZMZ8jvQHYhpMzKI2Ulna-GvVNbWw0ubLCfvEL0UQxwSEtUIAQu3RMv2JXAIvDnZJdVPmY2lX2gDYZqJChtEMy1wK0-uXEQONhJB9IzjsGUCBMUiG16sxjbXh0jrhMwE-yVfOPVPrBvVYGuWsSp39PXAh5YcgcaGr9wejyKf6FefmzAKipik4kWTV7Sbb5sD-fEePaHsIX43q0U04NEmJ-x8tBlY8f2AtFptZ_x8NcwczbLuYYB0HZ53IsbfUb5VwLNGI7ghcvPqsw5pcTctuoO2deJTQg8ZiJQ2JlLoBJhIlXc876JIfkpbFoNhjWTr6QLeHaBwGXANr2nLbLoTYEHzz9a7ATnIxxnzTEkq1Sepma_9O-WYRK5t-XMyR_1CLhk64OG1z1GiPDQ7NAxU4s3TeS6BP6kXCW-0sc3DUkY6d1hk09jozhDlux7RwUWuw";
-
+    String token = "bearer "+ SharedPreference.getInstance().getAccessToken();
 
     public didofoodUsersService(Context context) {
         this.context = context;

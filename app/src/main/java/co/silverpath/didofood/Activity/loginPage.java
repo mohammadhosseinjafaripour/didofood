@@ -16,6 +16,7 @@ import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 
 import co.silverpath.didofood.R;
@@ -35,6 +36,7 @@ import co.silverpath.didofood.api.models.result.GetCustomerProfileInfoResult;
 import co.silverpath.didofood.api.services.IApiResult;
 import co.silverpath.didofood.api.services.didofoodCustomerRegisteration;
 import co.silverpath.didofood.api.services.didofoodCustomersService;
+import co.silverpath.didofood.preference.SharedPreference;
 import io.github.inflationx.viewpump.ViewPumpContextWrapper;
 import pl.rjuszczyk.panorama.viewer.PanoramaGLSurfaceView;
 import retrofit2.Call;
@@ -80,9 +82,31 @@ public class loginPage extends Activity implements View.OnClickListener {
 
     int codeCountry=1;
     int codeCodeCountry = 98;
+
+    SmsVerifyCatcher smsVerifyCatcher;
     @Override
     protected void attachBaseContext(Context newBase) {
         super.attachBaseContext(ViewPumpContextWrapper.wrap(newBase));
+    }
+
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        smsVerifyCatcher.onStart();
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        smsVerifyCatcher.onStop();
+    }
+
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        smsVerifyCatcher.onRequestPermissionsResult(requestCode, permissions, grantResults);
     }
 
     @Override
@@ -124,14 +148,21 @@ public class loginPage extends Activity implements View.OnClickListener {
 
         setSpinner();
 
+        SharedPreference.getInstance().setIsLogin(true);
+        SharedPreference.getInstance().setAccessToken("CfDJ8NAy-byZrwtDq1PynHIUclx70kPkSKxLw3Cjp310pL3baHKeze2bxkvR_8IH3Nlwkw5fospqPgi8SZvpYHunzT7JDxJ5W-efy1yGPq5jqTKo8NpMSRVo8B4zGB8GziNC2_FvbS3Scjsn8DXpZg3bzf6-QbAefc3mTEGvwkQEWEmOcn_XNiVLnA4hAEYIGQtlI8keqgXGdOGDdJz1uIeTMg8uf3aLKtMTZRbHg4njrbuIdjGhvWJej-tA46v7gD7DodotyBjMIv9cO-kiYKpFTa8bBj4stCcqTyNGcUhPXw4C5_ZuPZ1mJ38o7YteLOnhdDEoEEiZcG7ygkWY6HF8YYaRFLvZ4HDnbhnlNe0vW25eRUnMYRQEPuwyrLrlyTCEQeQWNX8giso3Bqrlt5XRcpUzte-ekPS_rJZtdnRt6AQ0yxNU02D7EyBjbvRQ_NlutLt5AQqF0VS_raZobt2hb9AUqguSBbDDrpn85w8dlzkkPaP9WDBPSTj5siGQCHGM6cT1lfM8iYCDvajoGJVnptdDOm2_gS2dKd2DuBOWQ4Bp7STAiWE5eyBO6zEcwjSNOHLOvV00JKxqzmgeaYjd4ik_-KlII7TerUYzDR9GWP3JiY7fT2tR955ArJzSC6RbBRLmoYODafWAT2i23lEw-ZX0AuDKqcrs5HjUMvt2oCk5ryV0PYz8rfipI_zJTVLJuA");
 
-        SmsVerifyCatcher smsVerifyCatcher = new SmsVerifyCatcher(this, new OnSmsCatchListener<String>() {
+
+        SharedPreference.getInstance().setRefreshToken("");
+//        Log.i("SharedPreference",SharedPreference.getInstance().getAccessToken());
+//        Log.i("SharedPreference",""+SharedPreference.getInstance().getIsLogin());
+//        Log.i("SharedPreference",""+SharedPreference.getInstance().getRefreshToken());
+
+         smsVerifyCatcher = new SmsVerifyCatcher(this, new OnSmsCatchListener<String>() {
             @Override
             public void onSmsCatch(String message) {
-                Log.i("message", message);
-//                String code = parseCode(message);//Parse verification code
-//                etCode.setText(code);//set code in edit text
-                //then you can send verification code to server
+                Log.i("messagemessagemessage", message);
+
+
             }
         });
 
@@ -139,7 +170,6 @@ public class loginPage extends Activity implements View.OnClickListener {
         verificationCodeEditText = (VerificationCodeEditText) findViewById(R.id.edittextEnterText);
         verificationCodeEditText.setOnVerificationCodeChangedListener(new VerificationCodeEditText
                 .OnVerificationCodeChangedListener() {
-
             @Override
             public void onVerCodeChanged(CharSequence s, int start, int before, int count) {
 
@@ -181,7 +211,8 @@ public class loginPage extends Activity implements View.OnClickListener {
             public void onTick(long millisUntilFinished) {
                 sendCodeTimer.setText("0:" + checkDigit(time));
                 time--;
-                if(time==0){
+                Log.i("",""+time);
+                if(time==0||time==00){
                     return;
                 }
 
@@ -190,7 +221,9 @@ public class loginPage extends Activity implements View.OnClickListener {
             public void onFinish() {
 
                 sendCodeTimer.setText("");
-                sendAgainCode.setVisibility(View.VISIBLE);
+                if(state!=0){
+                    sendAgainCode.setVisibility(View.VISIBLE);
+                }
             }
 
         }.start();
@@ -205,7 +238,7 @@ public class loginPage extends Activity implements View.OnClickListener {
 
     private void setSpinner() {
         foodCategoryModelList.add(new FoodCategoryModel(R.drawable.ir, ""));
-        foodCategoryModelList.add(new FoodCategoryModel(R.drawable.ir, ""));
+//        foodCategoryModelList.add(new FoodCategoryModel(R.drawable.ir, ""));
 
 
         spinner.setAdapter(spinnerAdapter);
@@ -358,15 +391,17 @@ public class loginPage extends Activity implements View.OnClickListener {
         verifyCode.setVisibility(View.GONE);
         sendAgainCode.setVisibility(View.GONE);
 
+        verificationCodeEditText.clearComposingText();
+        verificationCodeEditText.setText("");
 
         if (sdk < android.os.Build.VERSION_CODES.JELLY_BEAN) {
             nextLevelContue.setBackgroundDrawable(ContextCompat.getDrawable(loginPage.this, R.drawable.btn_with_corner));
-//            LinearLayoutMain.setBackgroundDrawable(ContextCompat.getDrawable(this, R.color.yellowLight));
+            LinearLayoutMain.setBackgroundDrawable(ContextCompat.getDrawable(this, R.color.transparent));
 
 
         } else {
             nextLevelContue.setBackground(ContextCompat.getDrawable(loginPage.this, R.drawable.btn_with_corner));
-//            LinearLayoutMain.setBackground(ContextCompat.getDrawable(this, R.color.yellowLight));
+            LinearLayoutMain.setBackground(ContextCompat.getDrawable(this, R.color.transparent));
 
         }
     }

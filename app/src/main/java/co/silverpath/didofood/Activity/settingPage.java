@@ -114,7 +114,7 @@ public class settingPage extends AppCompatActivity implements View.OnClickListen
 
         Dialog dialog_CheckMedal = new Dialog(this, R.style.dialogFadeStyle);
         dialog_CheckMedal.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        dialog_CheckMedal.setContentView(R.layout.dialog_exit);
+        dialog_CheckMedal.setContentView(R.layout.dialog_update_program);
         dialog_CheckMedal.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
         dialog_CheckMedal.setCanceledOnTouchOutside(false);
         dialog_CheckMedal.setCancelable(false);
