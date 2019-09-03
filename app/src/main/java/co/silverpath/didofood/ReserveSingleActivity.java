@@ -301,7 +301,6 @@ public class ReserveSingleActivity extends AppCompatActivity {
         recyclerView.setAdapter(adapter);
     }
 
-
     public void prepareOpinionRecyclerView() {
         RecyclerView recyclerView = findViewById(R.id.opinion_RecyclerView);
         List<OpinionModel> opinionModels = new ArrayList<>();

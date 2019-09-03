@@ -60,7 +60,7 @@ public class listSefareshat extends AppCompatActivity implements View.OnClickLis
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_list_sefareshat);
+//        setContentView(R.layout.activity_list_sefareshat);
         initViews();
 
 //    this.items = createItems();

@@ -1,21 +1,33 @@
 package co.silverpath.didofood;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.content.IntentFilter;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.net.ConnectivityManager;
+import android.graphics.Typeface;
 import android.net.Uri;
 import android.opengl.GLSurfaceView;
 import android.os.Bundle;
 import android.os.Environment;
+import android.util.DisplayMetrics;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
+import android.view.animation.DecelerateInterpolator;
 import android.widget.AbsListView;
+import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
+import android.widget.NumberPicker;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -23,7 +35,9 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import androidx.cardview.widget.CardView;
+import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.view.ViewCompat;
 import androidx.core.widget.ImageViewCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -34,12 +48,19 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.google.android.material.appbar.AppBarLayout;
+import com.google.android.material.internal.BaselineLayout;
 
 import java.io.File;
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+import co.silverpath.didofood.utils.ColorAnimator;
+import es.dmoral.toasty.Toasty;
+import ir.mirrajabi.persiancalendar.PersianCalendarView;
+import ir.mirrajabi.persiancalendar.core.PersianCalendarHandler;
+import ir.mirrajabi.persiancalendar.core.models.PersianDate;
 import pl.rjuszczyk.panorama.viewer.PanoramaGLSurfaceView;
 import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper;
 
@@ -65,11 +86,31 @@ public class SingleResturanActivity extends AppCompatActivity {
     GLSurfaceView glSurfaceView;
     String url;
     RelativeLayout relative_order;
+    int offset = 0;
 
     private MDVRLibrary mVRLibrary;
     MediaPlayerWrapper mMediaPlayerWrapper = new MediaPlayerWrapper();
-
     CardView card_on_scroll;
+    LinearLayout reserve_full_tab;
+
+
+    /*reserve_tab*/
+
+    Button information, tables, comments;
+    Boolean flag_info = false, flag_tables = true, flag_comments = false;
+    int animation_time = 200;
+    LinearLayout tables_linear, information_linear, opinion_linear;
+    ImageView prev, next, decrease, increase;
+    TextView dayofyear, reservation_count;
+    PersianCalendarView persian_calendar;
+    PersianCalendarHandler calendar;
+    String selected_user = "1";
+    Animation anim;
+    Toolbar collapsing_toolbar;
+
+    int margin_bottom = 0;
+
+    Boolean is_collapsed = false;
 
 
     @Override
@@ -88,6 +129,15 @@ public class SingleResturanActivity extends AppCompatActivity {
         Listener();
         preparesideRecyclerView();
         prepareMainRecyclerView();
+
+        /*reserve tab*/
+        prepareRecyclerView();
+        prepareNumeric();
+        prepareCalendar();
+        prepareOpinionRecyclerView();
+        timeDeIncrease();
+
+        setFont(SingleResturanActivity.this, curvedBottomNavigationView);
 
 
     }
@@ -108,6 +158,7 @@ public class SingleResturanActivity extends AppCompatActivity {
         curvedBottomNavigationView.setSelectedItemId(R.id.reserve);
         curvedBottomNavigationView.setItemTextColor(textColorStates);
         curvedBottomNavigationView.setOnNavigationItemSelectedListener(menuItem -> {
+            ViewGroup.MarginLayoutParams params;
             switch (menuItem.getItemId()) {
                 case R.id.reserve:
                     Toast.makeText(SingleResturanActivity.this, "reseve", Toast.LENGTH_SHORT).show();
@@ -115,6 +166,16 @@ public class SingleResturanActivity extends AppCompatActivity {
                     reserve.setVisibility(View.VISIBLE);
                     reserve_line.setVisibility(View.VISIBLE);
                     order_line.setVisibility(View.INVISIBLE);
+                    reserve_full_tab.setVisibility(View.VISIBLE);
+                    params = (ViewGroup.MarginLayoutParams) collapsing_toolbar.getLayoutParams();
+                    if (margin_bottom == 0) {
+                        margin_bottom = params.bottomMargin;
+                    }
+                    params.setMargins(params.leftMargin, params.topMargin, params.topMargin, margin_bottom);
+                    expand();
+                    is_collapsed = true;
+                    collapsing_toolbar.setLayoutParams(params);
+                    tables.performClick();
                     break;
                 case R.id.order:
                     Toast.makeText(SingleResturanActivity.this, "order", Toast.LENGTH_SHORT).show();
@@ -122,7 +183,13 @@ public class SingleResturanActivity extends AppCompatActivity {
                     reserve.setVisibility(View.GONE);
                     reserve_line.setVisibility(View.INVISIBLE);
                     order_line.setVisibility(View.VISIBLE);
-
+                    reserve_full_tab.setVisibility(View.GONE);
+                    params = (ViewGroup.MarginLayoutParams) collapsing_toolbar.getLayoutParams();
+                    margin_bottom = params.bottomMargin;
+                    params.setMargins(params.leftMargin, params.topMargin, params.topMargin, 0);
+                    collapsing_toolbar.setLayoutParams(params);
+                    expand();
+                    is_collapsed = true;
                     break;
             }
             return true;
@@ -130,6 +197,7 @@ public class SingleResturanActivity extends AppCompatActivity {
     }
 
     public void init() {
+        anim = AnimationUtils.loadAnimation(this, R.anim.scale);
         type_to_show = "panorama";
         url = "https://images.all-free-download.com/images/graphiclarge/boston_panorama_516937.jpg";
 
@@ -165,17 +233,48 @@ public class SingleResturanActivity extends AppCompatActivity {
                     threedot.setColorFilter(getResources().getColor(android.R.color.black), PorterDuff.Mode.SRC_IN);
                     like.setColorFilter(getResources().getColor(android.R.color.black), PorterDuff.Mode.SRC_IN);
                     card_on_scroll.setCardBackgroundColor(getResources().getColor(R.color.white));
+                    is_collapsed = true;
                 } else if (state == EXPANDED) {
                     back.setColorFilter(getResources().getColor(android.R.color.white), PorterDuff.Mode.SRC_IN);
                     threedot.setColorFilter(getResources().getColor(android.R.color.white), PorterDuff.Mode.SRC_IN);
                     like.setColorFilter(getResources().getColor(android.R.color.white), PorterDuff.Mode.SRC_IN);
                     card_on_scroll.setCardBackgroundColor(getResources().getColor(R.color.transparent));
-
+                    is_collapsed = false;
                 }
-
-
+                LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+                params.setMargins(params.leftMargin, params.topMargin, params.rightMargin, 400);
+                tables_linear.setLayoutParams(params);
+                information_linear.setLayoutParams(params);
+                opinion_linear.setLayoutParams(params);
             }
         });
+
+        information.setOnClickListener(v -> {
+            informationAnimation(v);
+            if (flag_info) {
+                information_linear.setVisibility(View.VISIBLE);
+                tables_linear.setVisibility(View.GONE);
+                opinion_linear.setVisibility(View.GONE);
+            }
+
+        });
+        tables.setOnClickListener(v -> {
+            tablesAnimation(v);
+            if (flag_tables) {
+                tables_linear.setVisibility(View.VISIBLE);
+                information_linear.setVisibility(View.GONE);
+                opinion_linear.setVisibility(View.GONE);
+            }
+        });
+        comments.setOnClickListener(v -> {
+            commentsAnimation(v);
+            if (flag_comments) {
+                information_linear.setVisibility(View.GONE);
+                tables_linear.setVisibility(View.GONE);
+                opinion_linear.setVisibility(View.VISIBLE);
+            }
+        });
+
     }
 
     public void find() {
@@ -184,19 +283,34 @@ public class SingleResturanActivity extends AppCompatActivity {
         threedot = findViewById(R.id.threedot);
         like = findViewById(R.id.like);
         curvedBottomNavigationView = findViewById(R.id.customBottomBar);
-
         reserve = findViewById(R.id.reserve_linear);
         order = findViewById(R.id.order_linear);
-
         reserve_line = findViewById(R.id.reserve_line);
         order_line = findViewById(R.id.order_line);
-
         panorama = findViewById(R.id.panorama);
         glSurfaceView = findViewById(R.id.glSurfaceView);
-
         relative_order = findViewById(R.id.relative_order);
-
         card_on_scroll = findViewById(R.id.card_on_scroll);
+        /*reserve tab*/
+        information = findViewById(R.id.information);
+        tables = findViewById(R.id.tables);
+        comments = findViewById(R.id.comments);
+
+        information_linear = findViewById(R.id.information_linear);
+        tables_linear = findViewById(R.id.tables_linear);
+        opinion_linear = findViewById(R.id.opinion_linear);
+
+        next = findViewById(R.id.next);
+        prev = findViewById(R.id.prev);
+        dayofyear = findViewById(R.id.dayofyear);
+
+        persian_calendar = findViewById(R.id.persian_calendar);
+
+        decrease = findViewById(R.id.decrease);
+        increase = findViewById(R.id.increase);
+        reservation_count = findViewById(R.id.reservation_count);
+        reserve_full_tab = findViewById(R.id.reserve_full_tab);
+        collapsing_toolbar = findViewById(R.id.collapsing_toolbar);
 
 
     }
@@ -218,7 +332,6 @@ public class SingleResturanActivity extends AppCompatActivity {
 
         mVRLibrary.onResume(this);
     }
-
 
     protected void onResume() {
         super.onResume();
@@ -429,6 +542,284 @@ public class SingleResturanActivity extends AppCompatActivity {
             }
         });*/
 
+
+    }
+
+
+    public static void setNumberPickerTextColor(NumberPicker numberPicker, int color) {
+
+        try {
+            Field selectorWheelPaintField = numberPicker.getClass()
+                    .getDeclaredField("mSelectorWheelPaint");
+            selectorWheelPaintField.setAccessible(true);
+            ((Paint) selectorWheelPaintField.get(numberPicker)).setColor(color);
+        } catch (NoSuchFieldException e) {
+
+        } catch (IllegalAccessException e) {
+
+        } catch (IllegalArgumentException e) {
+        }
+
+        final int count = numberPicker.getChildCount();
+        for (int i = 0; i < count; i++) {
+            View child = numberPicker.getChildAt(i);
+            if (child instanceof EditText)
+                ((EditText) child).setTextColor(color);
+        }
+        numberPicker.invalidate();
+    }
+
+    public void informationAnimation(View v) {
+        if (flag_comments || flag_tables) {
+            comments.setBackgroundResource(R.drawable.circle_btn_reserve_gray);
+            comments.setTextColor(Color.parseColor("#80000000"));
+            tables.setBackgroundResource(R.drawable.circle_btn_reserve_gray);
+            tables.setTextColor(Color.parseColor("#80000000"));
+            flag_tables = false;
+            flag_comments = false;
+        }
+
+        if (!flag_info) {
+            ObjectAnimator animator = ColorAnimator.ofBackgroundColor(v, getResources().getColor(R.color.btn_gray), getResources().getColor(R.color.btn_cyan));
+            animator.setDuration(animation_time);
+            animator.start();
+            animator.addListener(new Animator.AnimatorListener() {
+                @Override
+                public void onAnimationStart(Animator animation) {
+
+                }
+
+                @Override
+                public void onAnimationEnd(Animator animation) {
+                    information.setBackgroundResource(R.drawable.circle_btn_reserve);
+                    information.setTextColor(getResources().getColor(android.R.color.white));
+                }
+
+                @Override
+                public void onAnimationCancel(Animator animation) {
+
+                }
+
+                @Override
+                public void onAnimationRepeat(Animator animation) {
+
+                }
+            });
+        }
+        flag_info = true;
+
+    }
+
+    public void tablesAnimation(View v) {
+        if (flag_comments || flag_info) {
+            comments.setBackgroundResource(R.drawable.circle_btn_reserve_gray);
+            comments.setTextColor(Color.parseColor("#80000000"));
+            information.setBackgroundResource(R.drawable.circle_btn_reserve_gray);
+            information.setTextColor(Color.parseColor("#80000000"));
+            flag_info = false;
+            flag_comments = false;
+        }
+
+        if (!flag_tables) {
+            ObjectAnimator animator = ColorAnimator.ofBackgroundColor(v, getResources().getColor(R.color.btn_gray), getResources().getColor(R.color.btn_cyan));
+            animator.setDuration(animation_time);
+            animator.start();
+            animator.addListener(new Animator.AnimatorListener() {
+                @Override
+                public void onAnimationStart(Animator animation) {
+
+                }
+
+                @Override
+                public void onAnimationEnd(Animator animation) {
+                    tables.setBackgroundResource(R.drawable.circle_btn_reserve);
+                    tables.setTextColor(getResources().getColor(android.R.color.white));
+                }
+
+                @Override
+                public void onAnimationCancel(Animator animation) {
+
+                }
+
+                @Override
+                public void onAnimationRepeat(Animator animation) {
+
+                }
+            });
+        }
+        flag_tables = true;
+
+    }
+
+    public void commentsAnimation(View v) {
+        if (flag_tables || flag_info) {
+            tables.setBackgroundResource(R.drawable.circle_btn_reserve_gray);
+            tables.setTextColor(Color.parseColor("#80000000"));
+            information.setBackgroundResource(R.drawable.circle_btn_reserve_gray);
+            information.setTextColor(Color.parseColor("#80000000"));
+            flag_info = false;
+            flag_tables = false;
+        }
+
+        if (!flag_comments) {
+            ObjectAnimator animator = ColorAnimator.ofBackgroundColor(v, getResources().getColor(R.color.btn_gray), getResources().getColor(R.color.btn_cyan));
+            animator.setDuration(animation_time);
+            animator.start();
+            animator.addListener(new Animator.AnimatorListener() {
+                @Override
+                public void onAnimationStart(Animator animation) {
+
+                }
+
+                @Override
+                public void onAnimationEnd(Animator animation) {
+                    comments.setBackgroundResource(R.drawable.circle_btn_reserve);
+                    comments.setTextColor(getResources().getColor(android.R.color.white));
+                }
+
+                @Override
+                public void onAnimationCancel(Animator animation) {
+
+                }
+
+                @Override
+                public void onAnimationRepeat(Animator animation) {
+
+                }
+            });
+        }
+        flag_comments = true;
+
+    }
+
+    public void prepareCalendar() {
+        calendar = persian_calendar.getCalendar();
+        PersianDate today = calendar.getToday();
+
+        String nameOfMonth = PersianCalendarHandler.getInstance(SingleResturanActivity.this).getMonthName(today);
+        String year = calendar.formatNumber(today.getYear());
+
+        dayofyear.setText(nameOfMonth + " " + year);
+
+
+        next.setOnClickListener(v -> persian_calendar.goToNextMonth());
+        prev.setOnClickListener(v -> persian_calendar.goToPreviousMonth());
+
+
+        persian_calendar.setOnMonthChangedListener(date -> {
+            String nameOfMonth1 = PersianCalendarHandler.getInstance(SingleResturanActivity.this).getMonthName(date);
+            String year1 = calendar.formatNumber(date.getYear());
+
+            dayofyear.setText(nameOfMonth1 + " " + year1);
+        });
+    }
+
+    public void timeDeIncrease() {
+        decrease.setOnClickListener(v -> {
+            v.startAnimation(anim);
+            if (selected_user.equals("1")) {
+                Toasty.warning(SingleResturanActivity.this, "تعداد نفرات نمی تواند کمتر از یک نفر باشد.", Toasty.LENGTH_SHORT).show();
+                return;
+            }
+            selected_user = String.valueOf(Integer.parseInt(selected_user) - 1);
+            reservation_count.setText(selected_user + " نفر ");
+        });
+
+        increase.setOnClickListener(v -> {
+            v.startAnimation(anim);
+            selected_user = String.valueOf(Integer.parseInt(selected_user) + 1);
+            reservation_count.setText(selected_user + " نفر ");
+        });
+    }
+
+    public void prepareNumeric() {
+        NumberPicker np = findViewById(R.id.number);
+        np.setMinValue(1);
+        np.setMaxValue(100);
+        setNumberPickerTextColor(np, Color.parseColor("#292f54"));
+        np.setOnValueChangedListener(new NumberPicker.OnValueChangeListener() {
+            @Override
+            public void onValueChange(NumberPicker picker, int oldVal, int newVal) {
+            }
+        });
+    }
+
+    public void prepareRecyclerView() {
+        RecyclerView recyclerView = findViewById(R.id.month_recycler);
+        List<ReserveModel> reserveModels = new ArrayList<>();
+        /*temp data*/
+        reserveModels.add(new ReserveModel("شنبه", "۸:۰۰ - ۲۲۰۰"));
+        reserveModels.add(new ReserveModel("یک شنبه", "۸:۰۰ - ۲۲۰۰"));
+        reserveModels.add(new ReserveModel("دو شنبه", "۸:۰۰ - ۲۲۰۰"));
+
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        ReserveRecyclerViewAdapter adapter = new ReserveRecyclerViewAdapter(this, reserveModels);
+        adapter.setClickListener(new ReserveRecyclerViewAdapter.ItemClickListener() {
+            @Override
+            public void onItemClick(View view, int position) {
+
+            }
+        });
+        recyclerView.setAdapter(adapter);
+    }
+
+    public void prepareOpinionRecyclerView() {
+        RecyclerView recyclerView = findViewById(R.id.opinion_RecyclerView);
+        List<OpinionModel> opinionModels = new ArrayList<>();
+        /*temp data*/
+        opinionModels.add(new OpinionModel("مسعود", "3.5", "15 دقیقه پیش", "سفارش شما در حال پیگیری است به مامور ارسال بزودی ارسال میشود."));
+        opinionModels.add(new OpinionModel("مسعود", "3.5", "15 دقیقه پیش", "سفارش شما در حال پیگیری است به مامور ارسال بزودی ارسال میشود."));
+        opinionModels.add(new OpinionModel("مسعود", "3.5", "15 دقیقه پیش", "سفارش شما در حال پیگیری است به مامور ارسال بزودی ارسال میشود."));
+
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        OpinionRecyclerViewAdapter adapter = new OpinionRecyclerViewAdapter(this, opinionModels);
+        adapter.setClickListener(new OpinionRecyclerViewAdapter.ItemClickListener() {
+            @Override
+            public void onItemClick(View view, int position) {
+
+            }
+        });
+        recyclerView.setAdapter(adapter);
+    }
+
+    public void expand() {
+        if (!is_collapsed) {
+            CoordinatorLayout.LayoutParams params = (CoordinatorLayout.LayoutParams) collapsing_toolbar_appbarlayout.getLayoutParams();
+            final AppBarLayout.Behavior behavior = (AppBarLayout.Behavior) params.getBehavior();
+            offset = behavior.getTopAndBottomOffset();
+            if (behavior != null) {
+                ValueAnimator valueAnimator = ValueAnimator.ofInt();
+                valueAnimator.setInterpolator(new DecelerateInterpolator());
+                valueAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                    @Override
+                    public void onAnimationUpdate(ValueAnimator animation) {
+                        behavior.setTopAndBottomOffset((Integer) animation.getAnimatedValue());
+                        collapsing_toolbar_appbarlayout.requestLayout();
+                    }
+                });
+                valueAnimator.setIntValues(0, -2500);
+                valueAnimator.setDuration(500);
+                valueAnimator.start();
+            }
+        }
+    }
+
+    public void setFont(final Context context, final View v) {
+        try {
+            if (v instanceof ViewGroup) {
+                ViewGroup vg = (ViewGroup) v;
+                for (int i = 0; i < vg.getChildCount(); i++) {
+                    View child = vg.getChildAt(i);
+                    setFont(context, child);
+                }
+            } else if (v instanceof TextView) {
+                ((TextView) v).setTypeface(Typeface.createFromAsset(context.getAssets(), "font/Bold.ttf"));
+                v.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                ((TextView) v).setGravity(View.TEXT_ALIGNMENT_CENTER);
+
+            }
+        } catch (Exception e) {
+        }
 
     }
 

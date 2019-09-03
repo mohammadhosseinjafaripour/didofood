@@ -112,4 +112,5 @@
         <item name="android:windowBackground">@drawable/background__splash</item>
     </style>
 
+
 </resources>

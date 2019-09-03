@@ -227,7 +227,7 @@
                                         android:layout_above="@id/male_line"
                                         android:layout_alignParentRight="true"
                                         android:layout_marginBottom="10dp"
-                                        android:src="@drawable/ic_plus" />
+                                        android:src="@drawable/ic_men" />
 
                                     <TextView
                                         android:id="@+id/male_tv"
@@ -270,7 +270,7 @@
                                         android:layout_above="@id/female_line"
                                         android:layout_alignParentRight="true"
                                         android:layout_marginBottom="10dp"
-                                        android:src="@drawable/ic_plus"
+                                        android:src="@drawable/ic_women"
                                         android:tint="#A4A4A4" />
 
                                     <TextView

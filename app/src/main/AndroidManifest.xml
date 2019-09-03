@@ -141,7 +141,15 @@
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyAXm9GGAqh-wWjiJJVQCobUcCZjK7rcFhM" />
 
-        <activity android:name=".SingleResturanActivity"></activity>
+        <activity android:name=".SingleResturanActivity">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
         <activity android:name=".Activity.NotificationListActivity"></activity>
 
         <meta-data
@@ -165,11 +173,7 @@
 
         <activity android:name=".Activity.RestaurantListSearch">
 
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
 
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
 
         </activity>
     </application>
