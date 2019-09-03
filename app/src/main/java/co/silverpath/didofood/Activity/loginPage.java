@@ -157,7 +157,6 @@ public class loginPage extends Activity implements View.OnClickListener {
 //        Log.i("SharedPreference",""+SharedPreference.getInstance().getIsLogin());
 //        Log.i("SharedPreference",""+SharedPreference.getInstance().getRefreshToken());
 
-        verificationCodeEditText.setText(4444);
          smsVerifyCatcher = new SmsVerifyCatcher(this, new OnSmsCatchListener<String>() {
             @Override
             public void onSmsCatch(String message) {

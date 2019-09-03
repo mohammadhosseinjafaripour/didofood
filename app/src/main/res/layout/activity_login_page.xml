@@ -148,7 +148,7 @@
                     android:layout_height="wrap_content"
                     android:text="دیدو فود"
                     android:textAppearance="@style/TextAppearance.Heavy"
-                    android:textColor="#292f54"
+                    android:textColor="#ffffff"
                     android:textSize="34dp" />
 
                 <TextView
@@ -159,7 +159,7 @@
                     android:layout_marginBottom="25dp"
                     android:text="نمایی متفاوت از رستوران ها"
                     android:textAppearance="@style/TextAppearance.Regular"
-                    android:textColor="#292f54"
+                    android:textColor="#ffffff"
                     android:textSize="25dp" />
 
 
@@ -281,7 +281,7 @@
                     android:layout_marginLeft="20dp"
                     android:layout_marginRight="20dp"
                     android:layout_marginBottom="52dp"
-                    android:background="@drawable/btn_with_corner"
+                    android:background="@drawable/btn_with_corner_blue"
                     android:gravity="center_vertical">
 
 

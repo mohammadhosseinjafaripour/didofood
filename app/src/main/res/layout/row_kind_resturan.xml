@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="120dp"
+    android:layout_width="125dp"
     android:layout_height="157dp"
     android:gravity="center_horizontal"
     android:orientation="vertical">
@@ -12,6 +12,7 @@
         android:layout_height="113dp"
         android:clipChildren="false"
         android:clipToPadding="false"
+        android:layout_gravity="center_horizontal"
         android:divider="@android:color/transparent"
         android:dividerHeight="0.0px"
         android:elevation="8dp"
@@ -32,6 +33,7 @@
 
 
     <TextView
+        android:layout_marginTop="16dp"
         android:id="@+id/titleResturan"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

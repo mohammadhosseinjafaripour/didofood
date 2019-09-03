@@ -59,7 +59,7 @@ public class RestaurantListSearch extends AppCompatActivity implements View.OnCl
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    setContentView(R.layout.activity_main_restoran_montakhab);
+    setContentView(R.layout.activity_main_restoran_search);
     initViews();
 
 //    this.items = createItems();
@@ -162,8 +162,8 @@ public class RestaurantListSearch extends AppCompatActivity implements View.OnCl
 
     recyclerView = (RecyclerView) findViewById(R.id.recycler_view);
     progressBar = (ProgressBar) findViewById(R.id.progress_bar);
-    buttenBack = findViewById(R.id.buttenBackMontkhab);
-    buttenBack.setOnClickListener(this);
+//    buttenBack = findViewById(R.id.buttenBackMontkhab);
+//    buttenBack.setOnClickListener(this);
   }
 
   private void initRecyclerView() {

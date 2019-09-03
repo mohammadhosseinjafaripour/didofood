@@ -106,11 +106,7 @@
             android:name=".Activity.loginPage"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
 
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
         </activity>
         <activity
             android:name=".Activity.List_kind_foot"
@@ -166,7 +162,16 @@
 
         <activity android:name=".OrderFoodActivity" />
         <activity android:name=".ReserveSingleActivity"></activity>
-        <activity android:name=".Activity.RestaurantListSearch"></activity>
+
+        <activity android:name=".Activity.RestaurantListSearch">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
     </application>
 
 

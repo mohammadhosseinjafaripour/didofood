@@ -7,6 +7,8 @@ import java.util.List;
 
 import co.silverpath.didofood.api.ApiService2;
 import co.silverpath.didofood.api.ServiceGenerator2;
+import co.silverpath.didofood.api.models.request.RequestgetAdsBannersSlider;
+import co.silverpath.didofood.api.models.result.GetAdsBannersSliderResult;
 import co.silverpath.didofood.api.models.result.KindOfFood;
 import co.silverpath.didofood.preference.SharedPreference;
 import co.silverpath.didofood.utils.SpUtils;
@@ -25,17 +27,17 @@ public class didoAdsBanners {
 
 
 
-    public void get_ads_banners(final IApiResult<List<KindOfFood>> result) {
+    public void get_ads_banners(RequestgetAdsBannersSlider requestgetAdsBannersSlider,final IApiResult<List<GetAdsBannersSliderResult>> result) {
         if (SpUtils.isNetworkAvailable(context)) {
             ServiceGenerator2 serviceGenerator2 = new ServiceGenerator2();
 //            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer "+ SharedPreference.getInstance().getAccessToken());
             ApiService2 apiService2 = serviceGenerator2.createService(ApiService2.class, token);
 
 
-            Call<List<KindOfFood>> call = apiService2.get_kindOfFood();
-            call.enqueue(new Callback<List<KindOfFood>>() {
+            Call<List<GetAdsBannersSliderResult>> call = apiService2.get_ads_banners(requestgetAdsBannersSlider);
+            call.enqueue(new Callback<List<GetAdsBannersSliderResult>>() {
                 @Override
-                public void onResponse(Call<List<KindOfFood>> call, Response<List<KindOfFood>> response) {
+                public void onResponse(Call<List<GetAdsBannersSliderResult>> call, Response<List<GetAdsBannersSliderResult>> response) {
 
 
                     if (!response.isSuccessful()) {
@@ -53,7 +55,7 @@ public class didoAdsBanners {
                 }
 
                 @Override
-                public void onFailure(Call<List<KindOfFood>> call, Throwable t) {
+                public void onFailure(Call<List<GetAdsBannersSliderResult>> call, Throwable t) {
                     Log.e("faile","fasss");
                 }
             });
