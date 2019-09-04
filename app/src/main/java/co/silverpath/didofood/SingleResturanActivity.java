@@ -14,6 +14,7 @@ import android.net.Uri;
 import android.opengl.GLSurfaceView;
 import android.os.Bundle;
 import android.os.Environment;
+import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.Animation;
@@ -53,6 +54,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+import co.silverpath.didofood.api.models.result.getStoreServicesList;
+import co.silverpath.didofood.api.services.IApiResult;
+import co.silverpath.didofood.api.services.didoResturantFoodList;
 import co.silverpath.didofood.utils.ColorAnimator;
 import co.silverpath.didofood.utils.Utils;
 import es.dmoral.toasty.Toasty;
@@ -60,6 +64,8 @@ import ir.mirrajabi.persiancalendar.PersianCalendarView;
 import ir.mirrajabi.persiancalendar.core.PersianCalendarHandler;
 import ir.mirrajabi.persiancalendar.core.models.PersianDate;
 import pl.rjuszczyk.panorama.viewer.PanoramaGLSurfaceView;
+import retrofit2.Call;
+import retrofit2.Response;
 import uk.co.chrisjenx.calligraphy.CalligraphyContextWrapper;
 
 import static co.silverpath.didofood.AppBarStateChangeListener.State.COLLAPSED;
@@ -142,6 +148,8 @@ public class SingleResturanActivity extends AppCompatActivity {
 
         Utils utils = new Utils();
         utils.payResultAlert(SingleResturanActivity.this, false, null);
+
+        GetRestaurantFood("1");
 
 
     }
@@ -238,13 +246,13 @@ public class SingleResturanActivity extends AppCompatActivity {
                     back.setColorFilter(getResources().getColor(android.R.color.black), PorterDuff.Mode.SRC_IN);
                     threedot.setColorFilter(getResources().getColor(android.R.color.black), PorterDuff.Mode.SRC_IN);
                     like.setColorFilter(getResources().getColor(android.R.color.black), PorterDuff.Mode.SRC_IN);
-                   // card_on_scroll.setCardBackgroundColor(getResources().getColor(R.color.white));
+                    // card_on_scroll.setCardBackgroundColor(getResources().getColor(R.color.white));
                     is_collapsed = true;
                 } else if (state == EXPANDED) {
                     back.setColorFilter(getResources().getColor(android.R.color.white), PorterDuff.Mode.SRC_IN);
                     threedot.setColorFilter(getResources().getColor(android.R.color.white), PorterDuff.Mode.SRC_IN);
                     like.setColorFilter(getResources().getColor(android.R.color.white), PorterDuff.Mode.SRC_IN);
-                   // card_on_scroll.setCardBackgroundColor(getResources().getColor(R.color.transparent));
+                    // card_on_scroll.setCardBackgroundColor(getResources().getColor(R.color.transparent));
                     is_collapsed = false;
                 }
                 LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
@@ -252,9 +260,6 @@ public class SingleResturanActivity extends AppCompatActivity {
                 tables_linear.setLayoutParams(params);
                 information_linear.setLayoutParams(params);
                 opinion_linear.setLayoutParams(params);
-                /*tables_linear2.setLayoutParams(params);
-                information_linear2.setLayoutParams(params);
-                opinion_linear2.setLayoutParams(params);*/
 
 
                /* if (offset == 0) {
@@ -272,7 +277,6 @@ public class SingleResturanActivity extends AppCompatActivity {
 
                 }
                 Toast.makeText(SingleResturanActivity.this, "" + percentage, Toast.LENGTH_SHORT).show();
-
 
 
             }
@@ -1010,5 +1014,44 @@ public class SingleResturanActivity extends AppCompatActivity {
         }
 
     }
+
+    private void GetRestaurantFood(String store_id) {
+
+//        spLoader();
+        new didoResturantFoodList(SingleResturanActivity.this).get_services_list(new IApiResult<List<getStoreServicesList>>() {
+            @Override
+            public void onResponse(Call<List<getStoreServicesList>> call, Response<List<getStoreServicesList>> response, boolean Successfull) {
+                if (Successfull) {
+//                    spLoader.dismiss();
+
+
+                    Log.i("getDocsCategoriesList", "yes");
+                    List<getStoreServicesList> getStoreServicesLists = response.body();
+
+                    for (int i = 0; i < getStoreServicesLists.size(); i++) {
+                        getStoreServicesList getStoreServicesList = getStoreServicesLists.get(i);
+                    }
+
+
+                } else {
+                    Log.i("getDocsCategoriesList", "no1");
+//                    spLoader.dismiss();
+                }
+            }
+
+            @Override
+            public void onFailure() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no2");
+            }
+
+            @Override
+            public void unableToConnection() {
+//                spLoader.dismiss();
+                Log.i("getDocsCategoriesList", "no3");
+            }
+        }, store_id);
+    }
+
 
 }

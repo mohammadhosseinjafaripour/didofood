@@ -12,11 +12,15 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static final int DB_VERSION = 1;
     private static final String DB_NAME = "db";
     private static final String TABLE_AR = "tbl_ar";
+    private static final String TABLE_CART = "tbl_cart";
     private static final String KEY_ID = "id";
     private static final String KEY_AR_DOWNLOAD_STATUS = "ar_download_status";
     private static final String KEY_AR_EXIST = "ar_exist";
     private static final String KEY_STORE_ID = "store_id";
     private static final String KEY_AR_GUID = "ar_guid";// the name of each folder for ar files
+    private static final String KEY_CART_TITLE = "cart_title";
+    private static final String KEY_CART_SUBTITLE = "cart_sub_title";
+    //private static final String KEY_CART_SUBTITLE = "cart_sub_title";
 
 
     public DatabaseHelper(Context context) {
