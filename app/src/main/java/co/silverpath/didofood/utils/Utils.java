@@ -149,7 +149,8 @@ public class Utils {
             title_tv.setMovementMethod(LinkMovementMethod.getInstance());
             title_tv.setHighlightColor(Color.TRANSPARENT);
             title_tv.setEnabled(true);
-        } //unsuccessful
+        }
+        //unsuccessful
         else {
             unsuccessful_linear.setVisibility(View.VISIBLE);
             cancel.setOnClickListener(v -> {
