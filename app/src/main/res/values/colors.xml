@@ -21,6 +21,8 @@
     <color name="gray_dark">#A4A4A4</color>
 
     <color name="gray_res">#97a9bc</color>
+    <color name="success_dialog">#8fcb51</color>
+    <color name="failed_dialog">#f05050</color>
 
 
 </resources>

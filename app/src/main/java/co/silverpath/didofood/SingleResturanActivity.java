@@ -1,7 +1,6 @@
 package co.silverpath.didofood;
 
 import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
 import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
 import android.content.Context;
@@ -15,7 +14,6 @@ import android.net.Uri;
 import android.opengl.GLSurfaceView;
 import android.os.Bundle;
 import android.os.Environment;
-import android.util.DisplayMetrics;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.Animation;
@@ -48,7 +46,6 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.google.android.material.appbar.AppBarLayout;
-import com.google.android.material.internal.BaselineLayout;
 
 import java.io.File;
 import java.lang.reflect.Field;
@@ -57,6 +54,7 @@ import java.util.HashMap;
 import java.util.List;
 
 import co.silverpath.didofood.utils.ColorAnimator;
+import co.silverpath.didofood.utils.Utils;
 import es.dmoral.toasty.Toasty;
 import ir.mirrajabi.persiancalendar.PersianCalendarView;
 import ir.mirrajabi.persiancalendar.core.PersianCalendarHandler;
@@ -96,10 +94,12 @@ public class SingleResturanActivity extends AppCompatActivity {
 
     /*reserve_tab*/
 
-    Button information, tables, comments;
+    Button information, tables, comments, information2, tables2, comments2;
     Boolean flag_info = false, flag_tables = true, flag_comments = false;
+    Boolean flag_info2 = false, flag_tables2 = true, flag_comments2 = false;
     int animation_time = 200;
     LinearLayout tables_linear, information_linear, opinion_linear;
+    LinearLayout tables_linear2, information_linear2, opinion_linear2;
     ImageView prev, next, decrease, increase;
     TextView dayofyear, reservation_count;
     PersianCalendarView persian_calendar;
@@ -138,6 +138,10 @@ public class SingleResturanActivity extends AppCompatActivity {
         timeDeIncrease();
 
         setFont(SingleResturanActivity.this, curvedBottomNavigationView);
+
+
+        Utils utils = new Utils();
+        utils.payResultAlert(SingleResturanActivity.this, false, null);
 
 
     }
@@ -246,6 +250,9 @@ public class SingleResturanActivity extends AppCompatActivity {
                 tables_linear.setLayoutParams(params);
                 information_linear.setLayoutParams(params);
                 opinion_linear.setLayoutParams(params);
+                /*tables_linear2.setLayoutParams(params);
+                information_linear2.setLayoutParams(params);
+                opinion_linear2.setLayoutParams(params);*/
             }
         });
 
@@ -275,6 +282,32 @@ public class SingleResturanActivity extends AppCompatActivity {
             }
         });
 
+        information2.setOnClickListener(v -> {
+            informationAnimation2(v);
+            if (flag_info2) {
+                information_linear2.setVisibility(View.VISIBLE);
+                tables_linear2.setVisibility(View.GONE);
+                opinion_linear2.setVisibility(View.GONE);
+            }
+
+        });
+        tables2.setOnClickListener(v -> {
+            tablesAnimation2(v);
+            if (flag_tables2) {
+                tables_linear2.setVisibility(View.VISIBLE);
+                information_linear2.setVisibility(View.GONE);
+                opinion_linear2.setVisibility(View.GONE);
+            }
+        });
+        comments2.setOnClickListener(v -> {
+            commentsAnimation2(v);
+            if (flag_comments2) {
+                information_linear2.setVisibility(View.GONE);
+                tables_linear2.setVisibility(View.GONE);
+                opinion_linear2.setVisibility(View.VISIBLE);
+            }
+        });
+
     }
 
     public void find() {
@@ -299,6 +332,15 @@ public class SingleResturanActivity extends AppCompatActivity {
         information_linear = findViewById(R.id.information_linear);
         tables_linear = findViewById(R.id.tables_linear);
         opinion_linear = findViewById(R.id.opinion_linear);
+
+
+        information2 = findViewById(R.id.information2);
+        tables2 = findViewById(R.id.tables2);
+        comments2 = findViewById(R.id.comments2);
+
+        information_linear2 = findViewById(R.id.information_linear2);
+        tables_linear2 = findViewById(R.id.menu_linear);
+        opinion_linear2 = findViewById(R.id.opinion_linear2);
 
         next = findViewById(R.id.next);
         prev = findViewById(R.id.prev);
@@ -689,6 +731,130 @@ public class SingleResturanActivity extends AppCompatActivity {
             });
         }
         flag_comments = true;
+
+    }
+
+
+    public void informationAnimation2(View v) {
+        if (flag_comments2 || flag_tables2) {
+            comments2.setBackgroundResource(R.drawable.circle_btn_reserve_gray);
+            comments2.setTextColor(Color.parseColor("#80000000"));
+            tables2.setBackgroundResource(R.drawable.circle_btn_reserve_gray);
+            tables2.setTextColor(Color.parseColor("#80000000"));
+            flag_tables2 = false;
+            flag_comments2 = false;
+        }
+
+        if (!flag_info2) {
+            ObjectAnimator animator = ColorAnimator.ofBackgroundColor(v, getResources().getColor(R.color.btn_gray), getResources().getColor(R.color.btn_cyan));
+            animator.setDuration(animation_time);
+            animator.start();
+            animator.addListener(new Animator.AnimatorListener() {
+                @Override
+                public void onAnimationStart(Animator animation) {
+
+                }
+
+                @Override
+                public void onAnimationEnd(Animator animation) {
+                    information2.setBackgroundResource(R.drawable.circle_btn_reserve);
+                    information2.setTextColor(getResources().getColor(android.R.color.white));
+                }
+
+                @Override
+                public void onAnimationCancel(Animator animation) {
+
+                }
+
+                @Override
+                public void onAnimationRepeat(Animator animation) {
+
+                }
+            });
+        }
+        flag_info2 = true;
+
+    }
+
+    public void tablesAnimation2(View v) {
+        if (flag_comments2 || flag_info2) {
+            comments2.setBackgroundResource(R.drawable.circle_btn_reserve_gray);
+            comments2.setTextColor(Color.parseColor("#80000000"));
+            information2.setBackgroundResource(R.drawable.circle_btn_reserve_gray);
+            information2.setTextColor(Color.parseColor("#80000000"));
+            flag_info2 = false;
+            flag_comments2 = false;
+        }
+
+        if (!flag_tables2) {
+            ObjectAnimator animator = ColorAnimator.ofBackgroundColor(v, getResources().getColor(R.color.btn_gray), getResources().getColor(R.color.btn_cyan));
+            animator.setDuration(animation_time);
+            animator.start();
+            animator.addListener(new Animator.AnimatorListener() {
+                @Override
+                public void onAnimationStart(Animator animation) {
+
+                }
+
+                @Override
+                public void onAnimationEnd(Animator animation) {
+                    tables2.setBackgroundResource(R.drawable.circle_btn_reserve);
+                    tables2.setTextColor(getResources().getColor(android.R.color.white));
+                }
+
+                @Override
+                public void onAnimationCancel(Animator animation) {
+
+                }
+
+                @Override
+                public void onAnimationRepeat(Animator animation) {
+
+                }
+            });
+        }
+        flag_tables2 = true;
+
+    }
+
+    public void commentsAnimation2(View v) {
+        if (flag_tables2 || flag_info2) {
+            tables2.setBackgroundResource(R.drawable.circle_btn_reserve_gray);
+            tables2.setTextColor(Color.parseColor("#80000000"));
+            information2.setBackgroundResource(R.drawable.circle_btn_reserve_gray);
+            information2.setTextColor(Color.parseColor("#80000000"));
+            flag_info2 = false;
+            flag_tables2 = false;
+        }
+
+        if (!flag_comments2) {
+            ObjectAnimator animator = ColorAnimator.ofBackgroundColor(v, getResources().getColor(R.color.btn_gray), getResources().getColor(R.color.btn_cyan));
+            animator.setDuration(animation_time);
+            animator.start();
+            animator.addListener(new Animator.AnimatorListener() {
+                @Override
+                public void onAnimationStart(Animator animation) {
+
+                }
+
+                @Override
+                public void onAnimationEnd(Animator animation) {
+                    comments2.setBackgroundResource(R.drawable.circle_btn_reserve);
+                    comments2.setTextColor(getResources().getColor(android.R.color.white));
+                }
+
+                @Override
+                public void onAnimationCancel(Animator animation) {
+
+                }
+
+                @Override
+                public void onAnimationRepeat(Animator animation) {
+
+                }
+            });
+        }
+        flag_comments2 = true;
 
     }
 
