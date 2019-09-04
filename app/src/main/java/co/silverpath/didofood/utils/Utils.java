@@ -193,4 +193,13 @@ public class Utils {
 
     }
 
+    public Dialog inRestaurant(Activity context) {
+        Dialog dialog = new Dialog(context);
+        dialog.setContentView(R.layout.dialog_in_restaurant);
+
+
+        dialog.show();
+        return dialog;
+    }
+
 }

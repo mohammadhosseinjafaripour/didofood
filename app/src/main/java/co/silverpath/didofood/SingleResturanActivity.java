@@ -89,7 +89,7 @@ public class SingleResturanActivity extends AppCompatActivity {
     private MDVRLibrary mVRLibrary;
     MediaPlayerWrapper mMediaPlayerWrapper = new MediaPlayerWrapper();
     CardView card_on_scroll;
-    LinearLayout reserve_full_tab;
+    LinearLayout reserve_full_tab, order_full_tab;
 
 
     /*reserve_tab*/
@@ -171,6 +171,7 @@ public class SingleResturanActivity extends AppCompatActivity {
                     reserve_line.setVisibility(View.VISIBLE);
                     order_line.setVisibility(View.INVISIBLE);
                     reserve_full_tab.setVisibility(View.VISIBLE);
+                    order_full_tab.setVisibility(View.GONE);
                     params = (ViewGroup.MarginLayoutParams) collapsing_toolbar.getLayoutParams();
                     if (margin_bottom == 0) {
                         margin_bottom = params.bottomMargin;
@@ -188,9 +189,10 @@ public class SingleResturanActivity extends AppCompatActivity {
                     reserve_line.setVisibility(View.INVISIBLE);
                     order_line.setVisibility(View.VISIBLE);
                     reserve_full_tab.setVisibility(View.GONE);
+                    order_full_tab.setVisibility(View.VISIBLE);
                     params = (ViewGroup.MarginLayoutParams) collapsing_toolbar.getLayoutParams();
                     margin_bottom = params.bottomMargin;
-                    params.setMargins(params.leftMargin, params.topMargin, params.topMargin, 0);
+                    params.setMargins(params.leftMargin, params.topMargin, params.topMargin, margin_bottom);
                     collapsing_toolbar.setLayoutParams(params);
                     expand();
                     is_collapsed = true;
@@ -236,13 +238,13 @@ public class SingleResturanActivity extends AppCompatActivity {
                     back.setColorFilter(getResources().getColor(android.R.color.black), PorterDuff.Mode.SRC_IN);
                     threedot.setColorFilter(getResources().getColor(android.R.color.black), PorterDuff.Mode.SRC_IN);
                     like.setColorFilter(getResources().getColor(android.R.color.black), PorterDuff.Mode.SRC_IN);
-                    card_on_scroll.setCardBackgroundColor(getResources().getColor(R.color.white));
+                   // card_on_scroll.setCardBackgroundColor(getResources().getColor(R.color.white));
                     is_collapsed = true;
                 } else if (state == EXPANDED) {
                     back.setColorFilter(getResources().getColor(android.R.color.white), PorterDuff.Mode.SRC_IN);
                     threedot.setColorFilter(getResources().getColor(android.R.color.white), PorterDuff.Mode.SRC_IN);
                     like.setColorFilter(getResources().getColor(android.R.color.white), PorterDuff.Mode.SRC_IN);
-                    card_on_scroll.setCardBackgroundColor(getResources().getColor(R.color.transparent));
+                   // card_on_scroll.setCardBackgroundColor(getResources().getColor(R.color.transparent));
                     is_collapsed = false;
                 }
                 LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
@@ -253,6 +255,26 @@ public class SingleResturanActivity extends AppCompatActivity {
                 /*tables_linear2.setLayoutParams(params);
                 information_linear2.setLayoutParams(params);
                 opinion_linear2.setLayoutParams(params);*/
+
+
+               /* if (offset == 0) {
+                    findViewById(R.id.view_to_hide).animate().alpha(1.0f).setDuration(500);
+                } else {
+                    findViewById(R.id.view_to_hide).animate().alpha(0.0f).setDuration(500);
+                }*/
+
+                double percentage = (double) Math.abs(offset) / collapsing_toolbar_appbarlayout.getHeight();
+                if (percentage > 0.03) {
+                    findViewById(R.id.view_to_hide).animate().alpha(0.0f).setDuration(500);
+
+                } else {
+                    findViewById(R.id.view_to_hide).animate().alpha(1.0f).setDuration(500);
+
+                }
+                Toast.makeText(SingleResturanActivity.this, "" + percentage, Toast.LENGTH_SHORT).show();
+
+
+
             }
         });
 
@@ -323,7 +345,6 @@ public class SingleResturanActivity extends AppCompatActivity {
         panorama = findViewById(R.id.panorama);
         glSurfaceView = findViewById(R.id.glSurfaceView);
         relative_order = findViewById(R.id.relative_order);
-        card_on_scroll = findViewById(R.id.card_on_scroll);
         /*reserve tab*/
         information = findViewById(R.id.information);
         tables = findViewById(R.id.tables);
@@ -352,6 +373,7 @@ public class SingleResturanActivity extends AppCompatActivity {
         increase = findViewById(R.id.increase);
         reservation_count = findViewById(R.id.reservation_count);
         reserve_full_tab = findViewById(R.id.reserve_full_tab);
+        order_full_tab = findViewById(R.id.order_full_tab);
         collapsing_toolbar = findViewById(R.id.collapsing_toolbar);
 
 
