@@ -14,6 +14,7 @@ import android.net.Uri;
 import android.opengl.GLSurfaceView;
 import android.os.Bundle;
 import android.os.Environment;
+import android.os.Handler;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
@@ -97,6 +98,10 @@ public class SingleResturanActivity extends AppCompatActivity {
     CardView card_on_scroll;
     LinearLayout reserve_full_tab, order_full_tab;
 
+    private int mLastFirstVisibleItem;
+
+    public Boolean description_view = false, description_view2 = false;
+
 
     /*reserve_tab*/
 
@@ -179,6 +184,7 @@ public class SingleResturanActivity extends AppCompatActivity {
                     reserve_line.setVisibility(View.VISIBLE);
                     order_line.setVisibility(View.INVISIBLE);
                     reserve_full_tab.setVisibility(View.VISIBLE);
+                    relative_order.setVisibility(View.VISIBLE);
                     order_full_tab.setVisibility(View.GONE);
                     params = (ViewGroup.MarginLayoutParams) collapsing_toolbar.getLayoutParams();
                     if (margin_bottom == 0) {
@@ -269,13 +275,13 @@ public class SingleResturanActivity extends AppCompatActivity {
                 }*/
 
                 double percentage = (double) Math.abs(offset) / collapsing_toolbar_appbarlayout.getHeight();
-                if (percentage > 0.03) {
+               /* if (percentage > 0.03) {
                     findViewById(R.id.view_to_hide).animate().alpha(0.0f).setDuration(500);
 
                 } else {
                     findViewById(R.id.view_to_hide).animate().alpha(1.0f).setDuration(500);
 
-                }
+                }*/
                 Toast.makeText(SingleResturanActivity.this, "" + percentage, Toast.LENGTH_SHORT).show();
 
 
@@ -568,6 +574,9 @@ public class SingleResturanActivity extends AppCompatActivity {
 
         ListAdapter customAdapter = new ListAdapter(this, R.layout.resturant_model, restaurantMainModels);
         ViewCompat.setNestedScrollingEnabled(main, true);
+        main.setNestedScrollingEnabled(true);
+        main.startNestedScroll(View.OVER_SCROLL_ALWAYS);
+
 
         main.setAdapter(customAdapter);
 
@@ -588,9 +597,29 @@ public class SingleResturanActivity extends AppCompatActivity {
 
             @Override
             public void onScroll(AbsListView view, int firstVisibleItem, int visibleItemCount, int totalItemCount) {
+                if (mLastFirstVisibleItem < firstVisibleItem) {
+                    Log.i("SCROLLING DOWN", "TRUE");
+
+                    relative_order.setVisibility(View.GONE);
+
+
+                }
+                if (mLastFirstVisibleItem > firstVisibleItem) {
+                    if (firstVisibleItem == 0) {
+                        if (!description_view) {
+                            relative_order.setVisibility(View.VISIBLE);
+                            description_view = true;
+                            resetBoolean();
+                        }
+
+                    }
+                    Log.i("SCROLLING UP", "TRUE");
+                }
+                mLastFirstVisibleItem = firstVisibleItem;
 
             }
         });
+
 
 
         /*main.addOnScrollListener(new RecyclerView.OnScrollListener() {
@@ -613,6 +642,16 @@ public class SingleResturanActivity extends AppCompatActivity {
 
     }
 
+
+    public void resetBoolean() {
+        Handler handler = new Handler();
+        handler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                description_view = false;
+            }
+        }, 2000);
+    }
 
     public static void setNumberPickerTextColor(NumberPicker numberPicker, int color) {
 

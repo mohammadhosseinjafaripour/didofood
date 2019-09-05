@@ -2,13 +2,15 @@
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
 
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/collapsing_toolbar_appbarlayout"
         android:layout_width="match_parent"
-        android:layout_height="800dp">
+        android:layout_height="match_parent"
+        android:fitsSystemWindows="true">
 
         <!--  app:contentScrim : The Toolbar color when the
               collapsing toolbar is collapsed. -->
@@ -48,127 +50,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="50dp"
                     android:layout_alignParentBottom="true" />
-
-                <!--it was here-->
-
-                <RelativeLayout
-                    android:id="@+id/view_to_hide"
-                    android:layout_width="match_parent"
-                    android:layout_height="200dp"
-                    android:layout_above="@id/fake_view"
-                    android:background="@drawable/card_corner">
-
-                    <!--fake layout-->
-                    <androidx.cardview.widget.CardView
-                        android:id="@+id/view2"
-                        android:layout_width="91dp"
-                        android:layout_height="91dp"
-                        android:layout_alignParentRight="true"
-                        android:layout_marginTop="15dp"
-                        android:layout_marginRight="20dp"
-                        android:elevation="12dp"
-                        android:innerRadius="0dp"
-                        android:shape="ring"
-                        android:thicknessRatio="1.9"
-                        app:cardCornerRadius="60dp"
-                        app:cardElevation="0dp">
-
-                        <ImageView
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/ic_burger" />
-
-                    </androidx.cardview.widget.CardView>
-
-
-                    <TextView
-                        android:id="@+id/res_title"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="30dp"
-                        android:layout_marginRight="20dp"
-                        android:layout_toLeftOf="@id/view2"
-                        android:gravity="center"
-                        android:text="رستوران ملک"
-                        android:textAppearance="@style/TextAppearance.Heavy"
-                        android:textColor="@android:color/black"
-                        android:textSize="25sp"
-                        android:textStyle="bold" />
-
-
-                    <LinearLayout
-                        android:id="@+id/fake_linear"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@+id/res_title"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="8dp"
-                        android:gravity="center"
-                        android:orientation="horizontal">
-
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="top"
-                            android:layout_marginRight="5dp"
-                            android:layout_weight="0.2"
-                            android:gravity="right"
-                            android:text="4.0"
-                            android:textAppearance="@style/TextAppearance.Bold"
-                            android:textColor="@android:color/black" />
-
-                        <RatingBar
-                            android:id="@+id/rating"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:isIndicator="true"
-                            android:max="5"
-                            android:progressBackgroundTint="#33000000"
-                            android:progressTint="#ffbc40"
-                            android:rating="4"
-                            android:scaleX=".4"
-                            android:scaleY=".4"
-                            android:stepSize="0.5"
-                            android:transformPivotX="0dp"
-                            android:transformPivotY="0dp" />
-                    </LinearLayout>
-
-
-                    <TextView
-                        android:id="@+id/content"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@+id/fake_linear"
-                        android:layout_marginLeft="20dp"
-                        android:layout_marginTop="20dp"
-                        android:layout_marginRight="20dp"
-                        android:gravity="right"
-                        android:lineSpacingExtra="5sp"
-                        android:text="مطالعه ی مغز انسان در حالت سکوت روان در مراقبه، از مزایای این رشته در کنترل توجه و احساسات حمایت میکند.
- این تحقیق توسط دانشگاه لااگاناانجام شده است، در همکاری با دانشگاه  کاستلو، موسسه ماکس "
-                        android:textAppearance="@style/TextAppearance.Regular"
-                        android:textColor="#000000" />
-
-                    <TextView
-                        android:id="@+id/price_to_send"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@+id/content"
-                        android:layout_marginLeft="20dp"
-                        android:layout_marginTop="5dp"
-                        android:layout_marginRight="20dp"
-                        android:gravity="right"
-                        android:text="هزینه ارسال : ۵۰۰۰,۰۰۰,۰۰ تومان"
-                        android:textAppearance="@style/TextAppearance.Regular"
-                        android:textColor="#ffab41"
-                        android:textSize="16dp" />
-
-
-                </RelativeLayout>
 
             </RelativeLayout>
 
@@ -233,7 +114,8 @@
                 android:layout_marginTop="10dp"
                 android:layout_marginRight="10dp"
                 android:layout_marginBottom="10dp"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                app:layout_collapseMode="pin">
 
 
                 <LinearLayout
@@ -279,7 +161,6 @@
 
             </LinearLayout>
 
-
             <!--tabs order-->
             <LinearLayout
                 android:id="@+id/order_full_tab"
@@ -291,7 +172,8 @@
                 android:layout_marginRight="10dp"
                 android:layout_marginBottom="10dp"
                 android:orientation="horizontal"
-                android:visibility="gone">
+                android:visibility="gone"
+                app:layout_collapseMode="pin">
 
 
                 <LinearLayout
@@ -353,6 +235,7 @@
         android:layout_marginBottom="-30dp"
         android:elevation="5dp"
         android:fillViewport="true"
+        app:behavior_overlapTop="150dp"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
 
@@ -360,6 +243,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
+
 
 
             <RelativeLayout
@@ -1046,7 +930,7 @@
                 android:orientation="vertical"
                 android:visibility="gone">
 
-                <!--fist-->
+
 
 
                 <!--section tables-->
@@ -1054,15 +938,14 @@
                 <LinearLayout
                     android:id="@+id/menu_linear"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:orientation="vertical"
                     android:visibility="visible">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:orientation="horizontal"
-                        app:layout_collapseMode="pin">
+                        android:orientation="horizontal">
 
                         <androidx.recyclerview.widget.RecyclerView
                             android:id="@+id/side"
@@ -1070,7 +953,8 @@
                             android:layout_height="match_parent"
                             android:layout_marginBottom="85dp"
                             android:layout_weight="0.1"
-                            android:visibility="visible"></androidx.recyclerview.widget.RecyclerView>
+                            android:visibility="visible"
+                            app:layout_behavior="@string/appbar_scrolling_view_behavior"></androidx.recyclerview.widget.RecyclerView>
 
 
                         <ListView
@@ -1082,7 +966,10 @@
                             android:layout_marginBottom="85dp"
                             android:layout_weight="0.8"
                             android:animateLayoutChanges="false"
-                            android:scrollbars="none"></ListView>
+                            android:scrollbars="none"
+                            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+                        </ListView>
 
 
                     </LinearLayout>
@@ -1436,6 +1323,7 @@
 
 
             </LinearLayout>
+
 
         </LinearLayout>
 
