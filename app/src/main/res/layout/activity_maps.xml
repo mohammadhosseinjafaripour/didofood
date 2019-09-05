@@ -111,7 +111,7 @@
                 android:background="@drawable/btn_with_corner_blue"
                 android:gravity="center"/>
 
-            <silverpath.ir.pelart_client.custom_text.textview.IranSansTextView
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:id="@+id/address"
@@ -189,7 +189,7 @@
             android:id="@+id/back"
             />
 
-        <silverpath.ir.pelart_client.custom_text.textview.IranSansBoldTextView
+        <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:id="@+id/gps_txt"

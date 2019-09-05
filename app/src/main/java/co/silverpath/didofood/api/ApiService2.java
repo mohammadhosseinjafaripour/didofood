@@ -11,7 +11,9 @@ import co.silverpath.didofood.api.models.request.InsertUserAvatarRequest;
 import co.silverpath.didofood.api.models.request.RemoveFavoriteStoreRequest;
 import co.silverpath.didofood.api.models.request.RequestGetStoreList;
 import co.silverpath.didofood.api.models.request.RequestgetAdsBannersSlider;
+
 import co.silverpath.didofood.api.models.request.UpdateCustomerAddressRequest;
+import co.silverpath.didofood.api.models.request.deleteUserAvatarRequest;
 import co.silverpath.didofood.api.models.result.FavoriteStoresResult;
 import co.silverpath.didofood.api.models.result.GetAdsBannersSliderResult;
 import co.silverpath.didofood.api.models.result.GetCustomerAddressesResult;
@@ -19,6 +21,7 @@ import co.silverpath.didofood.api.models.result.GetCustomerProfileInfoResult;
 import co.silverpath.didofood.api.models.result.GetStoreListResult;
 import co.silverpath.didofood.api.models.result.IncreaseCustomerCreditResult;
 import co.silverpath.didofood.api.models.result.KindOfFood;
+import co.silverpath.didofood.api.models.result.NotificationList;
 import co.silverpath.didofood.api.models.result.KindOfFoodResult;
 import co.silverpath.didofood.api.models.result.NotificationList;
 import co.silverpath.didofood.api.models.result.getStoreServicesList;
@@ -78,6 +81,7 @@ public interface ApiService2 {
     Call<FavoriteStoresResult> get_favorite_stores(@Path("page_number") int page_number, @Path("page_size") int page_size);
 
 
+
     //    افزایش اعتبار
     @POST("Customers/increase_customer_credit")
     Call<IncreaseCustomerCreditResult> increase_customer_credit(@Body IncreaseCustomerCreditRequest increaseCustomerCreditRequest);
@@ -89,8 +93,12 @@ public interface ApiService2 {
     //    گرفتن آدرس
     @POST("Customers/get_customer_addresses")
     Call<GetCustomerAddressesResult> get_customer_addresses();
-
     //
+
+    //    حذف آدرس
+    @GET("Customers/delete_customer_address")
+    Call<Void> delete_customer_address(deleteUserAvatarRequest deleteUserAvatarRequest);
+
     //    آپدیت آدرس
     @PUT("Customers/update_customer_address")
     Call<String> update_customer_address(@Body UpdateCustomerAddressRequest updateCustomerAddressRequest);
@@ -117,5 +125,5 @@ public interface ApiService2 {
 
     //گرفتن انواع اسلایدر
     @POST("AdsBanners/get_ads_banners")
-    Call<List<GetAdsBannersSliderResult>> get_ads_banners(@Body RequestgetAdsBannersSlider requestgetAdsBannersSlider);
+    Call<List<GetAdsBannersSliderResult>> get_ads_banners(@Body RequestgetAdsBannersSlider  requestgetAdsBannersSlider);
 }

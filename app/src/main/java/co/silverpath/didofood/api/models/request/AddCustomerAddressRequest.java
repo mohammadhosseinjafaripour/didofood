@@ -1,80 +1,57 @@
 package co.silverpath.didofood.api.models.request;
 
-
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
 public class AddCustomerAddressRequest {
 
-    @SerializedName("country_id")
+    @SerializedName("country_name")
     @Expose
-    private Integer countryId;
-    @SerializedName("province_id")
+    private String countryName;
+    @SerializedName("province_name")
     @Expose
-    private Integer provinceId;
-    @SerializedName("city_id")
+    private String provinceName;
+    @SerializedName("city_name")
     @Expose
-    private Integer cityId;
-    @SerializedName("district_id")
-    @Expose
-    private Integer districtId;
-    @SerializedName("region_id")
-    @Expose
-    private Integer regionId;
+    private String cityName;
     @SerializedName("address")
     @Expose
     private String address;
-    @SerializedName("postal_code")
+    @SerializedName("latitude")
     @Expose
-    private String postalCode;
+    private Double latitude;
+    @SerializedName("longitude")
+    @Expose
+    private Double longitude;
     @SerializedName("phone")
     @Expose
     private String phone;
-    @SerializedName("latitude")
+    @SerializedName("postal_code")
     @Expose
-    private Integer latitude;
-    @SerializedName("longitude")
-    @Expose
-    private Integer longitude;
+    private String postalCode;
 
-    public Integer getCountryId() {
-        return countryId;
+    public String getCountryName() {
+        return countryName;
     }
 
-    public void setCountryId(Integer countryId) {
-        this.countryId = countryId;
+    public void setCountryName(String countryName) {
+        this.countryName = countryName;
     }
 
-    public Integer getProvinceId() {
-        return provinceId;
+    public String getProvinceName() {
+        return provinceName;
     }
 
-    public void setProvinceId(Integer provinceId) {
-        this.provinceId = provinceId;
+    public void setProvinceName(String provinceName) {
+        this.provinceName = provinceName;
     }
 
-    public Integer getCityId() {
-        return cityId;
+    public String getCityName() {
+        return cityName;
     }
 
-    public void setCityId(Integer cityId) {
-        this.cityId = cityId;
-    }
-
-    public Integer getDistrictId() {
-        return districtId;
-    }
-
-    public void setDistrictId(Integer districtId) {
-        this.districtId = districtId;
-    }
-
-    public Integer getRegionId() {
-        return regionId;
-    }
-
-    public void setRegionId(Integer regionId) {
-        this.regionId = regionId;
+    public void setCityName(String cityName) {
+        this.cityName = cityName;
     }
 
     public String getAddress() {
@@ -85,12 +62,20 @@ public class AddCustomerAddressRequest {
         this.address = address;
     }
 
-    public String getPostalCode() {
-        return postalCode;
+    public Double getLatitude() {
+        return latitude;
     }
 
-    public void setPostalCode(String postalCode) {
-        this.postalCode = postalCode;
+    public void setLatitude(Double latitude) {
+        this.latitude = latitude;
+    }
+
+    public Double getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(Double longitude) {
+        this.longitude = longitude;
     }
 
     public String getPhone() {
@@ -101,20 +86,12 @@ public class AddCustomerAddressRequest {
         this.phone = phone;
     }
 
-    public Integer getLatitude() {
-        return latitude;
+    public String getPostalCode() {
+        return postalCode;
     }
 
-    public void setLatitude(Integer latitude) {
-        this.latitude = latitude;
-    }
-
-    public Integer getLongitude() {
-        return longitude;
-    }
-
-    public void setLongitude(Integer longitude) {
-        this.longitude = longitude;
+    public void setPostalCode(String postalCode) {
+        this.postalCode = postalCode;
     }
 
 }

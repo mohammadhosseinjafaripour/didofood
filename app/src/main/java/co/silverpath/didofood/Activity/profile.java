@@ -173,76 +173,76 @@ public class profile extends AppCompatActivity implements View.OnClickListener {
     }
 
 
-    //    متدی اضافه کردن آدرس
-    private void add_customer_address() {
-//        spLoader();
-        AddCustomerAddressRequest addCustomerAddressRequest = null;
-        new didofoodCustomersService(this).add_customer_address(addCustomerAddressRequest, new IApiResult<String>() {
-            @Override
-            public void onResponse(Call<String> call, Response<String> response, boolean Successfull) {
-                if (Successfull) {
-//                    spLoader.dismiss();
+//    //    متدی اضافه کردن آدرس
+//    private void add_customer_address() {
+////        spLoader();
+//        AddCustomerAddressRequest addCustomerAddressRequest = null;
+//        new didofoodCustomersService(this).add_customer_address(addCustomerAddressRequest, new IApiResult<String>() {
+//            @Override
+//            public void onResponse(Call<String> call, Response<String> response, boolean Successfull) {
+//                if (Successfull) {
+////                    spLoader.dismiss();
+//
+//
+//                    Log.i("getDocsCategoriesList", "yes");
+//                    String getDocsCategoriesList = response.body();
+//
+//
+//                } else {
+//                    Log.i("getDocsCategoriesList", "no1");
+////                    spLoader.dismiss();
+//                }
+//
+//            }
+//
+//            @Override
+//            public void onFailure() {
+////                spLoader.dismiss();
+//                Log.i("getDocsCategoriesList", "no2");
+//            }
+//
+//            @Override
+//            public void unableToConnection() {
+////                spLoader.dismiss();
+//                Log.i("getDocsCategoriesList", "no3");
+//            }
+//        });
+//    }
 
-
-                    Log.i("getDocsCategoriesList", "yes");
-                    String getDocsCategoriesList = response.body();
-
-
-                } else {
-                    Log.i("getDocsCategoriesList", "no1");
-//                    spLoader.dismiss();
-                }
-
-            }
-
-            @Override
-            public void onFailure() {
-//                spLoader.dismiss();
-                Log.i("getDocsCategoriesList", "no2");
-            }
-
-            @Override
-            public void unableToConnection() {
-//                spLoader.dismiss();
-                Log.i("getDocsCategoriesList", "no3");
-            }
-        });
-    }
-
-    //متد گرفتن آدرس ها
-    private void get_customer_addresses() {
-//        spLoader();
-        new didofoodCustomersService(this).get_customer_addresses(new IApiResult<GetCustomerAddressesResult>() {
-            @Override
-            public void onResponse(Call<GetCustomerAddressesResult> call, Response<GetCustomerAddressesResult> response, boolean Successfull) {
-                if (Successfull) {
-//                    spLoader.dismiss();
-
-
-                    Log.i("getDocsCategoriesList", "yes");
-                    GetCustomerAddressesResult body = response.body();
-
-
-                } else {
-                    Log.i("getDocsCategoriesList", "no1");
-//                    spLoader.dismiss();
-                }
-
-            }
-
-            @Override
-            public void onFailure() {
-//                spLoader.dismiss();
-                Log.i("getDocsCategoriesList", "no2");
-            }
-
-            @Override
-            public void unableToConnection() {
-//                spLoader.dismiss();
-                Log.i("getDocsCategoriesList", "no3");
-            }
-        });
-    }
+//    //متد گرفتن آدرس ها
+//    private void get_customer_addresses() {
+////        spLoader();
+//        new didofoodCustomersService(this).get_customer_addresses(new IApiResult<GetCustomerAddressesResult>() {
+//            @Override
+//            public void onResponse(Call<GetCustomerAddressesResult> call, Response<GetCustomerAddressesResult> response, boolean Successfull) {
+//                if (Successfull) {
+////                    spLoader.dismiss();
+//
+//
+//                    Log.i("getDocsCategoriesList", "yes");
+//                    GetCustomerAddressesResult body = response.body();
+//
+//
+//                } else {
+//                    Log.i("getDocsCategoriesList", "no1");
+////                    spLoader.dismiss();
+//                }
+//
+//            }
+//
+//            @Override
+//            public void onFailure() {
+////                spLoader.dismiss();
+//                Log.i("getDocsCategoriesList", "no2");
+//            }
+//
+//            @Override
+//            public void unableToConnection() {
+////                spLoader.dismiss();
+//                Log.i("getDocsCategoriesList", "no3");
+//            }
+//        });
+//    }
 
 
     //اپدیت آدرس ها

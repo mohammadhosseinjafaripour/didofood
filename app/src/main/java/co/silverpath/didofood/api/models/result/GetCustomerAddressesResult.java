@@ -5,25 +5,39 @@ import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
 public class GetCustomerAddressesResult {
-
     @SerializedName("id")
     @Expose
     private Integer id;
     @SerializedName("country_id")
     @Expose
-    private Integer countryId;
+    private Object countryId;
     @SerializedName("province_id")
     @Expose
-    private Integer provinceId;
+    private Object provinceId;
     @SerializedName("city_id")
     @Expose
-    private Integer cityId;
+    private Object cityId;
     @SerializedName("district_id")
     @Expose
     private Object districtId;
     @SerializedName("region_id")
     @Expose
     private Object regionId;
+    @SerializedName("country_name")
+    @Expose
+    private Object countryName;
+    @SerializedName("province_name")
+    @Expose
+    private Object provinceName;
+    @SerializedName("city_name")
+    @Expose
+    private Object cityName;
+    @SerializedName("district_name")
+    @Expose
+    private Object districtName;
+    @SerializedName("region_name")
+    @Expose
+    private Object regionName;
     @SerializedName("address")
     @Expose
     private String address;
@@ -51,27 +65,27 @@ public class GetCustomerAddressesResult {
         this.id = id;
     }
 
-    public Integer getCountryId() {
+    public Object getCountryId() {
         return countryId;
     }
 
-    public void setCountryId(Integer countryId) {
+    public void setCountryId(Object countryId) {
         this.countryId = countryId;
     }
 
-    public Integer getProvinceId() {
+    public Object getProvinceId() {
         return provinceId;
     }
 
-    public void setProvinceId(Integer provinceId) {
+    public void setProvinceId(Object provinceId) {
         this.provinceId = provinceId;
     }
 
-    public Integer getCityId() {
+    public Object getCityId() {
         return cityId;
     }
 
-    public void setCityId(Integer cityId) {
+    public void setCityId(Object cityId) {
         this.cityId = cityId;
     }
 
@@ -89,6 +103,46 @@ public class GetCustomerAddressesResult {
 
     public void setRegionId(Object regionId) {
         this.regionId = regionId;
+    }
+
+    public Object getCountryName() {
+        return countryName;
+    }
+
+    public void setCountryName(Object countryName) {
+        this.countryName = countryName;
+    }
+
+    public Object getProvinceName() {
+        return provinceName;
+    }
+
+    public void setProvinceName(Object provinceName) {
+        this.provinceName = provinceName;
+    }
+
+    public Object getCityName() {
+        return cityName;
+    }
+
+    public void setCityName(Object cityName) {
+        this.cityName = cityName;
+    }
+
+    public Object getDistrictName() {
+        return districtName;
+    }
+
+    public void setDistrictName(Object districtName) {
+        this.districtName = districtName;
+    }
+
+    public Object getRegionName() {
+        return regionName;
+    }
+
+    public void setRegionName(Object regionName) {
+        this.regionName = regionName;
     }
 
     public String getAddress() {

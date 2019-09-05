@@ -196,8 +196,8 @@ public class MapsActivity extends FragmentActivity implements OnMapReadyCallback
         mAutocompleteTextView = findViewById(R.id.auto_complete_textView);
         mAutocompleteTextView.setThreshold(3);
         mAutocompleteTextView.setOnItemClickListener(mAutocompleteClickListener);
-        Typeface type = Typeface.createFromAsset(getAssets(), "mysans.ttf");
-        mAutocompleteTextView.setTypeface(type);
+//        Typeface type = Typeface.createFromAsset(getAssets(), "mysans.ttf");
+//        mAutocompleteTextView.setTypeface(type);
         mPlaceArrayAdapter = new PlaceArrayAdapter(this, android.R.layout.simple_list_item_1,
                 BOUNDS_MOUNTAIN_VIEW, null);
         mAutocompleteTextView.setAdapter(mPlaceArrayAdapter);
