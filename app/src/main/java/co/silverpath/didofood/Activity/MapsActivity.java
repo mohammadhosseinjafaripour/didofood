@@ -89,7 +89,7 @@ public class MapsActivity extends FragmentActivity implements OnMapReadyCallback
     LocationRequest mLocationRequest;
     LocationManager locationManager, locationManager2, manager;
     LocationListener locationListener, locationListener2;
-    ImageView currentMarker, logo2;
+    ImageView currentMarker;
     TextView gpsTxt, addressTxt;
 //    RippleBackground backRipple;
     Dialog dialog_internet_connection;
@@ -98,9 +98,9 @@ public class MapsActivity extends FragmentActivity implements OnMapReadyCallback
     private String latitude, longitude;
     Boolean first = true, closeDialog = false, logoAnimation = true, marker = false, search = false, isLocate = false;
     RelativeLayout main, backLayout, searchBackLayout, back,layout_main_search;
-    MaterialRippleLayout requestBtn;
+    RelativeLayout requestBtn;
     LinearLayout logoLayout, searchBtn;
-    FloatingActionButton currentFab,share_btn;
+    RelativeLayout currentFab;
     AutoCompleteTextView searchTxt;
     ImageView searchIcon;
 //    MyToast mToast;
@@ -143,7 +143,6 @@ public class MapsActivity extends FragmentActivity implements OnMapReadyCallback
 
 //        mToast = new MyToast(this, 2600, Gravity.BOTTOM);
 //        backRipple = findViewById(R.id.back_content);
-        share_btn = findViewById(R.id.share_btn);
         main = findViewById(R.id.main);
         back = findViewById(R.id.back_btn);
         backLayout = findViewById(R.id.back_layout);
@@ -160,7 +159,6 @@ public class MapsActivity extends FragmentActivity implements OnMapReadyCallback
         currentFab = findViewById(R.id.current_fab);
         currentMarker = findViewById(R.id.current_marker);
         layout_main_search = findViewById(R.id.layout_main_search);
-        logo2 = findViewById(R.id.logo2);
 
 
         //Change status bar color
@@ -202,15 +200,17 @@ public class MapsActivity extends FragmentActivity implements OnMapReadyCallback
                 BOUNDS_MOUNTAIN_VIEW, null);
         mAutocompleteTextView.setAdapter(mPlaceArrayAdapter);
 
-
-        currentFab.setOnClickListener(v -> {
-
-            if (lat_pelato!=0 && lng_pelato!=0){
-                searchResult(lat_pelato,lng_pelato);
-                return;
+        currentFab.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (lat_pelato!=0 && lng_pelato!=0){
+                    searchResult(lat_pelato,lng_pelato);
+                    return;
+                }
+                goToCurrent();
             }
-            goToCurrent();
         });
+
 
 
         //رفتن به صفحه سرچ همرا با اطلاعات لوکیشن
@@ -221,33 +221,6 @@ public class MapsActivity extends FragmentActivity implements OnMapReadyCallback
             returnIntent.putExtra("finalAddress", finalAddress);
             setResult(Activity.RESULT_OK, returnIntent);
             finish();
-        });
-
-
-        share_btn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-
-                if (latitude!=null && longitude!=null && finalAddress!=null && !finalAddress.equals("")){
-                    String shareBody = "نشانی: "+finalAddress+"\n"+"\n"+"نمایش روی نقشه: "+"\n"+"http://maps.google.com/maps?q=loc:" + latitude + "," + longitude;
-                    Intent sharingIntent = new Intent(Intent.ACTION_SEND);
-                    sharingIntent.setType("text/plain");
-                    sharingIntent.putExtra(Intent.EXTRA_SUBJECT, "پلارت");
-                    sharingIntent.putExtra(Intent.EXTRA_TEXT, shareBody);
-                    startActivity(Intent.createChooser(sharingIntent, "اشتراک از طریق"));
-                    return;
-                }
-
-                if (lat_pelato!=0 && lng_pelato!=0 && !pelato_name.equals("") && !finalAddress.equals("")){
-                    String shareBody = "نام پلاتو: "+pelato_name+"\n"+"نشانی: "+finalAddress+"\n"+"\n"+"نمایش روی نقشه: "+"\n"+"http://maps.google.com/maps?q=loc:" + lat_pelato + "," + lng_pelato;
-                    Intent sharingIntent = new Intent(Intent.ACTION_SEND);
-                    sharingIntent.setType("text/plain");
-                    sharingIntent.putExtra(Intent.EXTRA_SUBJECT, "پلارت");
-                    sharingIntent.putExtra(Intent.EXTRA_TEXT, shareBody);
-                    startActivity(Intent.createChooser(sharingIntent, "اشتراک از طریق"));
-                }
-
-            }
         });
 
         //Handle search click (when click on search layout)
@@ -422,7 +395,6 @@ public class MapsActivity extends FragmentActivity implements OnMapReadyCallback
 
         if (lat_pelato!=0 && lng_pelato!=0){
             layout_main_search.setVisibility(View.GONE);
-            requestBtn.setVisibility(View.GONE);
             currentMarker.setVisibility(View.GONE);
             searchResult(lat_pelato,lng_pelato);
             return;

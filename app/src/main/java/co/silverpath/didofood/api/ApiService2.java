@@ -88,11 +88,11 @@ public interface ApiService2 {
 
     //    اضافه کردن آدرس
     @POST("Customers/add_customer_address")
-    Call<String> add_customer_address(@Body AddCustomerAddressRequest addCustomerAddressRequest);
+    Call<Void> add_customer_address(@Body AddCustomerAddressRequest addCustomerAddressRequest);
 
     //    گرفتن آدرس
     @POST("Customers/get_customer_addresses")
-    Call<GetCustomerAddressesResult> get_customer_addresses();
+    Call<List<GetCustomerAddressesResult>> get_customer_addresses();
     //
 
     //    حذف آدرس
