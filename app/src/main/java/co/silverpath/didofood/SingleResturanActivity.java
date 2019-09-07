@@ -95,12 +95,11 @@ public class SingleResturanActivity extends AppCompatActivity {
 
     private MDVRLibrary mVRLibrary;
     MediaPlayerWrapper mMediaPlayerWrapper = new MediaPlayerWrapper();
-    CardView card_on_scroll;
     LinearLayout reserve_full_tab, order_full_tab;
 
     private int mLastFirstVisibleItem;
 
-    public Boolean description_view = false, description_view2 = false;
+    public Boolean description_view = false;
 
 
     /*reserve_tab*/
@@ -798,7 +797,6 @@ public class SingleResturanActivity extends AppCompatActivity {
         flag_comments = true;
 
     }
-
 
     public void informationAnimation2(View v) {
         if (flag_comments2 || flag_tables2) {

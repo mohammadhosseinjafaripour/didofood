@@ -15,18 +15,16 @@ public class Splash extends Activity {
         setContentView(R.layout.activity_splash);
 
         int secondsDelayed = 1;
-        new Handler().postDelayed(new Runnable() {
-            public void run() {
-
-                if(SharedPreference.getInstance().getIsLogin()){
-                    startActivity(new Intent(Splash.this, MainActivity.class));
-                    finish();
-                }else {
-                    startActivity(new Intent(Splash.this, loginPage.class));
-                    finish();
-                }
-
+        new Handler().postDelayed(() -> {
+            if (SharedPreference.getInstance().getIsLogin()) {
+                startActivity(new Intent(Splash.this, co.silverpath.didofood.MainActivity.class));
+                finish();
+            } else {
+                // TODO: 9/7/2019  should be LoginPage  :D
+                startActivity(new Intent(Splash.this, co.silverpath.didofood.MainActivity.class));
+                finish();
             }
+
         }, secondsDelayed * 5000);
     }
 }

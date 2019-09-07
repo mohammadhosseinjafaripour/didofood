@@ -23,7 +23,9 @@ public class TestGoogleLoginActivity extends AppCompatActivity {
         setContentView(R.layout.activity_test_google_login);
 
 
-        ShimmerRecyclerView shimmerRecycler = (ShimmerRecyclerView) findViewById(R.id.shimmer_recycler_view);
+
+
+        ShimmerRecyclerView shimmerRecycler = findViewById(R.id.shimmer_recycler_view);
         shimmerRecycler.showShimmerAdapter();
 
         GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)

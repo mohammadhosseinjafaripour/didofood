@@ -4,7 +4,7 @@
         android:color="#ff7070" />
     <stroke
         android:width="2dip"
-        android:color="#FFF" />
+        android:color="#00FFFFFF" />
     <padding
         android:left="5dip"
         android:right="5dip"

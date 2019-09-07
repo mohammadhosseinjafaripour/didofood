@@ -28,6 +28,7 @@
         android:layout_marginRight="30dp"
         android:layout_weight="0.7"
         android:gravity="right"
+        android:textAppearance="@style/TextAppearance.Medium"
         android:textColor="#99ffffff"
         android:textSize="14dp" />
 

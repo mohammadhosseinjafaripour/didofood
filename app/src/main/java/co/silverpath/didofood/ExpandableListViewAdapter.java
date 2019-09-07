@@ -99,6 +99,7 @@ public class ExpandableListViewAdapter extends BaseExpandableListAdapter {
         ImageView imageView = convertView.findViewById(R.id.image);
         imageView.setImageResource(res);
         textViewGroup.setText(expandableGroupModel);
+        textViewGroup.setTypeface(Typeface.createFromAsset(context.getAssets(),"font/Bold.ttf"));
 
 
         View ind = convertView.findViewById(R.id.iv_navigation);

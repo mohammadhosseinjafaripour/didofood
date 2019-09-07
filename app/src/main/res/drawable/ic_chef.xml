@@ -1,0 +1,58 @@
+<vector android:height="24dp" android:viewportHeight="125"
+    android:viewportWidth="104" android:width="24dp"
+    xmlns:aapt="http://schemas.android.com/aapt" xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillType="evenOdd"
+        android:pathData="M82.938,80.287c0.015,-3.896 -2,-7.52 -5.318,-9.562a49.866,49.866 0,0 0,-25.62 -7.474,49.866 49.866,0 0,0 -25.619,7.475A11.18,11.18 0,0 0,21.063 80.287v13.901h61.875v-13.9z"
+        android:strokeColor="#292F54" android:strokeLineCap="round"
+        android:strokeLineJoin="round" android:strokeWidth="2">
+        <aapt:attr name="android:fillColor">
+            <gradient android:endX="52.004486" android:endY="94.188"
+                android:startX="52.004486" android:startY="63.251007" android:type="linear">
+                <item android:color="#FFFFDD99" android:offset="0"/>
+                <item android:color="#FFFFB95F" android:offset="1"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#00000000" android:fillType="evenOdd"
+        android:pathData="M52.001,63.251l-4.731,2.027a8.437,8.437 0,0 0,-5.113 7.754v21.156"
+        android:strokeColor="#292F54" android:strokeLineCap="round"
+        android:strokeLineJoin="round" android:strokeWidth="2"/>
+    <path android:fillColor="#00000000" android:fillType="evenOdd"
+        android:pathData="M52.001,73.094m-1.406,0a1.406,1.406 0,1 1,2.812 0a1.406,1.406 0,1 1,-2.812 0"
+        android:strokeColor="#000" android:strokeLineCap="round"
+        android:strokeLineJoin="round" android:strokeWidth="2"/>
+    <path android:fillColor="#292F54" android:fillType="nonZero"
+        android:pathData="M52.001,73.094m-1.406,0a1.406,1.406 0,1 1,2.812 0a1.406,1.406 0,1 1,-2.812 0"
+        android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:fillColor="#00000000" android:fillType="evenOdd"
+        android:pathData="M52.001,84.344m-1.406,0a1.406,1.406 0,1 1,2.812 0a1.406,1.406 0,1 1,-2.812 0"
+        android:strokeColor="#000" android:strokeLineCap="round"
+        android:strokeLineJoin="round" android:strokeWidth="2"/>
+    <path android:fillColor="#292F54" android:fillType="nonZero"
+        android:pathData="M52.001,84.344m-1.406,0a1.406,1.406 0,1 1,2.812 0a1.406,1.406 0,1 1,-2.812 0"
+        android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:fillColor="#00000000" android:fillType="evenOdd"
+        android:pathData="M66.063,40.751v8.437c0,7.767 -6.296,14.063 -14.063,14.063 -7.766,0 -14.062,-6.296 -14.062,-14.063v-8.438"
+        android:strokeColor="#292F54" android:strokeLineCap="round"
+        android:strokeLineJoin="round" android:strokeWidth="2"/>
+    <path android:fillType="evenOdd"
+        android:pathData="M66.063,12.626a8.355,8.355 0,0 0,-5.074 1.735,11.157 11.157,0 0,0 -17.977,0 8.425,8.425 0,1 0,-5.074 15.14v11.25L66.063,40.751v-11.25a8.437,8.437 0,1 0,0 -16.875z"
+        android:strokeColor="#292F54" android:strokeLineCap="round"
+        android:strokeLineJoin="round" android:strokeWidth="2">
+        <aapt:attr name="android:fillColor">
+            <gradient android:endX="52.028534" android:endY="40.751"
+                android:startX="52.028534" android:startY="9.633777" android:type="linear">
+                <item android:color="#FFFFDD99" android:offset="0"/>
+                <item android:color="#FFFFB95F" android:offset="1"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#00000000" android:fillType="evenOdd"
+        android:pathData="M46.376,40.751v-7.032"
+        android:strokeColor="#292F54" android:strokeLineCap="round"
+        android:strokeLineJoin="round" android:strokeWidth="2"/>
+    <path android:fillColor="#00000000" android:fillType="evenOdd"
+        android:pathData="M57.626,40.751v-7.032"
+        android:strokeColor="#000" android:strokeLineCap="round"
+        android:strokeLineJoin="round" android:strokeWidth="2"/>
+</vector>

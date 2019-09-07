@@ -102,6 +102,8 @@ public class MainActivity extends AppCompatActivity {
 
     DatabaseHelper db;
 
+    Boolean show = false;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -240,14 +242,21 @@ public class MainActivity extends AppCompatActivity {
 
     public void checkObj() {
         List<Node> children = new ArrayList<>(fragment.getArSceneView().getScene().getChildren());
-        if (children.size() == 2) {
+        if (children.size() == 2 && !show) {
             Toast.makeText(this, "no node" + children.size(), Toast.LENGTH_SHORT).show();
+            if (linearLayout != null) {
+                linearLayout.setVisibility(View.VISIBLE);
+            }
             if (gl_linearLayout != null) {
                 gl_linearLayout.setVisibility(View.VISIBLE);
                 gLView.setVisibility(View.VISIBLE);
             }
-        } else {
+        } else if (children.size() >= 2 && show) {
             Toast.makeText(this, "have nod" + children.size(), Toast.LENGTH_SHORT).show();
+            if (linearLayout != null) {
+                linearLayout.setVisibility(View.GONE);
+            }
+            linearLayout.setVisibility(View.GONE);
             if (gl_linearLayout != null) {
                 gl_linearLayout.setVisibility(View.GONE);
                 gLView.setVisibility(View.GONE);
@@ -258,7 +267,23 @@ public class MainActivity extends AppCompatActivity {
     //     Simple function to show/hide our FAB
     @SuppressLint("RestrictedApi")
     private void showFab(Boolean enabled) {
-
+        if (enabled) {
+            //floatingActionButton.setVisibility(View.VISIBLE);
+            //floatingActionButton.setEnabled(true);
+            show = true;
+            linearLayout.setVisibility(View.GONE);
+            if (gl_linearLayout != null) {
+                gl_linearLayout.setVisibility(View.GONE);
+            }
+        } else {
+            //floatingActionButton.setEnabled(false);
+            //floatingActionButton.setVisibility(View.GONE);
+            linearLayout.setVisibility(View.VISIBLE);
+            show = false;
+            if (gl_linearLayout != null) {
+                gl_linearLayout.setVisibility(View.VISIBLE);
+            }
+        }
     }
 
 

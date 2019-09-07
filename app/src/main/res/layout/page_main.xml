@@ -676,6 +676,7 @@
             android:layout_alignParentBottom="true"
             android:visibility="gone"
             app:elevation="0dp"
+            android:background="#00FFFFFF"
             app:nonSlidingView="@id/non_sliding_view"
             app:orientation="vertical"
             app:slidingView="@id/sliding_view">
