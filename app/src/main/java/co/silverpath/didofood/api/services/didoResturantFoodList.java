@@ -19,7 +19,7 @@ public class didoResturantFoodList {
 
     private Context context;
 //    String token = "bearer " + SharedPreference.getInstance().getAccessToken();
-    String token = "bearer CfDJ8MPLHaS25RJHlOFB-0tXhEBXcSzwIwCiG-u-OB54HRTkHrMFSflW9pSmuGi_D-lUuDQ9bqwdTWKOZjrq2M04gBYxQg7-WEDR4wpbrcL4RplMPHYgK9vajqxinnOMNWvawrU4qKNTd0IJilT6cwl2uf7YOiobn3gCpGXI1enfVb302Ifj0LmGoc45exV-Tq5wyPdZlFdYOux3GzNGGfdS0Ogpz73UjgZARW8VLq4p620GAFG3DqoBLYcRu1pxoL_1M_dL5uhUOI6xATdml0d7cwmMdHwGboUzOSyLvA8wWnKycy1V5LL5yHmPbfU-duFjqzqDlzrSchiJCW-i9faOWrdU-LKMjkCAnJaT1LP5ADDTEvFdVRVDmFdGqloJcroLE67cXBJnLH8GjaURQ4rgPR-S3vdRVa2kG9nFrCI0g1eeAzJBIDb4dQHMPGINZNeFoCmnH6vcOi6mAjbr4OKUYdHQb71HBp8TwO2_4c2VRrvYnU8fmSNVzGZ0b_Y9rlEMCYveN7HUq082VpCpaIZPcO7CTtGin9pBdQvZ08A9OMw7ssXuPSVJY9s6eHUxD-b6p6pwlINGXPcTHFjeRtLWHH25NpEJ2RpJ63s3xV-R4BshC2YIqXTAfoie-p0M99Z1hFrZhUfxV3-gIRsNJeKH1mMzDO3ZQcO_bKqQgtx9fWSaTBUq3mAsaQ4pDwhNOmT_-w";
+    String token = "bearer ";
 
     public didoResturantFoodList(Context context) {
         this.context = context;

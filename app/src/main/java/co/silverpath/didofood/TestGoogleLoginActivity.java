@@ -6,6 +6,7 @@ import android.util.Log;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.cooltechworks.views.shimmer.ShimmerRecyclerView;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.auth.api.signin.GoogleSignInClient;
@@ -21,6 +22,9 @@ public class TestGoogleLoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_test_google_login);
 
+
+        ShimmerRecyclerView shimmerRecycler = (ShimmerRecyclerView) findViewById(R.id.shimmer_recycler_view);
+        shimmerRecycler.showShimmerAdapter();
 
         GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
                 .requestIdToken("809325864574-narhc54e0juh20bt9avb1fbmiefb280m.apps.googleusercontent.com")
@@ -39,7 +43,7 @@ public class TestGoogleLoginActivity extends AppCompatActivity {
         });
 
         CurvedBottomNavigationView mView = findViewById(R.id.customBottomBar);
-        mView.inflateMenu(R.menu.menu);
+//        mView.inflateMenu(R.menu.menu);
 
 
     }
