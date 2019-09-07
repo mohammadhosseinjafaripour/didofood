@@ -28,7 +28,8 @@ import retrofit2.Response;
 public class didofoodCustomersService {
 
 //    String token = "bearer "+ SharedPreference.getInstance().getAccessToken();
-    String token = "bearer "+ "CfDJ8NfGOeT8egVBlPA7gyyujqF-UFgsnCiHqLmW7puUuBACdEhFLAeRDWI4rYT4m-CLJPdV84vAYceSAEP6ZER2pN73f9o_nAeAklFkLTiiGozkkKJYbRA-5K5c0Csgx45ooMGW0398Vk5h_DUb4bFbzTUfUk3sPBDJujRmwskBlaTYjLO9s5in9SimSHuCbYn2Yqsm8gmtSP3MUrgfsKZWBuyNbwKhrNeNtI9_aeCP9npZCoZNxdNCOcpk9UwCKor6Ya2BnSJv2PEQlk7Dj5VzYGCySPH1PcBGXzhpPKrozu2niG6w3TIUOr7ANu5r7KwJJAoa_znULwITuZ_f67iLn_8E5lsb8LnrCMSmUNDQxXk5zBtIPJ6NiVwqDsGh2tDEv2P4gHaJnFRuX7lFrg07xY2nUiYdgAn_m8VEOx9br7xgU-TVYw3IHW5qIyf8dPq64YSTOx5XvjjhuANyjW2Z9kXu3gKghFXAtwdP_gkqTCRgcDX66a3xDtY81a7l6WPeF73nOzt-0OXb-VB3TAAaHe3CI435LYBHvGv562m9rwH5RaLW9SDyQNxXzhJeuJPi2BDiOqe3BF67LUbNvbTHxmP9xSpMUic5QS3R7Pdxm8YpvqcENvCdKqI979r_eei6N7-Oza7LuqyrZbilRbE9xvFcUDMb66n4wSghVtmiNYTVfLKzhuM90gfqXkLH9d1TWw";
+    String token = "bearer "+
+ "CfDJ8NJstiBTujBElJrZwNDtnfJ_NVwnUrfi_jelvxhOjJLF9dGQYTuiKULv9Dt_u6y7XzG2-zVsqn6K8vWf78WjMfOeCxh0lLmYD_f74OEWGd6guMgoGHYRyoyRT8u2txiOlhVEi0JDqm5VFg50xv0Jqm-YSgQJaLVcmxDUTDNVHMgvbOuSX0Ucdc2Hlp9qvyGd-9mjqyf5wijFHa-41n42iCpmS2KVpokli-f_a78aj0A8Lpgjjl8HCYVd6ZVkTFTf4Pl8snUcDVf8c7WMdEthetqwTlzuO1HJOJ-xOsK--bYHJNNd8-MviVQT45FM71nREFUaa4HhzVzZuNhOc5eMFOWHZP6xYEe64tz9KBgh8wQMfxNJiCAiQLNk4UGynf0-Apr34s920MpZGA7XD9BxkO2wuj4tqHqVxbNO7tBxGCz3in_7jUqq4kl-GyNGq2KOjMwxTga3KMfdSf9wTdEmjofEOHksDpKobGbKJaJCmS3lapWa_7z4YRjPMRFXdFGxxq1dlBjO703_qcuKlJo_w1HfkR4cFEKjiRwi0SZ69W1PhvN1pMgWxRu161v69Bv1GOvb1S8zSTEkCiQ4Z6ga6UzEEsSBZT8q0w21aIdwz4urMyicnnszfvHApwt2QPkxDUHGGpMkJpWkmQv-8LfVqhrDiop9XJc3FlIV_KRgEZUkiB8vkklJQaYVbDdq5swWjw";
     private Context context;
 
 
@@ -439,17 +440,17 @@ public class didofoodCustomersService {
 
 
 
-    public void update_customer_address(UpdateCustomerAddressRequest updateCustomerAddressRequest, final IApiResult<String> result) {
+    public void update_customer_address(UpdateCustomerAddressRequest updateCustomerAddressRequest, final IApiResult<Void> result) {
         if (SpUtils.isNetworkAvailable(context)) {
             ServiceGenerator2 serviceGenerator2=new ServiceGenerator2();
 //            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer "+ SharedPreference.getInstance().getAccessToken());
             ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,token);
 
 
-            Call<String> call = apiService2.update_customer_address(updateCustomerAddressRequest);
-            call.enqueue(new Callback<String>() {
+            Call<Void> call = apiService2.update_customer_address(updateCustomerAddressRequest);
+            call.enqueue(new Callback<Void>() {
                 @Override
-                public void onResponse(Call<String> call, Response<String> response) {
+                public void onResponse(Call<Void> call, Response<Void> response) {
 
                     if (!response.isSuccessful()){
                         /*spToast.show("خطا در برقراری ارتباط");*/
@@ -467,7 +468,7 @@ public class didofoodCustomersService {
                 }
 
                 @Override
-                public void onFailure(Call<String> call, Throwable t) {
+                public void onFailure(Call<Void> call, Throwable t) {
                     result.onFailure();
                     //spCustomToast.whiteToast("خطا در ارتباط با سرور");
                 }
@@ -482,14 +483,14 @@ public class didofoodCustomersService {
 
 
 
-    public void delete_customer_address(deleteUserAvatarRequest deleteUserAvatarRequest, final IApiResult<Void> result) {
+    public void delete_customer_address(Integer id, final IApiResult<Void> result) {
         if (SpUtils.isNetworkAvailable(context)) {
             ServiceGenerator2 serviceGenerator2=new ServiceGenerator2();
 //            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer "+ SharedPreference.getInstance().getAccessToken());
             ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,token);
 
 
-            Call<Void> call = apiService2.delete_customer_address(deleteUserAvatarRequest);
+            Call<Void> call = apiService2.delete_customer_address(id);
             call.enqueue(new Callback<Void>() {
                 @Override
                 public void onResponse(Call<Void> call, Response<Void> response) {

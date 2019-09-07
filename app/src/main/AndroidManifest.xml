@@ -155,12 +155,6 @@
 
         <activity android:name=".SingleResturanActivity">
 
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-
 
         </activity>
         <activity android:name=".Activity.NotificationListActivity"></activity>
@@ -190,11 +184,13 @@
 
 
         <activity android:name=".Activity.AddressList">
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
         </activity>
 
 

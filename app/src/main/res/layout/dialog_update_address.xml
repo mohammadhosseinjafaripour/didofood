@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:layout_alignParentBottom="true"
+        android:id="@+id/layout_main"
+        android:layout_width="match_parent"
+        android:layout_height="470dp"
+        android:layout_centerHorizontal="true"
+        android:background="@drawable/add_address_dialogs"
+        android:visibility="visible">
+
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_above="@+id/end_content"
+            android:layout_marginTop="5dp"
+            android:orientation="vertical">
+
+
+
+            <RelativeLayout
+                android:id="@+id/RelativeLayoutTitle"
+                android:layout_width="match_parent"
+                android:layout_height="50dp">
+
+                <TextView
+                    android:textAppearance="@style/TextAppearance.Bold"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginRight="25dp"
+                    android:layout_alignParentTop="true"
+                    android:layout_alignParentRight="true"
+                    android:textSize="18dp"
+                    android:text="آدرس"
+                    android:textColor="#424c72"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+
+                <TextView
+                    android:id="@+id/cancleButten"
+                    android:textAppearance="@style/TextAppearance.Bold"
+                    android:textColor="#ffb95f"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginLeft="25dp"
+                    android:layout_alignParentTop="true"
+                    android:layout_alignParentLeft="true"
+                    android:textSize="18dp"
+                    android:text="انصراف"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </RelativeLayout>
+
+            <LinearLayout
+                android:layout_marginTop="15dp"
+                android:id="@+id/selectFromMap"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_below="@+id/RelativeLayoutTitle"
+                android:layout_marginLeft="20dp"
+                android:layout_marginRight="20dp"
+                android:layout_marginBottom="15dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+
+                <LinearLayout
+                    android:layout_width="0dp"
+
+                    android:layout_height="match_parent"
+                    android:layout_weight="6"
+                    android:background="@drawable/btn_with_corner_gray_textview"
+
+                    android:orientation="horizontal">
+
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginRight="12dp"
+                        android:layout_weight="8"
+                        android:background="@color/transparent"
+                        android:gravity="center_vertical|right"
+                        android:hint="انتخاب آدرس از روی نقشه"
+                        android:maxLength="10"
+                        android:maxLines="1"
+                        android:textAppearance="@style/TextAppearance.Bold"
+                         android:textColor="#424c72"
+                        android:textSize="18dp" />
+
+
+                </LinearLayout>
+
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_marginTop="5dp"
+                android:id="@+id/LinearName"
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:layout_below="@+id/selectFromMap"
+                android:layout_marginLeft="20dp"
+                android:layout_marginRight="20dp"
+                android:layout_marginBottom="15dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="6"
+                    android:background="@drawable/btn_with_corner_white_edittext"
+
+                    android:orientation="horizontal">
+
+
+                    <EditText
+                        android:layout_marginTop="5dp"
+                        android:id="@+id/address"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginRight="12dp"
+                        android:layout_weight="8"
+                        android:background="@color/transparent"
+                        android:gravity="top|right"
+                        android:hint="آدرس متنی   "
+                        android:maxLength="10"
+                        android:maxLines="1"
+                        android:textAppearance="@style/TextAppearance.Medium"
+                        android:textColor="#000000"
+                        android:textColorHint="#8a000000"
+                        android:textSize="15dp" />
+
+
+                </LinearLayout>
+
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:id="@+id/LinearLastName"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_below="@+id/LinearName"
+                android:layout_marginLeft="20dp"
+                android:layout_marginRight="20dp"
+                android:layout_marginBottom="15dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+
+                <LinearLayout
+                    android:layout_width="0dp"
+
+                    android:layout_height="match_parent"
+                    android:layout_weight="6"
+                    android:background="@drawable/btn_with_corner_white_edittext"
+
+                    android:orientation="horizontal">
+
+
+                    <EditText
+                        android:id="@+id/codePosty"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginRight="12dp"
+                        android:layout_weight="8"
+                        android:background="@color/transparent"
+                        android:gravity="center_vertical|right"
+                        android:hint="کد پستی"
+                        android:maxLength="10"
+                        android:maxLines="1"
+                        android:textAppearance="@style/TextAppearance.Medium"
+                        android:textColor="#000000"
+                        android:textColorHint="#8a000000"
+                        android:textSize="15dp" />
+
+
+                </LinearLayout>
+
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/LinearLayoutphoneNumber"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_below="@+id/LinearLastName"
+                android:layout_marginLeft="20dp"
+                android:layout_marginRight="20dp"
+                android:layout_marginBottom="15dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+
+                <LinearLayout
+                    android:layout_width="0dp"
+
+                    android:layout_height="match_parent"
+                    android:layout_weight="6"
+                    android:background="@drawable/btn_with_corner_white_edittext"
+
+                    android:orientation="horizontal">
+
+
+                    <EditText
+                        android:id="@+id/phoneNumber"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginRight="12dp"
+                        android:layout_weight="8"
+                        android:background="@color/transparent"
+                        android:gravity="center_vertical|right"
+                        android:hint="تلفن همراه  "
+                        android:maxLength="10"
+                        android:maxLines="1"
+                        android:textAppearance="@style/TextAppearance.Medium"
+                        android:textColor="#000000"
+                        android:textColorHint="#8a000000"
+                        android:textSize="15dp" />
+
+
+                </LinearLayout>
+
+
+            </LinearLayout>
+
+
+            <RelativeLayout
+                android:id="@+id/saveAddress"
+                android:layout_marginTop="15dp"
+                android:layout_below="@+id/LinearLayoutphoneNumber"
+
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginLeft="20dp"
+                android:layout_marginRight="20dp"
+                android:layout_marginBottom="22dp"
+                android:background="@drawable/btn_with_corner_blue_light"
+                android:gravity="center">
+
+
+                <TextView
+                    android:textAppearance="@style/TextAppearance.Bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentLeft="true"
+                    android:layout_alignParentEnd="true"
+                    android:layout_alignParentRight="true"
+                    android:gravity="center"
+                    android:text="ویرایش"
+                    android:textColor="#ffffff"
+                    android:textSize="20dp" />
+
+
+            </RelativeLayout>
+
+
+
+        </RelativeLayout>
+
+
+    </RelativeLayout>
+
+</RelativeLayout>

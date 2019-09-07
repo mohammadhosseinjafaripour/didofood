@@ -37,6 +37,7 @@ import co.silverpath.didofood.api.services.IApiResult;
 import co.silverpath.didofood.api.services.didofoodCustomerRegisteration;
 import co.silverpath.didofood.api.services.didofoodCustomersService;
 import co.silverpath.didofood.preference.SharedPreference;
+import co.silverpath.didofood.utils.SpCustomToast;
 import io.github.inflationx.viewpump.ViewPumpContextWrapper;
 import pl.rjuszczyk.panorama.viewer.PanoramaGLSurfaceView;
 import retrofit2.Call;
@@ -65,7 +66,7 @@ public class loginPage extends Activity implements View.OnClickListener {
     int state = 0;
     TextView codeCounrtyTextView;
 
-
+    SpCustomToast spCustomToast;;
     String comlateverification = null;
 
     PanoramaGLSurfaceView panoramaGLSurfaceView;
@@ -145,7 +146,7 @@ public class loginPage extends Activity implements View.OnClickListener {
         spinner = findViewById(R.id.spinner);
         spinnerAdapter = new SpinnerAdapter(this, foodCategoryModelList);
 
-
+        spCustomToast =new SpCustomToast(this);
         setSpinner();
 
         SharedPreference.getInstance().setIsLogin(true);
@@ -290,6 +291,7 @@ public class loginPage extends Activity implements View.OnClickListener {
             public void onResponse(Call<Void> call, Response<Void> response, boolean Successfull) {
                 if (Successfull) {
 //                    spLoader.dismiss();
+                    spCustomToast.whiteToast("کد تایید با موفقیت ارسال شد");
 
                     state = 1;
                     StartTimer();
@@ -322,6 +324,7 @@ public class loginPage extends Activity implements View.OnClickListener {
 
 
                 } else {
+                    spCustomToast.redToast("عملیات با خطا مواجه شد");
 //                    spLoader.dismiss();
                 }
 
@@ -330,13 +333,13 @@ public class loginPage extends Activity implements View.OnClickListener {
             @Override
             public void onFailure() {
 //                spLoader.dismiss();
-
+                spCustomToast.redToast("عملیات با خطا مواجه شد");
             }
 
             @Override
             public void unableToConnection() {
 //                spLoader.dismiss();
-
+                spCustomToast.redToast("عملیات با خطا مواجه شد");
             }
         });
     }
@@ -353,9 +356,11 @@ public class loginPage extends Activity implements View.OnClickListener {
             public void onResponse(Call<Void> call, Response<Void> response, boolean Successfull) {
                 if (Successfull) {
 //                    spLoader.dismiss();
+                    spCustomToast.whiteToast("با موفقیت وارد شدید ");
 
                 } else {
 //                    spLoader.dismiss();
+                    spCustomToast.redToast("عملیات با خطا مواجه شد");
                 }
 
             }
@@ -363,13 +368,13 @@ public class loginPage extends Activity implements View.OnClickListener {
             @Override
             public void onFailure() {
 //                spLoader.dismiss();
-
+                spCustomToast.redToast("عملیات با خطا مواجه شد");
             }
 
             @Override
             public void unableToConnection() {
 //                spLoader.dismiss();
-
+                spCustomToast.redToast("عملیات با خطا مواجه شد");
             }
         });
     }
@@ -435,6 +440,10 @@ public class loginPage extends Activity implements View.OnClickListener {
                             getProfileData();
 
 
+                        }else if(phoneNumber.length() == 10){
+                            spCustomToast.redToast("لطفا شماره همراه خود را درست وارد کنید");
+                        }else if(phoneNumber.getText().toString().equals("")){
+                            spCustomToast.redToast("لطفا شماره همراه خود را وارد کنید");
                         }
                     }
                     break;

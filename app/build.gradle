@@ -108,5 +108,13 @@ dependencies {
     api 'com.theartofdev.edmodo:android-image-cropper:2.8.+'
     implementation 'com.synnapps:carouselview:0.1.5'
 
+//    implementation 'com.github.aliab:RTLMaterialSpinner:1.2.1'
 
+
+    implementation ('com.github.hamsaadev:RTLMaterialSpinner:1.2.1'){
+        exclude group: 'com.android.support', module: 'appcompat-v7'
+    }
+
+
+    implementation 'com.github.sadra:AwesomeSpinner:1.5.1'
 }

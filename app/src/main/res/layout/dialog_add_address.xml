@@ -256,7 +256,7 @@
                     android:layout_alignParentEnd="true"
                     android:layout_alignParentRight="true"
                     android:gravity="center"
-                    android:text="ویرایش"
+                    android:text="ذخیره"
                     android:textColor="#ffffff"
                     android:textSize="20dp" />
 

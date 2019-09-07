@@ -245,42 +245,6 @@ public class profile extends AppCompatActivity implements View.OnClickListener {
 //    }
 
 
-    //اپدیت آدرس ها
-    private void update_customer_address() {
-//        spLoader();
-        UpdateCustomerAddressRequest updateCustomerAddressRequest = null;
-        new didofoodCustomersService(this).update_customer_address(updateCustomerAddressRequest, new IApiResult<String>() {
-            @Override
-            public void onResponse(Call<String> call, Response<String> response, boolean Successfull) {
-                if (Successfull) {
-//                    spLoader.dismiss();
-
-
-                    Log.i("getDocsCategoriesList", "yes");
-                    String getDocsCategoriesList = response.body();
-
-
-                } else {
-                    Log.i("getDocsCategoriesList", "no1");
-//                    spLoader.dismiss();
-                }
-
-            }
-
-            @Override
-            public void onFailure() {
-//                spLoader.dismiss();
-                Log.i("getDocsCategoriesList", "no2");
-            }
-
-            @Override
-            public void unableToConnection() {
-//                spLoader.dismiss();
-                Log.i("getDocsCategoriesList", "no3");
-            }
-        });
-    }
-
 
     public void init() {
         editUserAcount = findViewById(R.id.editUserAcount);

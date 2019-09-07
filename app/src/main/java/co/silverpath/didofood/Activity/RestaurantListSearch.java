@@ -283,8 +283,8 @@ public class RestaurantListSearch extends AppCompatActivity implements View.OnCl
         break;
 
       case R.id.filterButten:
-//        fillterSearch();
-        spCustomToast.redToast("به اینترنت متصل نمی باشید");
+        fillterSearch();
+
         break;
 
     }

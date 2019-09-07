@@ -43,6 +43,7 @@ import co.silverpath.didofood.api.models.result.FavoriteStoresResult;
 import co.silverpath.didofood.api.models.result.GetCustomerAddressesResult;
 import co.silverpath.didofood.api.services.IApiResult;
 import co.silverpath.didofood.api.services.didofoodCustomersService;
+import co.silverpath.didofood.utils.SpCustomToast;
 import io.github.inflationx.viewpump.ViewPumpContextWrapper;
 import retrofit2.Call;
 import retrofit2.Response;
@@ -67,7 +68,7 @@ public class AddressList extends AppCompatActivity implements View.OnClickListen
   Double Longitude;
   AdapterListAddress adapter;
   List<GetCustomerAddressesResult> getDocsCategoriesList;
-
+  SpCustomToast spCustomToast;;
   @Override
   protected void attachBaseContext(Context newBase) {
     super.attachBaseContext(ViewPumpContextWrapper.wrap(newBase));
@@ -190,6 +191,7 @@ public class AddressList extends AppCompatActivity implements View.OnClickListen
         String phoneNumberUser =phoneNumber.getText().toString();
         String codePostyUser =codePosty.getText().toString();
         add_customer_address(adressMap,codePostyUser,phoneNumberUser);
+          dialog_AddAdress.dismiss();
       }
     });
 
@@ -226,7 +228,7 @@ public class AddressList extends AppCompatActivity implements View.OnClickListen
     recyclerView = (RecyclerView) findViewById(R.id.recycler_view);
     progressBar = (ProgressBar) findViewById(R.id.progress_bar);
 
-
+    spCustomToast =new SpCustomToast(this);
     addAddress =  findViewById(R.id.addAddress);
     addAddress.setOnClickListener(this);
 
@@ -257,8 +259,8 @@ public class AddressList extends AppCompatActivity implements View.OnClickListen
       public void onResponse(Call<Void> call, Response<Void> response, boolean Successfull) {
         if (Successfull) {
 //                    spLoader.dismiss();
-
-
+          spCustomToast.whiteToast("ادرس با موفقیت اضافه شد");
+          get_customer_addresses();
           Log.i("getDocsCategoriesList", "yes");
 
 
@@ -266,6 +268,7 @@ public class AddressList extends AppCompatActivity implements View.OnClickListen
     } else {
       Log.i("getDocsCategoriesList", "no1");
 //                    spLoader.dismiss();
+          spCustomToast.redToast("عملیات با خطا مواجه شد");
     }
 
   }
@@ -274,12 +277,14 @@ public class AddressList extends AppCompatActivity implements View.OnClickListen
       public void onFailure() {
 //                spLoader.dismiss();
         Log.i("getDocsCategoriesList", "no2");
+    spCustomToast.redToast("عملیات با خطا مواجه شد");
       }
 
       @Override
       public void unableToConnection() {
 //                spLoader.dismiss();
         Log.i("getDocsCategoriesList", "no3");
+        spCustomToast.redToast("عملیات با خطا مواجه شد");
       }
     });
   }
@@ -326,20 +331,21 @@ public class AddressList extends AppCompatActivity implements View.OnClickListen
 
 
   public void deleteAddress(Integer idAddress){
-    deleteUserAvatarRequest deleteUserAvatarRequest = new deleteUserAvatarRequest();
-    deleteUserAvatarRequest.setId(idAddress);
-    new didofoodCustomersService(this).delete_customer_address( deleteUserAvatarRequest, new IApiResult<Void>() {
+
+    new didofoodCustomersService(this).delete_customer_address( idAddress, new IApiResult<Void>() {
       @Override
       public void onResponse(Call<Void> call, Response<Void> response, boolean Successfull) {
         if (Successfull) {
 //                    spLoader.dismiss();
 
-
+          spCustomToast.whiteToast("ادرس مورد نظر حذف شد");
           Log.i("getDocsCategoriesList", "yes");
+          get_customer_addresses();
 //          String getDocsCategoriesList = response.body();
 
 
         } else {
+          spCustomToast.redToast("عملیات با خطا مواجه شد");
           Log.i("getDocsCategoriesList", "no1");
 //                    spLoader.dismiss();
         }
@@ -349,13 +355,13 @@ public class AddressList extends AppCompatActivity implements View.OnClickListen
       @Override
       public void onFailure() {
 //                spLoader.dismiss();
-        Log.i("getDocsCategoriesList", "no2");
+        spCustomToast.redToast("عملیات با خطا مواجه شد");
       }
 
       @Override
       public void unableToConnection() {
 //                spLoader.dismiss();
-        Log.i("getDocsCategoriesList", "no3");
+        spCustomToast.redToast("عملیات با خطا مواجه شد");
       }
     });
   }
@@ -372,20 +378,18 @@ public class AddressList extends AppCompatActivity implements View.OnClickListen
     updateCustomerAddressRequest.setPhone(phoneNumberUser);
     updateCustomerAddressRequest.setPostalCode(PostalCode);
 
-    new didofoodCustomersService(this).update_customer_address( updateCustomerAddressRequest, new IApiResult<String>() {
+    new didofoodCustomersService(this).update_customer_address( updateCustomerAddressRequest, new IApiResult<Void>() {
       @Override
-      public void onResponse(Call<String> call, Response<String> response, boolean Successfull) {
+      public void onResponse(Call<Void> call, Response<Void> response, boolean Successfull) {
         if (Successfull) {
 //                    spLoader.dismiss();
 
 
-          Log.i("getDocsCategoriesList", "yes");
-          String getDocsCategoriesList = response.body();
+          spCustomToast.whiteToast("عملیات با موفقیت انجام شد");
 
 
         } else {
-          Log.i("getDocsCategoriesList", "no1");
-//                    spLoader.dismiss();
+          spCustomToast.redToast("عملیات با خطا مواجه شد");
         }
 
       }
@@ -393,13 +397,13 @@ public class AddressList extends AppCompatActivity implements View.OnClickListen
       @Override
       public void onFailure() {
 //                spLoader.dismiss();
-        Log.i("getDocsCategoriesList", "no2");
+        spCustomToast.redToast("عملیات با خطا مواجه شد");
       }
 
       @Override
       public void unableToConnection() {
 //                spLoader.dismiss();
-        Log.i("getDocsCategoriesList", "no3");
+        spCustomToast.redToast("عملیات با خطا مواجه شد");
       }
     });
   }
@@ -409,7 +413,7 @@ public class AddressList extends AppCompatActivity implements View.OnClickListen
 
     Dialog dialog_AddAdress = new Dialog(this, R.style.dialogFadeStyle);
     dialog_AddAdress.requestWindowFeature(Window.FEATURE_NO_TITLE);
-    dialog_AddAdress.setContentView(R.layout.dialog_add_address);
+    dialog_AddAdress.setContentView(R.layout.dialog_update_address);
     dialog_AddAdress.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
     dialog_AddAdress.setCanceledOnTouchOutside(false);
     dialog_AddAdress.setCancelable(false);
@@ -465,6 +469,7 @@ public class AddressList extends AppCompatActivity implements View.OnClickListen
         String phoneNumberUser =phoneNumber.getText().toString();
         String codePostyUser =codePosty.getText().toString();
         update_customer_address(getCustomerAddressesResult.getId(),adressMap,codePostyUser,phoneNumberUser);
+        dialog_AddAdress.dismiss();
       }
     });
 

@@ -91,17 +91,17 @@ public interface ApiService2 {
     Call<Void> add_customer_address(@Body AddCustomerAddressRequest addCustomerAddressRequest);
 
     //    گرفتن آدرس
-    @POST("Customers/get_customer_addresses")
+    @GET("Customers/get_customer_addresses")
     Call<List<GetCustomerAddressesResult>> get_customer_addresses();
     //
 
     //    حذف آدرس
-    @GET("Customers/delete_customer_address")
-    Call<Void> delete_customer_address(deleteUserAvatarRequest deleteUserAvatarRequest);
+    @DELETE("Customers/delete_customer_address/{id}")
+    Call<Void> delete_customer_address(@Path("id") Integer id);
 
     //    آپدیت آدرس
     @PUT("Customers/update_customer_address")
-    Call<String> update_customer_address(@Body UpdateCustomerAddressRequest updateCustomerAddressRequest);
+    Call<Void> update_customer_address(@Body UpdateCustomerAddressRequest updateCustomerAddressRequest);
 
 
     //    اضافه کردن عکس
