@@ -70,7 +70,7 @@ public class SpCustomToast {
         TextView text = view.findViewById(android.R.id.message);
         text.setTextSize(16);
         text.setTypeface(spFonts.Heavy());
-        text.setTextColor(context.getResources().getColor(R.color.colorBrown));
+        text.setTextColor(context.getResources().getColor(R.color.colorBlueDark));
         toast.show();
     }
 

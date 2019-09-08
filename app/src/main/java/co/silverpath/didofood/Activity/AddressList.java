@@ -50,9 +50,7 @@ import retrofit2.Response;
 
 
 public class AddressList extends AppCompatActivity implements View.OnClickListener{
-  private static final int MAX_ITEMS_PER_REQUEST = 10;
-  private static final int NUMBER_OF_ITEMS = 10;
-  private static final int SIMULATED_LOADING_TIME_IN_MS = 1500;
+
 
   public Toolbar toolbar;
   public RecyclerView recyclerView;
@@ -69,6 +67,7 @@ public class AddressList extends AppCompatActivity implements View.OnClickListen
   AdapterListAddress adapter;
   List<GetCustomerAddressesResult> getDocsCategoriesList;
   SpCustomToast spCustomToast;;
+  RelativeLayout noAddressRelativeLayout;
   @Override
   protected void attachBaseContext(Context newBase) {
     super.attachBaseContext(ViewPumpContextWrapper.wrap(newBase));
@@ -94,9 +93,6 @@ public class AddressList extends AppCompatActivity implements View.OnClickListen
       if (ActivityCompat.shouldShowRequestPermissionRationale(this,
               Manifest.permission.ACCESS_FINE_LOCATION)) {
 
-        // Show an explanation to the user *asynchronously* -- don't block
-        // this thread waiting for the user's response! After the user
-        // sees the explanation, try again to request the permission.
 
         //Prompt the user once explanation has been shown
         ActivityCompat.requestPermissions(this,
@@ -124,16 +120,6 @@ public class AddressList extends AppCompatActivity implements View.OnClickListen
          Longitude = Double.parseDouble(data.getStringExtra("longitude"));
         String locationAddress = data.getStringExtra("finalAddress");
 
-        Log.i("locationAddress",""+Latitude);
-        Log.i("locationAddress",""+Longitude);
-        Log.i("locationAddress",""+locationAddress);
-
-//        if (!"".equals(locationAddress)) {
-//
-//          txt_address.setText(locationAddress);
-//        } else {
-//          txt_address.setText("...");
-//        }
 
       }
       if (resultCode == Activity.RESULT_CANCELED) {
@@ -216,7 +202,7 @@ public class AddressList extends AppCompatActivity implements View.OnClickListen
     setContentView(R.layout.activity_main_address_list);
 
     initViews();
-    initRecyclerView();
+
     get_customer_addresses();
     setSupportActionBar(toolbar);
   }
@@ -227,6 +213,7 @@ public class AddressList extends AppCompatActivity implements View.OnClickListen
 
     recyclerView = (RecyclerView) findViewById(R.id.recycler_view);
     progressBar = (ProgressBar) findViewById(R.id.progress_bar);
+    noAddressRelativeLayout =  findViewById(R.id.noAddressRelativeLayout);
 
     spCustomToast =new SpCustomToast(this);
     addAddress =  findViewById(R.id.addAddress);
@@ -234,19 +221,11 @@ public class AddressList extends AppCompatActivity implements View.OnClickListen
 
   }
 
-  private void initRecyclerView() {
-
-
-    // set up the RecyclerView
-
-  }
-
-
 
 
   //    متدی اضافه کردن آدرس
   private void add_customer_address( String adressMap,String PostalCode,String phoneNumberUser) {
-//        spLoader();
+
     AddCustomerAddressRequest addCustomerAddressRequest = new AddCustomerAddressRequest();
     addCustomerAddressRequest.setAddress(adressMap);
     addCustomerAddressRequest.setPhone(phoneNumberUser);
@@ -258,16 +237,13 @@ public class AddressList extends AppCompatActivity implements View.OnClickListen
       @Override
       public void onResponse(Call<Void> call, Response<Void> response, boolean Successfull) {
         if (Successfull) {
-//                    spLoader.dismiss();
           spCustomToast.whiteToast("ادرس با موفقیت اضافه شد");
           get_customer_addresses();
-          Log.i("getDocsCategoriesList", "yes");
 
 
 
     } else {
-      Log.i("getDocsCategoriesList", "no1");
-//                    spLoader.dismiss();
+
           spCustomToast.redToast("عملیات با خطا مواجه شد");
     }
 
@@ -275,15 +251,13 @@ public class AddressList extends AppCompatActivity implements View.OnClickListen
 
   @Override
       public void onFailure() {
-//                spLoader.dismiss();
-        Log.i("getDocsCategoriesList", "no2");
+
     spCustomToast.redToast("عملیات با خطا مواجه شد");
       }
 
       @Override
       public void unableToConnection() {
-//                spLoader.dismiss();
-        Log.i("getDocsCategoriesList", "no3");
+
         spCustomToast.redToast("عملیات با خطا مواجه شد");
       }
     });
@@ -293,23 +267,19 @@ public class AddressList extends AppCompatActivity implements View.OnClickListen
 
   //متد گرفتن آدرس ها
   private void get_customer_addresses() {
-//        spLoader();
+
     new didofoodCustomersService(this).get_customer_addresses(new IApiResult<List<GetCustomerAddressesResult>>() {
       @Override
       public void onResponse(Call<List<GetCustomerAddressesResult>> call, Response<List<GetCustomerAddressesResult>> response, boolean Successfull) {
         if (Successfull) {
-//                    spLoader.dismiss();
 
-
-          Log.i("getDocsCategoriesList", "yes");
-       getDocsCategoriesList = response.body();
-
+          getDocsCategoriesList = response.body();
           recyclerView.setLayoutManager(new LinearLayoutManager(AddressList.this));
           adapter = new AdapterListAddress(AddressList.this, getDocsCategoriesList);
           recyclerView.setAdapter(adapter);
         } else {
-          Log.i("getDocsCategoriesList", "no1");
-//                    spLoader.dismiss();
+          noAddressRelativeLayout.setVisibility(View.VISIBLE);
+          recyclerView.setVisibility(View.GONE);
         }
 
       }
@@ -318,12 +288,16 @@ public class AddressList extends AppCompatActivity implements View.OnClickListen
       public void onFailure() {
 //                spLoader.dismiss();
         Log.i("getDocsCategoriesList", "no2");
+        noAddressRelativeLayout.setVisibility(View.VISIBLE);
+        recyclerView.setVisibility(View.GONE);
       }
 
       @Override
       public void unableToConnection() {
 //                spLoader.dismiss();
         Log.i("getDocsCategoriesList", "no3");
+        noAddressRelativeLayout.setVisibility(View.VISIBLE);
+        recyclerView.setVisibility(View.GONE);
       }
     });
   }

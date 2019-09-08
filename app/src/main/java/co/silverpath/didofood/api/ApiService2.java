@@ -6,9 +6,11 @@ import java.util.List;
 import co.silverpath.didofood.api.models.UpdateCustomerProfileRequest;
 import co.silverpath.didofood.api.models.request.AddCustomerAddressRequest;
 import co.silverpath.didofood.api.models.request.AddFavoriteStoreRequest;
+import co.silverpath.didofood.api.models.request.FilterStoreFilterStoreResult;
 import co.silverpath.didofood.api.models.request.IncreaseCustomerCreditRequest;
 import co.silverpath.didofood.api.models.request.InsertUserAvatarRequest;
 import co.silverpath.didofood.api.models.request.RemoveFavoriteStoreRequest;
+import co.silverpath.didofood.api.models.request.RequestFilterStore;
 import co.silverpath.didofood.api.models.request.RequestGetStoreList;
 import co.silverpath.didofood.api.models.request.RequestgetAdsBannersSlider;
 
@@ -126,4 +128,10 @@ public interface ApiService2 {
     //گرفتن انواع اسلایدر
     @POST("AdsBanners/get_ads_banners")
     Call<List<GetAdsBannersSliderResult>> get_ads_banners(@Body RequestgetAdsBannersSlider  requestgetAdsBannersSlider);
+
+
+    //جستجو
+    @POST("/api/v1/Stores/filter_store")
+    Call<FilterStoreFilterStoreResult> filter_store(@Body RequestFilterStore requestFilterStore );
+
 }

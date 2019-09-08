@@ -77,6 +77,7 @@ import co.silverpath.didofood.App;
 import co.silverpath.didofood.R;
 import co.silverpath.didofood.amir.adapter.PlaceArrayAdapter;
 import co.silverpath.didofood.utils.ConnectivityReceiver;
+import io.github.inflationx.viewpump.ViewPumpContextWrapper;
 
 
 public class MapsActivity extends FragmentActivity implements OnMapReadyCallback,
@@ -118,6 +119,12 @@ public class MapsActivity extends FragmentActivity implements OnMapReadyCallback
     private PlaceArrayAdapter mPlaceArrayAdapter;
     private static final LatLngBounds BOUNDS_MOUNTAIN_VIEW = new LatLngBounds(
             new LatLng(37.398160, -122.180831), new LatLng(37.430610, -121.972090));
+
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(ViewPumpContextWrapper.wrap(newBase));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
