@@ -49,10 +49,6 @@ public class FoodFragment extends Fragment {
         rate = getArguments().getString("rate");
         star = getArguments().getString("star");
         this.pagerModel = new PagerModel(img, title, sub_title, rate, star);
-        card_food.setOnClickListener(v -> {
-            Intent intent = new Intent(getContext(), SingleResturanActivity.class);
-            startActivity(intent);
-        });
 
 
     }
@@ -72,6 +68,11 @@ public class FoodFragment extends Fragment {
         view.findViewById(R.id.reserve_btn).setOnClickListener(v -> {
             // TODO: 21/08/2019 sampel intent
             Intent intent = new Intent(getContext(), ReserveSingleActivity.class);
+            startActivity(intent);
+        });
+
+        card_food.setOnClickListener(v -> {
+            Intent intent = new Intent(getContext(), SingleResturanActivity.class);
             startActivity(intent);
         });
 
