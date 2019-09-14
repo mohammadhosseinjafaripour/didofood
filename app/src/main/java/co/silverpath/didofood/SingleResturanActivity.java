@@ -338,6 +338,12 @@ public class SingleResturanActivity extends AppCompatActivity {
                 opinion_linear2.setVisibility(View.VISIBLE);
             }
         });
+        back.setOnClickListener(v -> {
+           finish();
+        });
+        like.setOnClickListener(v -> {
+
+        });
 
     }
 
