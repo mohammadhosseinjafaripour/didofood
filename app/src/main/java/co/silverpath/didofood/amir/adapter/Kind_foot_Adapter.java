@@ -32,13 +32,11 @@ public class Kind_foot_Adapter extends RecyclerView.Adapter<Kind_foot_Adapter.Vi
 
     private List<ProvidersKindOfFoodMainPage> itemsKindFood;
     private Context context;
-//    SpAnimationUtils spAnimationUtils;
 
 
     public Kind_foot_Adapter(List<ProvidersKindOfFoodMainPage> items, Context context) {
         this.itemsKindFood = items;
         this.context = context;
-//        spAnimationUtils=new SpAnimationUtils(context);
     }
 
     @Override
@@ -52,7 +50,6 @@ public class Kind_foot_Adapter extends RecyclerView.Adapter<Kind_foot_Adapter.Vi
 
 
         try {
-//            spAnimationUtils.ScaleViewSmall(holder.itemView, 500);
             holder.kind_foot_name.setText(itemsKindFood.get(i).getTitle());
 
 
