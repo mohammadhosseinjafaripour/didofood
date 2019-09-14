@@ -321,6 +321,7 @@ public class SingleResturanActivity extends AppCompatActivity {
                 opinion_linear2.setVisibility(View.GONE);
             }
 
+
         });
         tables2.setOnClickListener(v -> {
             tablesAnimation2(v);
