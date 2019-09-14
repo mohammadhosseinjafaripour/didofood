@@ -67,7 +67,7 @@ public class FoodFragment extends Fragment {
 
         view.findViewById(R.id.reserve_btn).setOnClickListener(v -> {
             // TODO: 21/08/2019 sampel intent
-            Intent intent = new Intent(getContext(), ReserveSingleActivity.class);
+            Intent intent = new Intent(getContext(), SingleResturanActivity.class);
             startActivity(intent);
         });
 
