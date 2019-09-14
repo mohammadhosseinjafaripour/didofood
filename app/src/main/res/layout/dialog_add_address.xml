@@ -3,7 +3,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#673AB7"
     android:orientation="vertical">
 
     <RelativeLayout
@@ -44,6 +43,7 @@
 
 
                 <TextView
+                    android:id="@+id/cancleButten"
                     android:textAppearance="@style/TextAppearance.Bold"
                     android:textColor="#ffb95f"
                     android:layout_marginTop="15dp"
@@ -80,8 +80,6 @@
 
 
                     <TextView
-
-                        android:id="@+id/lastName"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_marginRight="12dp"
@@ -170,15 +168,14 @@
 
 
                     <EditText
-
-                        android:id="@+id/lastName"
+                        android:id="@+id/codePosty"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_marginRight="12dp"
                         android:layout_weight="8"
                         android:background="@color/transparent"
                         android:gravity="center_vertical|right"
-                        android:hint="نام و نام خانوادگی"
+                        android:hint="کد پستی"
                         android:maxLength="10"
                         android:maxLines="1"
                         android:textAppearance="@style/TextAppearance.Medium"
@@ -215,10 +212,6 @@
 
 
                     <EditText
-                        android:clickable="false"
-                        android:cursorVisible="false"
-                        android:focusable="false"
-                        android:focusableInTouchMode="false"
                         android:id="@+id/phoneNumber"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"

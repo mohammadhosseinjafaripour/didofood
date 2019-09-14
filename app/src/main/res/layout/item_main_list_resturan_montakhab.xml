@@ -172,7 +172,7 @@
 
                 <ImageView
                     android:elevation="10dp"
-                    android:src="@drawable/ic_360"
+                    android:src="@drawable/ic_360_yellow"
                     android:layout_gravity="center"
 
                     android:layout_width="27dp"

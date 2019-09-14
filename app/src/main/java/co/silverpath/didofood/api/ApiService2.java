@@ -6,12 +6,16 @@ import java.util.List;
 import co.silverpath.didofood.api.models.UpdateCustomerProfileRequest;
 import co.silverpath.didofood.api.models.request.AddCustomerAddressRequest;
 import co.silverpath.didofood.api.models.request.AddFavoriteStoreRequest;
+import co.silverpath.didofood.api.models.request.FilterStoreFilterStoreResult;
 import co.silverpath.didofood.api.models.request.IncreaseCustomerCreditRequest;
 import co.silverpath.didofood.api.models.request.InsertUserAvatarRequest;
 import co.silverpath.didofood.api.models.request.RemoveFavoriteStoreRequest;
+import co.silverpath.didofood.api.models.request.RequestFilterStore;
 import co.silverpath.didofood.api.models.request.RequestGetStoreList;
 import co.silverpath.didofood.api.models.request.RequestgetAdsBannersSlider;
+
 import co.silverpath.didofood.api.models.request.UpdateCustomerAddressRequest;
+import co.silverpath.didofood.api.models.request.deleteUserAvatarRequest;
 import co.silverpath.didofood.api.models.result.FavoriteStoresResult;
 import co.silverpath.didofood.api.models.result.GetAdsBannersSliderResult;
 import co.silverpath.didofood.api.models.result.GetCustomerAddressesResult;
@@ -19,6 +23,7 @@ import co.silverpath.didofood.api.models.result.GetCustomerProfileInfoResult;
 import co.silverpath.didofood.api.models.result.GetStoreListResult;
 import co.silverpath.didofood.api.models.result.IncreaseCustomerCreditResult;
 import co.silverpath.didofood.api.models.result.KindOfFood;
+import co.silverpath.didofood.api.models.result.NotificationList;
 import co.silverpath.didofood.api.models.result.KindOfFoodResult;
 import co.silverpath.didofood.api.models.result.NotificationList;
 import co.silverpath.didofood.api.models.result.getStoreServicesList;
@@ -78,22 +83,27 @@ public interface ApiService2 {
     Call<FavoriteStoresResult> get_favorite_stores(@Path("page_number") int page_number, @Path("page_size") int page_size);
 
 
+
     //    افزایش اعتبار
     @POST("Customers/increase_customer_credit")
     Call<IncreaseCustomerCreditResult> increase_customer_credit(@Body IncreaseCustomerCreditRequest increaseCustomerCreditRequest);
 
     //    اضافه کردن آدرس
     @POST("Customers/add_customer_address")
-    Call<String> add_customer_address(@Body AddCustomerAddressRequest addCustomerAddressRequest);
+    Call<Void> add_customer_address(@Body AddCustomerAddressRequest addCustomerAddressRequest);
 
     //    گرفتن آدرس
-    @POST("Customers/get_customer_addresses")
-    Call<GetCustomerAddressesResult> get_customer_addresses();
-
+    @GET("Customers/get_customer_addresses")
+    Call<List<GetCustomerAddressesResult>> get_customer_addresses();
     //
+
+    //    حذف آدرس
+    @DELETE("Customers/delete_customer_address/{id}")
+    Call<Void> delete_customer_address(@Path("id") Integer id);
+
     //    آپدیت آدرس
     @PUT("Customers/update_customer_address")
-    Call<String> update_customer_address(@Body UpdateCustomerAddressRequest updateCustomerAddressRequest);
+    Call<Void> update_customer_address(@Body UpdateCustomerAddressRequest updateCustomerAddressRequest);
 
 
     //    اضافه کردن عکس
@@ -117,5 +127,11 @@ public interface ApiService2 {
 
     //گرفتن انواع اسلایدر
     @POST("AdsBanners/get_ads_banners")
-    Call<List<GetAdsBannersSliderResult>> get_ads_banners(@Body RequestgetAdsBannersSlider requestgetAdsBannersSlider);
+    Call<List<GetAdsBannersSliderResult>> get_ads_banners(@Body RequestgetAdsBannersSlider  requestgetAdsBannersSlider);
+
+
+    //جستجو
+    @POST("/api/v1/Stores/filter_store")
+    Call<FilterStoreFilterStoreResult> filter_store(@Body RequestFilterStore requestFilterStore );
+
 }

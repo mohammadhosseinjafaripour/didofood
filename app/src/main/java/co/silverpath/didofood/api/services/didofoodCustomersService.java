@@ -14,6 +14,7 @@ import co.silverpath.didofood.api.models.request.GetdavorateModel;
 import co.silverpath.didofood.api.models.request.IncreaseCustomerCreditRequest;
 import co.silverpath.didofood.api.models.request.RemoveFavoriteStoreRequest;
 import co.silverpath.didofood.api.models.request.UpdateCustomerAddressRequest;
+import co.silverpath.didofood.api.models.request.deleteUserAvatarRequest;
 import co.silverpath.didofood.api.models.result.FavoriteStoresResult;
 import co.silverpath.didofood.api.models.result.GetCustomerAddressesResult;
 import co.silverpath.didofood.api.models.result.GetCustomerProfileInfoResult;
@@ -26,8 +27,10 @@ import retrofit2.Response;
 
 public class didofoodCustomersService {
 
-    String token = "bearer "+ SharedPreference.getInstance().getAccessToken();
-     private Context context;
+//    String token = "bearer "+ SharedPreference.getInstance().getAccessToken();
+    String token = "bearer "+
+ "CfDJ8NJstiBTujBElJrZwNDtnfJ_NVwnUrfi_jelvxhOjJLF9dGQYTuiKULv9Dt_u6y7XzG2-zVsqn6K8vWf78WjMfOeCxh0lLmYD_f74OEWGd6guMgoGHYRyoyRT8u2txiOlhVEi0JDqm5VFg50xv0Jqm-YSgQJaLVcmxDUTDNVHMgvbOuSX0Ucdc2Hlp9qvyGd-9mjqyf5wijFHa-41n42iCpmS2KVpokli-f_a78aj0A8Lpgjjl8HCYVd6ZVkTFTf4Pl8snUcDVf8c7WMdEthetqwTlzuO1HJOJ-xOsK--bYHJNNd8-MviVQT45FM71nREFUaa4HhzVzZuNhOc5eMFOWHZP6xYEe64tz9KBgh8wQMfxNJiCAiQLNk4UGynf0-Apr34s920MpZGA7XD9BxkO2wuj4tqHqVxbNO7tBxGCz3in_7jUqq4kl-GyNGq2KOjMwxTga3KMfdSf9wTdEmjofEOHksDpKobGbKJaJCmS3lapWa_7z4YRjPMRFXdFGxxq1dlBjO703_qcuKlJo_w1HfkR4cFEKjiRwi0SZ69W1PhvN1pMgWxRu161v69Bv1GOvb1S8zSTEkCiQ4Z6ga6UzEEsSBZT8q0w21aIdwz4urMyicnnszfvHApwt2QPkxDUHGGpMkJpWkmQv-8LfVqhrDiop9XJc3FlIV_KRgEZUkiB8vkklJQaYVbDdq5swWjw";
+    private Context context;
 
 
     public didofoodCustomersService(Context context) {
@@ -163,17 +166,17 @@ public class didofoodCustomersService {
 
 
 
-    public void add_customer_address(AddCustomerAddressRequest addCustomerAddressRequest, final IApiResult<String> result) {
+    public void add_customer_address(AddCustomerAddressRequest addCustomerAddressRequest, final IApiResult<Void> result) {
         if (SpUtils.isNetworkAvailable(context)) {
             ServiceGenerator2 serviceGenerator2=new ServiceGenerator2();
 //            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer "+ SharedPreference.getInstance().getAccessToken());
             ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,token);
 
 
-            Call<String> call = apiService2.add_customer_address(addCustomerAddressRequest);
-            call.enqueue(new Callback<String>() {
+            Call<Void> call = apiService2.add_customer_address(addCustomerAddressRequest);
+            call.enqueue(new Callback<Void>() {
                 @Override
-                public void onResponse(Call<String> call, Response<String> response) {
+                public void onResponse(Call<Void> call, Response<Void> response) {
 
                     if (!response.isSuccessful()){
                         /*spToast.show("خطا در برقراری ارتباط");*/
@@ -191,7 +194,7 @@ public class didofoodCustomersService {
                 }
 
                 @Override
-                public void onFailure(Call<String> call, Throwable t) {
+                public void onFailure(Call<Void> call, Throwable t) {
                     result.onFailure();
                     //spCustomToast.whiteToast("خطا در ارتباط با سرور");
                 }
@@ -390,22 +393,20 @@ public class didofoodCustomersService {
         }
 
     }
+    
 
 
-
-
-
-    public void get_customer_addresses( final IApiResult<GetCustomerAddressesResult> result) {
+    public void get_customer_addresses( final IApiResult<List<GetCustomerAddressesResult>> result) {
         if (SpUtils.isNetworkAvailable(context)) {
             ServiceGenerator2 serviceGenerator2=new ServiceGenerator2();
 //            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer "+ SharedPreference.getInstance().getAccessToken());
             ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,token);
 
 
-            Call<GetCustomerAddressesResult> call = apiService2.get_customer_addresses();
-            call.enqueue(new Callback<GetCustomerAddressesResult>() {
+            Call<List<GetCustomerAddressesResult>> call = apiService2.get_customer_addresses();
+            call.enqueue(new Callback<List<GetCustomerAddressesResult>>() {
                 @Override
-                public void onResponse(Call<GetCustomerAddressesResult> call, Response<GetCustomerAddressesResult> response) {
+                public void onResponse(Call<List<GetCustomerAddressesResult>> call, Response<List<GetCustomerAddressesResult>> response) {
 
                     if (!response.isSuccessful()){
                         /*spToast.show("خطا در برقراری ارتباط");*/
@@ -423,7 +424,7 @@ public class didofoodCustomersService {
                 }
 
                 @Override
-                public void onFailure(Call<GetCustomerAddressesResult> call, Throwable t) {
+                public void onFailure(Call<List<GetCustomerAddressesResult>> call, Throwable t) {
                     result.onFailure();
                     //spCustomToast.whiteToast("خطا در ارتباط با سرور");
                 }
@@ -439,17 +440,17 @@ public class didofoodCustomersService {
 
 
 
-    public void update_customer_address(UpdateCustomerAddressRequest updateCustomerAddressRequest, final IApiResult<String> result) {
+    public void update_customer_address(UpdateCustomerAddressRequest updateCustomerAddressRequest, final IApiResult<Void> result) {
         if (SpUtils.isNetworkAvailable(context)) {
             ServiceGenerator2 serviceGenerator2=new ServiceGenerator2();
 //            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer "+ SharedPreference.getInstance().getAccessToken());
             ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,token);
 
 
-            Call<String> call = apiService2.update_customer_address(updateCustomerAddressRequest);
-            call.enqueue(new Callback<String>() {
+            Call<Void> call = apiService2.update_customer_address(updateCustomerAddressRequest);
+            call.enqueue(new Callback<Void>() {
                 @Override
-                public void onResponse(Call<String> call, Response<String> response) {
+                public void onResponse(Call<Void> call, Response<Void> response) {
 
                     if (!response.isSuccessful()){
                         /*spToast.show("خطا در برقراری ارتباط");*/
@@ -467,7 +468,7 @@ public class didofoodCustomersService {
                 }
 
                 @Override
-                public void onFailure(Call<String> call, Throwable t) {
+                public void onFailure(Call<Void> call, Throwable t) {
                     result.onFailure();
                     //spCustomToast.whiteToast("خطا در ارتباط با سرور");
                 }
@@ -477,5 +478,49 @@ public class didofoodCustomersService {
             //spCustomToast.whiteToast("به اینترنت متصل نمی باشید");
         }
     }
+
+
+
+
+
+    public void delete_customer_address(Integer id, final IApiResult<Void> result) {
+        if (SpUtils.isNetworkAvailable(context)) {
+            ServiceGenerator2 serviceGenerator2=new ServiceGenerator2();
+//            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,"Bearer "+ SharedPreference.getInstance().getAccessToken());
+            ApiService2 apiService2=serviceGenerator2.createService(ApiService2.class,token);
+
+
+            Call<Void> call = apiService2.delete_customer_address(id);
+            call.enqueue(new Callback<Void>() {
+                @Override
+                public void onResponse(Call<Void> call, Response<Void> response) {
+
+                    if (!response.isSuccessful()){
+                        /*spToast.show("خطا در برقراری ارتباط");*/
+                        result.unableToConnection();
+                        return;
+                    }
+
+                    if (response.code()==200) {
+                        result.onResponse(call,response,true);
+                    }else {
+                        result.onResponse(call,response,false);
+//                        spToast.show(response.body().getMessage());
+                    }
+
+                }
+
+                @Override
+                public void onFailure(Call<Void> call, Throwable t) {
+                    result.onFailure();
+                    //spCustomToast.whiteToast("خطا در ارتباط با سرور");
+                }
+            });
+        } else {
+            result.unableToConnection();
+            //spCustomToast.whiteToast("به اینترنت متصل نمی باشید");
+        }
+    }
+
 
 }
