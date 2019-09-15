@@ -99,7 +99,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     CardView shop_cart, notification_card;
     Boolean is_shaking_eanbled = false;
     LinearLayout row_1;
-
+    String[] vr_url ;
     TextView notification_count_tv;
 
     /*menu*/
@@ -198,7 +198,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
 
     }
-
 
 
     public void viewPagerSetup() {
@@ -1196,9 +1195,19 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
                     GetStoreListResult body = response.body();
                     List<Store> stores = body.getStores();
+
+                    vr_url = new String[stores.size()];
+
                     List<PagerModel> pagerModels = new ArrayList<>();
                     for (int i = 0; i < stores.size(); i++) {
+                        String fileName = stores.get(i).getVrUrl().split("/")[stores.get(i).getVrUrl().lastIndexOf("/")];
+                        File file = new File(Environment.getExternalStorageDirectory().toString() + "/didofood/" + fileName + ".mp4");
+                        if (file.exists()) {
 
+                        } else {
+                            DownloadFileFromURL downloadFileFromURL = new DownloadFileFromURL(MainActivity.this, stores.get(i).getVrUrl(), "mp4");
+                            downloadFileFromURL.Execute();
+                        }
                         pagerModels.add(new PagerModel(stores.get(i).getLogoUrl(),
                                 stores.get(i).getTitle(),
                                 stores.get(i).getTypeDescription(),
