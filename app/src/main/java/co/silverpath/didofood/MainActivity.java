@@ -1,6 +1,7 @@
 package co.silverpath.didofood;
 
 import android.app.Dialog;
+import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
@@ -46,7 +47,6 @@ import com.asha.vrlib.MDVRLibrary;
 import com.bumptech.glide.Glide;
 import com.daimajia.slider.library.SliderLayout;
 import com.daimajia.slider.library.SliderTypes.BaseSliderView;
-import com.daimajia.slider.library.SliderTypes.DefaultSliderView;
 import com.daimajia.slider.library.Tricks.ViewPagerEx;
 import com.nirhart.parallaxscroll.views.ParallaxScrollView;
 import com.psoffritti.slidingpanel.SlidingPanel;
@@ -99,7 +99,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     CardView shop_cart, notification_card;
     Boolean is_shaking_eanbled = false;
     LinearLayout row_1;
-    String[] vr_url ;
+    String[] vr_url;
     TextView notification_count_tv;
 
     /*menu*/
@@ -113,6 +113,8 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     ViewPager vpPager;
 
     View secendLAyout;
+
+    String[] type_of_view ;
 
 
     RelativeLayout notification_rv;
@@ -171,7 +173,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     ImageView ads3;
 
     List<ProvidersKindOfFood> kindOfFoodListResturans = new ArrayList<>();
-    ;
     ///
     String urlAds1 = "";
     String urlAds2 = "";
@@ -200,59 +201,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     }
 
 
-    public void viewPagerSetup() {
-        vpPager = findViewById(R.id.viewpager_main);
-
-        int pagerPadding = 80;
-        vpPager.setClipToPadding(false);
-        vpPager.setPadding(pagerPadding, 0, pagerPadding, 0);
-        vpPager.setPageMargin(30);
-
-
-        vpPager.setOnPageChangeListener(new ViewPager.OnPageChangeListener() {
-            @Override
-            public void onPageScrolled(int i, float v, int i1) {
-                if (!run_once) {
-                    GLSurfaceView glSurfaceView = new GLSurfaceView(MainActivity.this);
-                    glSurfaceView.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-
-                    gl.removeAllViews();
-                    gl.addView(glSurfaceView);
-                    mMediaPlayerWrapper = null;
-                    mVRLibrary = null;
-                    mMediaPlayerWrapper = new MediaPlayerWrapper();
-                    Uri uri = Uri.fromFile(new File(Environment.getExternalStorageDirectory().getPath() + "/test/" + /*getFile_path()*/"demo_video" + i + ".mp4"));
-                    initVRLibrary(uri, glSurfaceView);
-                    mMediaPlayerWrapper.init();
-                    run_once = true;
-                }
-
-            }
-
-            @Override
-            public void onPageSelected(int i) {
-                GLSurfaceView glSurfaceView = new GLSurfaceView(MainActivity.this);
-                glSurfaceView.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-
-                gl.removeAllViews();
-                gl.addView(glSurfaceView);
-                mMediaPlayerWrapper = null;
-                mVRLibrary = null;
-                mMediaPlayerWrapper = new MediaPlayerWrapper();
-                Uri uri = Uri.fromFile(new File(Environment.getExternalStorageDirectory().getPath() + "/test/" + /*getFile_path()*/"demo_video" + i + ".mp4"));
-                initVRLibrary(uri, glSurfaceView);
-                mMediaPlayerWrapper.init();
-            }
-
-            @Override
-            public void onPageScrollStateChanged(int i) {
-                //parnoram background in viewpager
-
-            }
-        });
-
-    }
-
 
     public void find() {
         shaking = findViewById(R.id.shaking);
@@ -275,6 +223,9 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
         notification_rv = findViewById(R.id.notification_rv);
         notification_card = findViewById(R.id.notification_card);
+
+        vpPager = findViewById(R.id.viewpager_main);
+
 
 
         close_btn.setOnClickListener(v -> {
@@ -427,7 +378,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     public void first() {
         //first activty code should be here
         find();
-        viewPagerSetup();
         shakeEvent();
         hideView();
         loadMenu();
@@ -523,9 +473,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 //                if (!"".equals(SharedPreference.getInstance().getAccessToken()) && SharedPreference.getInstance().getIsLogin()) {
 //                    getNewToken();
 //                }
-
-
-
 
 
             GetImagesSlider();
@@ -1100,13 +1047,50 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                     vr_url = new String[stores.size()];
 
                     List<PagerModel> pagerModels = new ArrayList<>();
-                    for (int i = 0; i < stores.size(); i++) {
-                        String fileName = stores.get(i).getVrUrl().split("/")[stores.get(i).getVrUrl().lastIndexOf("/")];
-                        File file = new File(Environment.getExternalStorageDirectory().toString() + "/didofood/" + fileName + ".mp4");
-                        if (file.exists()) {
+                    ProgressDialog progressBar;
+                    progressBar = new ProgressDialog(MainActivity.this);
+                    progressBar.setMax(100);
+                    progressBar.setTitle("لطفا کمی صبر کنید...");
+                    progressBar.setProgress(0);
 
+                    /*set padding */
+                    int pagerPadding = 80;
+                    vpPager.setClipToPadding(false);
+                    vpPager.setPadding(pagerPadding, 0, pagerPadding, 0);
+                    vpPager.setPageMargin(30);
+
+                    type_of_view = new String[stores.size()];
+
+
+                    for (int i = 0; i < stores.size(); i++) {
+                        // TODO: 9/15/2019 get type from stores.getType ;
+                        String type = String.valueOf(stores.get(i).getVrUrlFileType());
+                        type_of_view[i] = type;
+                        String[] split = stores.get(i).getVrUrl().split("/");
+                        String local_type ="";
+                        if(type.equals("1"))
+                        {
+                            local_type="mp4";
+                        }else {
+                            local_type="jpeg";
+                        }
+                        String fileName = split[split.length-1].replace("?cat=db","");
+                        File file = new File(Environment.getExternalStorageDirectory().toString() + "/didofood/" + fileName + "." + type);
+                        if (file.exists()) {
+                            vr_url[i] = new File(Environment.getExternalStorageDirectory().toString() + "/didofood/" + fileName + "." + type).toString();
                         } else {
-                            DownloadFileFromURL downloadFileFromURL = new DownloadFileFromURL(MainActivity.this, stores.get(i).getVrUrl(), "mp4");
+                            progressBar.show();
+                            int finalI = i;
+                            DownloadFileFromURL downloadFileFromURL = new DownloadFileFromURL(MainActivity.this, stores.get(i).getVrUrl(), "mp4", new DownloadFileFromURL.PostDownload() {
+                                @Override
+                                public void downloadDone(String fd) {
+                                    vr_url[finalI] = fd;
+                                    if(finalI == stores.size())
+                                    {
+                                        progressBar.dismiss();
+                                    }
+                                }
+                            });
                             downloadFileFromURL.Execute();
                         }
                         pagerModels.add(new PagerModel(stores.get(i).getLogoUrl(),
@@ -1134,6 +1118,70 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                     }
                     vpPager.setAdapter(adapterViewPager);
                     vpPager.setCurrentItem(adapterViewPager.getCount());
+
+
+
+
+                    vpPager.setOnPageChangeListener(new ViewPager.OnPageChangeListener() {
+                        @Override
+                        public void onPageScrolled(int i, float v, int i1) {
+                            if (!run_once) {
+                                if(type_of_view[i].equals("")) {
+                                    GLSurfaceView glSurfaceView = new GLSurfaceView(MainActivity.this);
+                                    glSurfaceView.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+                                    gl.removeAllViews();
+                                    gl.addView(glSurfaceView);
+                                    mMediaPlayerWrapper = null;
+                                    mVRLibrary = null;
+                                    mMediaPlayerWrapper = new MediaPlayerWrapper();
+                                    Uri uri = Uri.fromFile(new File(Environment.getExternalStorageDirectory().getPath() + "/test/" + /*getFile_path()*/"demo_video" + i + ".mp4"));
+                                    initVRLibrary(uri, glSurfaceView);
+                                    mMediaPlayerWrapper.init();
+                                }else {
+                                    ImageView imageView = new ImageView(MainActivity.this);
+                                    imageView.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                                    gl.removeAllViews();
+                                    Glide.with(MainActivity.this).asBitmap().load(vr_url[i]).into(imageView);
+                                    gl.addView(imageView);
+                                }
+
+                                run_once = true;
+                            }
+
+                        }
+
+                        @Override
+                        public void onPageSelected(int i) {
+                            if(type_of_view[i].equals("1")) {
+                                GLSurfaceView glSurfaceView = new GLSurfaceView(MainActivity.this);
+                                glSurfaceView.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+                                gl.removeAllViews();
+                                gl.addView(glSurfaceView);
+                                mMediaPlayerWrapper = null;
+                                mVRLibrary = null;
+                                mMediaPlayerWrapper = new MediaPlayerWrapper();
+                                Uri uri = Uri.fromFile(new File(Environment.getExternalStorageDirectory().getPath() + "/test/" + /*getFile_path()*/"demo_video" + i + ".mp4"));
+                                initVRLibrary(uri, glSurfaceView);
+                                mMediaPlayerWrapper.init();
+                            }else {
+                                ImageView imageView = new ImageView(MainActivity.this);
+                                imageView.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                                gl.removeAllViews();
+                                Glide.with(MainActivity.this).asBitmap().load(vr_url[i]).into(imageView);
+                                gl.addView(imageView);
+                            }
+                        }
+
+                        @Override
+                        public void onPageScrollStateChanged(int i) {
+                            //parnoram background in viewpager
+
+                        }
+                    });
+
+
 
 
                     // best_resturan_recy.scrollToPosition(stores.size() - 1);
@@ -1196,9 +1244,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
 
     }
-
-
-
 
 
     //Change status bar color
@@ -1330,7 +1375,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                     if (Successfull) {
 
 
-
                         String notification_count = response.body();
                         notification_count_tv.setText(notification_count + "");
 
@@ -1376,11 +1420,10 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                     if (url.equals(url_images.get(p))) {
 
                         if (SliderModel.get(p).getProviderId() != null && !SliderModel.get(p).getProviderId().equals("")) {
-                           return;
+                            return;
                         } else {
                             return;
                         }
-
 
 
                     } else {

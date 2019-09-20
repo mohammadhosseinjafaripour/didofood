@@ -18,15 +18,15 @@ public class DownloadFileFromURL extends AsyncTask<String, String, String> {
 
     String url;
     String type;
-    ProgressDialog progressBar;
+    private PostDownload callback;
+    String fileName;
+    String mpath = "";
 
-    public DownloadFileFromURL(Context context, String url, String type) {
+    public DownloadFileFromURL(Context context, String url, String type, PostDownload callback) {
         this.url = url;
         this.type = type;
-        progressBar = new ProgressDialog(context);
-        progressBar.setMax(100);
-        progressBar.setTitle("لطفا کمی صبر کنید...");
-        progressBar.setProgress(0);
+        this.callback = callback;
+
 
     }
 
@@ -42,7 +42,6 @@ public class DownloadFileFromURL extends AsyncTask<String, String, String> {
     @Override
     protected void onPreExecute() {
         super.onPreExecute();
-        progressBar.show();
 
 
     }
@@ -64,9 +63,13 @@ public class DownloadFileFromURL extends AsyncTask<String, String, String> {
 
             InputStream input = new BufferedInputStream(url.openStream(), 8192);
 
-            String fileName  = f_url[0].split("/")[f_url[0].lastIndexOf("/")];
 
-            OutputStream output = new FileOutputStream("/sdcard/didofood/" + fileName + "." + type);
+            String[] split = f_url[0].split("/");
+
+            fileName = split[split.length-1].replace("?cat=db","");
+
+            mpath = Environment.getExternalStorageDirectory().toString() + "/didofood/" + fileName + "." + type;
+            OutputStream output = new FileOutputStream(mpath);
 
             byte data[] = new byte[1024];
 
@@ -97,12 +100,16 @@ public class DownloadFileFromURL extends AsyncTask<String, String, String> {
     }
 
     protected void onProgressUpdate(String... progress) {
-        progressBar.setProgress(Integer.parseInt(progress[0]));
     }
 
     @Override
     protected void onPostExecute(String file_url) {
-        progressBar.dismiss();
+        if (callback != null) callback.downloadDone(mpath);
+
+    }
+
+    public static interface PostDownload {
+        void downloadDone(String fd);
     }
 
 

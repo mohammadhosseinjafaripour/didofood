@@ -28,6 +28,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.NumberPicker;
+import android.widget.RatingBar;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -36,7 +37,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
-import androidx.cardview.widget.CardView;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.view.ViewCompat;
 import androidx.core.widget.ImageViewCompat;
@@ -55,9 +55,12 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+import co.silverpath.didofood.api.models.request.GetStoreDetail;
+import co.silverpath.didofood.api.models.request.WorkingHour;
 import co.silverpath.didofood.api.models.result.getStoreServicesList;
 import co.silverpath.didofood.api.services.IApiResult;
 import co.silverpath.didofood.api.services.didoResturantFoodList;
+import co.silverpath.didofood.api.services.didofoodStore;
 import co.silverpath.didofood.utils.ColorAnimator;
 import co.silverpath.didofood.utils.Utils;
 import es.dmoral.toasty.Toasty;
@@ -101,6 +104,9 @@ public class SingleResturanActivity extends AppCompatActivity {
 
     public Boolean description_view = false;
 
+    RatingBar ratingBar;
+    TextView res_rate, res_title, res_content, price_to_send;
+    ImageView res_img;
 
     /*reserve_tab*/
 
@@ -122,6 +128,7 @@ public class SingleResturanActivity extends AppCompatActivity {
 
     Boolean is_collapsed = false;
 
+    List<ReserveModel> reserveModels = new ArrayList<>();
 
     @Override
 
@@ -154,6 +161,7 @@ public class SingleResturanActivity extends AppCompatActivity {
         utils.payResultAlert(SingleResturanActivity.this, false, null);
 
         GetRestaurantFood("1");
+        getStoreDetails("1");
 
 
     }
@@ -340,7 +348,7 @@ public class SingleResturanActivity extends AppCompatActivity {
             }
         });
         back.setOnClickListener(v -> {
-           finish();
+            finish();
         });
         like.setOnClickListener(v -> {
 
@@ -391,6 +399,14 @@ public class SingleResturanActivity extends AppCompatActivity {
         reserve_full_tab = findViewById(R.id.reserve_full_tab);
         order_full_tab = findViewById(R.id.order_full_tab);
         collapsing_toolbar = findViewById(R.id.collapsing_toolbar);
+
+
+        ratingBar = findViewById(R.id.rating);
+        res_rate = findViewById(R.id.res_rate);
+        res_title = findViewById(R.id.res_title);
+        res_img = findViewById(R.id.res_img);
+        res_content = findViewById(R.id.content);
+        price_to_send = findViewById(R.id.price_to_send);
 
 
     }
@@ -972,6 +988,7 @@ public class SingleResturanActivity extends AppCompatActivity {
         NumberPicker np = findViewById(R.id.number);
         np.setMinValue(1);
         np.setMaxValue(100);
+
         setNumberPickerTextColor(np, Color.parseColor("#292f54"));
         np.setOnValueChangedListener(new NumberPicker.OnValueChangeListener() {
             @Override
@@ -981,22 +998,7 @@ public class SingleResturanActivity extends AppCompatActivity {
     }
 
     public void prepareRecyclerView() {
-        RecyclerView recyclerView = findViewById(R.id.month_recycler);
-        List<ReserveModel> reserveModels = new ArrayList<>();
-        /*temp data*/
-        reserveModels.add(new ReserveModel("شنبه", "۸:۰۰ - ۲۲۰۰"));
-        reserveModels.add(new ReserveModel("یک شنبه", "۸:۰۰ - ۲۲۰۰"));
-        reserveModels.add(new ReserveModel("دو شنبه", "۸:۰۰ - ۲۲۰۰"));
 
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        ReserveRecyclerViewAdapter adapter = new ReserveRecyclerViewAdapter(this, reserveModels);
-        adapter.setClickListener(new ReserveRecyclerViewAdapter.ItemClickListener() {
-            @Override
-            public void onItemClick(View view, int position) {
-
-            }
-        });
-        recyclerView.setAdapter(adapter);
     }
 
     public void prepareOpinionRecyclerView() {
@@ -1095,6 +1097,63 @@ public class SingleResturanActivity extends AppCompatActivity {
                 Log.i("getDocsCategoriesList", "no3");
             }
         }, store_id);
+    }
+
+    private void getStoreDetails(String store_id) {
+
+        new didofoodStore(this).get_store_detail(store_id, new IApiResult<GetStoreDetail>() {
+            @Override
+            public void onResponse(Call<GetStoreDetail> call, Response<GetStoreDetail> response, boolean Successfull) {
+                if (Successfull) {
+
+                    GetStoreDetail body = response.body();
+
+
+                    ratingBar.setRating(Float.parseFloat(body.getRate()));
+                    res_rate.setText(body.getRate());
+                    res_title.setText(body.getTitle());
+                    Glide.with(SingleResturanActivity.this).asBitmap().load(body.getLogoUrl()).into(res_img);
+                    res_content.setText(body.getAddress());
+                    price_to_send.setText("nothing came from server :D");
+
+
+                    List<WorkingHour> workingHours = body.getWorkingHours();
+
+                    for (int i = 0; i < workingHours.size(); i++) {
+                        reserveModels.add(new ReserveModel(workingHours.get(i).getDisplayDayOfWeek(), workingHours.get(i).getDisplayOpenTime()+" - " + workingHours.get(i).getDisplayCloseTime()));
+                    }
+                    RecyclerView recyclerView = findViewById(R.id.month_recycler);
+
+                    /*temp data*/
+                    recyclerView.setLayoutManager(new LinearLayoutManager(SingleResturanActivity.this));
+                    ReserveRecyclerViewAdapter adapter = new ReserveRecyclerViewAdapter(SingleResturanActivity.this, reserveModels);
+                    adapter.setClickListener((view, position) -> {
+
+                    });
+                    recyclerView.setAdapter(adapter);
+
+
+                } else {
+                    Log.i("delete_user_avatar", "no1");
+                }
+
+            }
+
+            @Override
+            public void onFailure() {
+//                spLoader.dismiss();
+
+                Log.i("delete_user_avatar", "no2");
+            }
+
+            @Override
+            public void unableToConnection() {
+//                spLoader.dismiss();
+
+                Log.i("delete_user_avatar", "no3");
+            }
+        });
+
     }
 
 

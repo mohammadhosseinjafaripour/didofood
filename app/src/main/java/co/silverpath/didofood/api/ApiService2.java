@@ -7,6 +7,7 @@ import co.silverpath.didofood.api.models.UpdateCustomerProfileRequest;
 import co.silverpath.didofood.api.models.request.AddCustomerAddressRequest;
 import co.silverpath.didofood.api.models.request.AddFavoriteStoreRequest;
 import co.silverpath.didofood.api.models.request.FilterStoreFilterStoreResult;
+import co.silverpath.didofood.api.models.request.GetStoreDetail;
 import co.silverpath.didofood.api.models.request.IncreaseCustomerCreditRequest;
 import co.silverpath.didofood.api.models.request.InsertUserAvatarRequest;
 import co.silverpath.didofood.api.models.request.RemoveFavoriteStoreRequest;
@@ -40,6 +41,9 @@ public interface ApiService2 {
 
     @GET("Services/get_store_services/{store_id}")
     Call<List<getStoreServicesList>> get_store_services(@Path("store_id") String store_id);
+
+    @GET("stores/get_store_detail/{store_id}")
+    Call<GetStoreDetail> get_store_detail(@Path("store_id") String store_id);
 
     //    //گرفتن اطلاعات کاربر
     @GET("Customers/get_customer_profile_info")

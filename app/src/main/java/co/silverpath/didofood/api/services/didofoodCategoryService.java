@@ -7,14 +7,6 @@ import java.util.List;
 
 import co.silverpath.didofood.api.ApiService2;
 import co.silverpath.didofood.api.ServiceGenerator2;
-import co.silverpath.didofood.api.models.UpdateCustomerProfileRequest;
-import co.silverpath.didofood.api.models.request.AddCustomerAddressRequest;
-import co.silverpath.didofood.api.models.request.AddFavoriteStoreRequest;
-import co.silverpath.didofood.api.models.request.IncreaseCustomerCreditRequest;
-import co.silverpath.didofood.api.models.request.UpdateCustomerAddressRequest;
-import co.silverpath.didofood.api.models.result.GetCustomerAddressesResult;
-import co.silverpath.didofood.api.models.result.GetCustomerProfileInfoResult;
-import co.silverpath.didofood.api.models.result.IncreaseCustomerCreditResult;
 import co.silverpath.didofood.api.models.result.KindOfFood;
 import co.silverpath.didofood.preference.SharedPreference;
 import co.silverpath.didofood.utils.SpUtils;
@@ -24,8 +16,8 @@ import retrofit2.Response;
 
 public class didofoodCategoryService {
 
-    String token = "bearer "+ SharedPreference.getInstance().getAccessToken();
-            private Context context;
+    String token = "bearer " + SharedPreference.getInstance().getAccessToken();
+    private Context context;
 
 
     public didofoodCategoryService(Context context) {
@@ -63,7 +55,7 @@ public class didofoodCategoryService {
 
                 @Override
                 public void onFailure(Call<List<KindOfFood>> call, Throwable t) {
-                    Log.e("faile","fasss");
+                    Log.e("faile", "fasss");
                 }
             });
 

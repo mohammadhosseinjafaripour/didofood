@@ -53,11 +53,6 @@
         <activity android:name=".MainActivity">
 
 
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
 
         </activity>
 
@@ -65,7 +60,16 @@
 
         <activity
             android:name=".Activity.Splash"
-            android:theme="@style/SplashTheme"></activity>
+            android:theme="@style/SplashTheme">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+
+        </activity>
         <activity android:name=".Activity.MainActivity"></activity>
         <activity
             android:name=".Activity.editProfile"

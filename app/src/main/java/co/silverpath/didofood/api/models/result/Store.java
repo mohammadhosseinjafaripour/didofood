@@ -33,6 +33,13 @@ public class Store {
     @SerializedName("vr_url")
     @Expose
     private String vrUrl;
+    @SerializedName("vr_url_file_type")
+    @Expose
+    private Integer vrUrlFileType;
+
+    public Integer getVrUrlFileType() {
+        return vrUrlFileType;
+    }
 
     public Integer getId() {
         return id;
